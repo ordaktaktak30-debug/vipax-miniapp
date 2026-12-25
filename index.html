@@ -9,263 +9,441 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
-:root{
-  --bg:#050b1a; --bg2:#0a1530; --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.08);
-  --line:rgba(56,189,248,.18); --text:#eef6ff; --muted:#9db4d0; --cyan:#22d3ee; --blue:#38bdf8;
-  --green:#34d399; --gold:#fbbf24; --radius:20px;
-}
+:root{--bg:#050b1a;--bg2:#0a1530;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--line:rgba(56,189,248,.18);--text:#eef6ff;--muted:#9db4d0;--cyan:#22d3ee;--blue:#38bdf8;--green:#34d399;--gold:#fbbf24;--red:#fb7185;--radius:20px;--nav:rgba(5,11,26,.88)}
+body.light{--bg:#eef5ff;--bg2:#dbeafe;--card:rgba(255,255,255,.75);--card2:#fff;--line:rgba(2,132,199,.22);--text:#0b1e3a;--muted:#4b6584;--nav:rgba(255,255,255,.9)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.22),transparent 60%),radial-gradient(700px 500px at 0% 30%,rgba(59,130,246,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh;padding-bottom:96px}
+body{margin:0;font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.22),transparent 60%),radial-gradient(700px 500px at 0% 30%,rgba(59,130,246,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh;padding-bottom:104px;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 8px}
-.hero{text-align:center;padding:26px 10px 8px}
-.logo{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;font-size:46px;background:linear-gradient(145deg,rgba(34,211,238,.25),rgba(59,130,246,.12));border:1px solid var(--line);box-shadow:0 18px 45px rgba(34,211,238,.22)}
-h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px}
-h1 .en{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:var(--muted);margin:8px 0 0;font-size:15px;line-height:1.9}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
-.badge.gold{color:var(--gold);border-color:rgba(251,191,36,.35)}
-.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.btn{display:block;text-align:center;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:16px;padding:15px 10px;border-radius:16px;transition:transform .15s,opacity .15s}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 8px}
+.page{display:none}.page.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:19px}
+.brand .lg{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,rgba(34,211,238,.3),rgba(59,130,246,.12));border:1px solid var(--line)}
+.brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:700}
+.bell{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--text)}
+.bell i{position:absolute;top:9px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+h1{font-size:27px;font-weight:900;margin:6px 0 4px}
+h2{font-size:20px;font-weight:900;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 14px}
+.btn{display:block;width:100%;text-align:center;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:16px;padding:15px 10px;border-radius:16px;transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 12px 30px rgba(37,99,235,.35)}
 .btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 12px 30px rgba(16,185,129,.3)}
 .btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
-section{margin-top:30px}
-h2{font-size:21px;font-weight:900;margin:0 0 6px}
-.sub{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 14px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+.card.gold{border-color:rgba(251,191,36,.4);background:linear-gradient(160deg,rgba(251,191,36,.14),rgba(255,255,255,.03))}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.badge.gold{color:var(--gold)}
+.walletcard{background:linear-gradient(140deg,#0369a1,#1d4ed8 60%,#0ea5e9);color:#fff;border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 18px 40px rgba(37,99,235,.35)}
+.walletcard .lbl{font-size:13px;opacity:.85;font-weight:700}
+.walletcard .bal{font-size:30px;font-weight:900;margin:6px 0}
+.walletcard .row{display:flex;gap:10px;margin-top:14px}
+.walletcard .row a{flex:1;text-align:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:11px;border-radius:14px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.quick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center;font-size:12px;font-weight:800;cursor:pointer}
+.quick .ic{display:block;font-size:24px;margin-bottom:6px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.feature .ic{font-size:26px}
-.feature b{display:block;margin:8px 0 4px;font-size:15px}
+.feature .ic{font-size:26px}.feature b{display:block;margin:8px 0 4px;font-size:15px}
 .feature span{color:var(--muted);font-size:13px;line-height:1.8}
-.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;gap:5px;margin-bottom:14px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;gap:5px;margin:14px 0}
 .toggle button{font-family:inherit;font-weight:800;font-size:15px;border:none;background:transparent;color:var(--muted);padding:12px;border-radius:12px;cursor:pointer}
 .toggle button.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
-.toggle small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px}
+.toggle small{display:block;font-size:11px;opacity:.85;margin-top:2px}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative;cursor:pointer;transition:border-color .15s,background .15s}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative;cursor:pointer}
 .plan.sel{border-color:var(--cyan);background:rgba(34,211,238,.1)}
-.plan .gb{font-size:22px;font-weight:900}
-.plan .gb small{font-size:13px;color:var(--muted);font-weight:700}
+.plan .gb{font-size:22px;font-weight:900}.plan .gb small{font-size:13px;color:var(--muted)}
 .plan .price{margin-top:6px;font-size:16px;font-weight:800;color:var(--cyan)}
-.plan .per{color:var(--muted);font-size:12px;margin-top:3px}
+.plan .per{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.8}
 .plan .pop{position:absolute;top:-9px;inset-inline-start:12px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
-.orderbar{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.orderbar .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:12px}
-.orderbar .row b{color:var(--text);font-size:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.card.gold{border-color:rgba(251,191,36,.4);background:linear-gradient(160deg,rgba(251,191,36,.12),rgba(255,255,255,.03))}
-.steps{display:grid;gap:12px}
-.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
-.step .n{flex:0 0 34px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
-.step b{display:block;font-size:15px;margin-bottom:3px}
-.step span{color:var(--muted);font-size:13.5px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px}td b{color:var(--cyan)}
+.stepsbar{display:flex;align-items:center;gap:6px;margin:16px 0 4px}
+.stepsbar .st{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.stepsbar .st i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 5px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-style:normal}
+.stepsbar .st.on{color:var(--cyan)}.stepsbar .st.on i{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none}
+.stepsbar .ln{flex:0 0 22px;height:2px;background:var(--line);margin-bottom:22px}
+.field{margin-top:14px}.field label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;font-family:inherit;font-size:15px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;font-weight:900;cursor:pointer}
+.stepper b{font-size:19px;min-width:34px;text-align:center}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pay div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-weight:800;font-size:14px}
+.pay span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:4px;line-height:1.7}
+.totalbar{position:sticky;bottom:96px;margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
+.totalbar .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.totalbar .row b{color:var(--text)}.totalbar .big{font-size:19px;color:var(--cyan)!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:800;font-size:13px;padding:9px 15px;border-radius:999px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none}
+.empty{text-align:center;padding:34px 18px}
+.empty .ic{font-size:52px}.empty b{display:block;font-size:17px;margin:12px 0 6px}
+.empty p{color:var(--muted);font-size:14px;line-height:2;margin:0 0 16px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.presets a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;text-align:center;font-weight:800;font-size:14px}
+.presets span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.menu{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.menu a,.menu div{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;cursor:pointer}
+.menu a:last-child,.menu div:last-child{border-bottom:none}
+.menu span{color:var(--muted)}
+.theme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.theme button{font-family:inherit;font-weight:800;padding:11px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.theme button.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none}
 .os{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.os button{font-family:inherit;font-weight:800;font-size:14px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
-.os button.on{color:#fff;background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent}
+.os button{font-family:inherit;font-weight:800;font-size:13.5px;padding:12px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.os button.on{color:#fff;background:linear-gradient(135deg,#0ea5e9,#2563eb);border:none}
 ol.guide{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14px;line-height:2.1}
 ol.guide b{color:var(--text)}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:9px}
 summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 details p{color:var(--muted);font-size:14px;line-height:2;margin:10px 0 2px}
-.links{display:grid;gap:10px}
-footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margin-top:34px}
-nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(5,11,26,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--cyan)}.stat span{color:var(--muted);font-size:12px;font-weight:700}
+.skel{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,var(--bg2),var(--bg));display:grid;place-items:center;transition:opacity .4s}
+.skel .box{text-align:center}.skel .lg{font-size:64px;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.08);opacity:1}}
+.shimmer{width:190px;height:14px;border-radius:8px;margin:16px auto 0;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sh 1.1s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 nav.bottom .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-nav.bottom a{text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:12px}
-nav.bottom a .ic{display:block;font-size:21px;margin-bottom:2px}
-nav.bottom a.on{color:var(--cyan)}
-@media(max-width:380px){.plans,.features{grid-template-columns:1fr 1fr}h1{font-size:29px}}
+nav.bottom button{background:none;border:none;font-family:inherit;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:12px;cursor:pointer}
+nav.bottom button .ic{display:block;font-size:21px;margin-bottom:2px}
+nav.bottom button.on{color:var(--cyan)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margin-top:30px}
 </style>
 </head>
 <body>
+<div class="skel" id="skel"><div class="box"><div class="lg">🛡️</div><b>ویپکس VIPAX</b><div class="shimmer"></div></div></div>
 <div class="wrap">
+<div class="topbar">
+  <div class="brand"><div class="lg">🛡️</div><div>ویپکس VIPAX<small>فیلترشکن مولتی‌لوکیشن ⚡</small></div></div>
+  <button class="bell" onclick="go('support')" aria-label="اعلان‌ها">🔔<i></i></button>
+</div>
 
-  <header class="hero" id="home">
-    <div class="logo">🛡️</div>
-    <h1>ویپکس <span class="en">VIPAX</span></h1>
-    <p class="tag">فیلترشکن مولتی‌لوکیشن با سرعت بالا 💎<br>بدون محدودیت، به شبکهٔ جهانی وصل شو.</p>
-    <div class="badges">
-      <span class="badge">🌍 مولتی‌لوکیشن</span>
-      <span class="badge">🚀 سرعت بالا</span>
-      <span class="badge">👥 کاربر نامحدود</span>
-      <span class="badge gold">🎁 تست رایگان</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>🛒 خرید اشتراک</a>
-      <a class="btn btn-green" href="https://t.me/VipaxShopBot" data-link>🎁 تست رایگان</a>
-    </div>
-  </header>
+<!-- خانه -->
+<div class="page on" id="p-home">
+  <h1 id="greet">سلام 👋</h1>
+  <p class="sub">بدون محدودیت به شبکهٔ جهانی وصل شو؛ سرعت بالا، کاربر نامحدود روی همهٔ پلن‌ها.</p>
+  <button class="btn btn-primary" onclick="go('buy')">🛒 خرید اشتراک</button>
+  <div class="card gold">
+    <h2>🎁 اول تست کن، بعد بخر</h2>
+    <p class="sub" style="margin-bottom:12px">تست رایگان بگیر و خودت سرعت و کیفیت اتصال را امتحان کن.</p>
+    <a class="btn btn-green" href="https://t.me/VipaxShopBot" data-link>🎁 دریافت تست رایگان</a>
+  </div>
+  <div class="walletcard">
+    <div class="lbl">💳 کیف پول ویپکس</div>
+    <div class="bal">— تومان</div>
+    <div class="lbl">موجودی و شارژ کیف پول در ربات نمایش داده می‌شود.</div>
+    <div class="row"><a href="https://t.me/VipaxShopBot" data-link>➕ افزایش موجودی</a><a href="https://t.me/VipaxShopBot" data-link>🎁 کد هدیه</a></div>
+  </div>
+  <div class="grid">
+    <div class="quick" onclick="go('buy')"><span class="ic">🛒</span>خرید</div>
+    <div class="quick" onclick="go('services')"><span class="ic">📦</span>سرویس‌ها</div>
+    <div class="quick" onclick="go('wallet')"><span class="ic">💳</span>کیف پول</div>
+    <div class="quick" onclick="go('referral')"><span class="ic">🔗</span>دعوت دوستان</div>
+    <div class="quick" onclick="go('guide')"><span class="ic">📚</span>آموزش اتصال</div>
+    <div class="quick" onclick="go('support')"><span class="ic">🎧</span>پشتیبانی</div>
+    <a class="quick" href="https://t.me/theVipax" data-link><span class="ic">📢</span>کانال</a>
+    <div class="quick" onclick="go('profile')"><span class="ic">👤</span>حساب من</div>
+  </div>
+  <div class="badges"><span class="badge">🌍 مولتی‌لوکیشن</span><span class="badge">🚀 سرعت بالا</span><span class="badge">👥 کاربر نامحدود</span><span class="badge gold">🎁 تست رایگان</span></div>
+  <div class="card">
+    <h2>⭐ پلن‌های پرطرفدار</h2>
+    <p class="sub">پلن سه‌ماهه برای هر ماه ارزان‌تر تمام می‌شود.</p>
+    <div class="plans" id="featured"></div>
+    <button class="btn btn-ghost" style="margin-top:14px" onclick="go('buy')">مشاهدهٔ همهٔ پلن‌ها</button>
+  </div>
+  <div class="card gold">
+    <h2>🎉 قرعه‌کشی اشتراک رایگان</h2>
+    <p class="sub" style="margin-bottom:12px">یک اشتراک یک‌ماههٔ رایگان در کانال قرعه‌کشی می‌شود؛ قرعه‌کشی <b>۱ ژانویه</b> و اعلام برنده در کانال. عضو شو و پست را برای دوستت بفرست.</p>
+    <a class="btn btn-ghost" href="https://t.me/theVipax" data-link>📢 ورود به کانال ویپکس</a>
+  </div>
+  <div class="card">
+    <h2>🔗 دوستت را دعوت کن</h2>
+    <p class="sub" style="margin-bottom:12px">لینک دعوت اختصاصی‌ات در ربات است؛ برای دوستت بفرست تا او هم تست رایگان بگیرد.</p>
+    <button class="btn btn-primary" onclick="go('referral')">مشاهدهٔ لینک دعوت</button>
+  </div>
+</div>
 
-  <section>
-    <h2>چرا ویپکس؟</h2>
-    <p class="sub">هر اشتراک روی همهٔ دستگاه‌های خانواده کار می‌کند؛ یک خرید، برای همه.</p>
-    <div class="features">
-      <div class="feature"><div class="ic">🌍</div><b>مولتی‌لوکیشن</b><span>لوکیشن‌های متنوع برای اتصال پایدارتر در هر شرایطی</span></div>
-      <div class="feature"><div class="ic">🚀</div><b>سرعت بالا</b><span>مناسب اینستاگرام، یوتیوب، بازی و کار روزانه</span></div>
-      <div class="feature"><div class="ic">👥</div><b>کاربر نامحدود</b><span>روی همهٔ پلن‌ها، بدون محدودیت تعداد کاربر</span></div>
-      <div class="feature"><div class="ic">🎁</div><b>تست رایگان</b><span>قبل از خرید، خودت امتحانش کن و بعد تصمیم بگیر</span></div>
+<!-- خرید -->
+<div class="page" id="p-buy">
+  <h1>🛒 خرید اشتراک</h1>
+  <p class="sub">پلنت را انتخاب کن؛ سفارش نهایی در ربات ثبت می‌شود.</p>
+  <div class="stepsbar">
+    <div class="st on"><i>۱</i>انتخاب پلن</div><div class="ln"></div>
+    <div class="st on"><i>۲</i>تکمیل سفارش</div><div class="ln"></div>
+    <div class="st"><i>۳</i>پرداخت در ربات</div>
+  </div>
+  <div class="toggle">
+    <button id="t1" class="on" onclick="setTerm(1)">یک‌ماهه<small>شروع سریع</small></button>
+    <button id="t3" onclick="setTerm(3)">سه‌ماهه<small>به‌صرفه‌تر</small></button>
+  </div>
+  <div class="plans" id="plans"></div>
+  <div class="card">
+    <h2>💰 جدول تعرفه‌ها</h2>
+    <p class="sub">مقایسهٔ سریع همهٔ پلن‌ها؛ همه کاربر نامحدود دارند.</p>
+    <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th><th>هر گیگ (۱ ماهه)</th></tr></thead><tbody id="tariffs"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>🧾 تکمیل سفارش</h2>
+    <div class="field"><label>تعداد اشتراک (۱ تا ۲۰)</label>
+      <div class="stepper"><button onclick="setQty(-1)">−</button><b id="qtyText">۱</b><button onclick="setQty(1)">+</button></div>
     </div>
-  </section>
-
-  <section id="buy">
-    <h2>پلن‌ها و قیمت‌ها</h2>
-    <p class="sub">پلن سه‌ماهه برای هر ماه ارزان‌تر تمام می‌شود. روی پلن موردنظرت بزن و سفارش بده.</p>
-    <div class="toggle" role="tablist">
-      <button id="t1" class="on" onclick="setTerm(1)">یک‌ماهه<small>شروع سریع</small></button>
-      <button id="t3" onclick="setTerm(3)">سه‌ماهه<small>به‌صرفه‌تر</small></button>
-    </div>
-    <div class="plans" id="plans"></div>
-    <div class="orderbar">
-      <div class="row"><span>تعداد اشتراک</span>
-        <span style="display:flex;gap:8px;align-items:center">
-          <button class="btn btn-ghost" style="padding:6px 14px" onclick="setQty(-1)">−</button>
-          <b id="qtyText">۱</b>
-          <button class="btn btn-ghost" style="padding:6px 14px" onclick="setQty(1)">+</button>
-        </span>
+    <div class="field"><label>نام دلخواه سرویس (اختیاری)</label><input id="svcName" placeholder="مثلاً: اشتراک من"></div>
+    <div class="field"><label>کد تخفیف (اختیاری)</label><input id="disc" placeholder="اگر کد داری، در ربات اعمال می‌شود"></div>
+    <div class="field"><label>روش پرداخت در ربات</label>
+      <div class="pay">
+        <div>💰 کیف پول<span>پرداخت سریع با موجودی کیف پول</span></div>
+        <div>🏦 کارت‌به‌کارت<span>ارسال رسید و تأیید در ربات</span></div>
       </div>
-      <div class="row"><span>پلن انتخابی تو</span><b id="selText">—</b></div>
-      <div class="row"><span>مبلغ قابل پرداخت</span><b id="totalText" style="color:var(--cyan)">—</b></div>
-      <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>🛒 سفارش در ربات ویپکس</a>
     </div>
-  </section>
-
-  <section id="trial">
-    <div class="card gold">
-      <h2>🎁 اول تست کن، بعد بخر</h2>
-      <p class="sub" style="margin-bottom:14px">برای دریافت تست رایگان وارد ربات شو و روی «تست رایگان» بزن؛ خودت سرعت و کیفیت اتصال را امتحان کن.</p>
-      <a class="btn btn-green" href="https://t.me/VipaxShopBot" data-link>🎁 دریافت تست رایگان</a>
-    </div>
-  </section>
-
-  <section>
+  </div>
+  <div class="totalbar">
+    <div class="row"><span>پلن انتخابی</span><b id="selText">—</b></div>
+    <div class="row"><span>مبلغ قابل پرداخت</span><b class="big" id="totalText">—</b></div>
+    <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>🛒 ادامه و سفارش در ربات</a>
+  </div>
+  <div class="card">
     <h2>خرید در ۳ قدم</h2>
-    <p class="sub">ساده و سریع، همین‌جا در تلگرام.</p>
-    <div class="steps">
-      <div class="step"><div class="n">۱</div><div><b>پلنت را انتخاب کن</b><span>حجم و مدت مناسب استفاده‌ات را از ربات یا همین صفحه انتخاب کن.</span></div></div>
-      <div class="step"><div class="n">۲</div><div><b>پرداخت کن</b><span>پرداخت کارت‌به‌کارت است؛ رسید را در ربات بفرست تا بررسی شود.</span></div></div>
-      <div class="step"><div class="n">۳</div><div><b>لینک اشتراک را بگیر</b><span>بعد از تأیید پرداخت، لینک اشتراک برایت ارسال می‌شود؛ وصل شو و لذت ببر ⚡</span></div></div>
+    <p class="sub" style="margin:0">۱) پلن را انتخاب کن · ۲) در ربات پرداخت کن و رسید بفرست · ۳) لینک اشتراک را بگیر و وصل شو ⚡</p>
+  </div>
+</div>
+
+<!-- سرویس‌ها -->
+<div class="page" id="p-services">
+  <h1>📦 سرویس‌های من</h1>
+  <p class="sub">وضعیت، حجم و تاریخ انقضای اشتراک‌هایت در ربات مدیریت می‌شود.</p>
+  <div class="field"><input id="svcSearch" placeholder="🔎 جست‌وجوی سرویس…" oninput="haptic()"></div>
+  <div class="chips">
+    <button class="chip on" onclick="chip(this)">همه</button>
+    <button class="chip" onclick="chip(this)">🟢 فعال</button>
+    <button class="chip" onclick="chip(this)">⏳ رو به اتمام</button>
+    <button class="chip" onclick="chip(this)">🔴 منقضی</button>
+  </div>
+  <div class="card empty">
+    <div class="ic">📦</div><b>سرویس‌هایت در ربات است</b>
+    <p>برای دیدن اشتراک‌ها، تمدید یا خرید حجم اضافه وارد ربات شو. هنوز اشتراک نداری؟ اول تست رایگان بگیر.</p>
+    <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>📦 مشاهدهٔ سرویس‌ها در ربات</a>
+    <a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot" data-link>🎁 دریافت تست رایگان</a>
+  </div>
+</div>
+
+<!-- کیف پول -->
+<div class="page" id="p-wallet">
+  <h1>💳 کیف پول</h1>
+  <p class="sub">با موجودی کیف پول، خرید و تمدید سریع‌تر انجام می‌شود.</p>
+  <div class="walletcard" style="margin-top:6px">
+    <div class="lbl">موجودی فعلی</div><div class="bal">— تومان</div>
+    <div class="lbl">موجودی واقعی در ربات نمایش داده می‌شود.</div>
+    <div class="row"><a href="https://t.me/VipaxShopBot" data-link>➕ افزایش موجودی</a><a href="https://t.me/VipaxShopBot" data-link>📜 تراکنش‌ها</a></div>
+  </div>
+  <div class="card">
+    <h2>شارژ سریع</h2><p class="sub">مبلغ را انتخاب کن و در ربات شارژ را کامل کن.</p>
+    <div class="presets">
+      <a href="https://t.me/VipaxShopBot" data-link>۱۰۰٬۰۰۰<span>تومان</span></a>
+      <a href="https://t.me/VipaxShopBot" data-link>۲۰۰٬۰۰۰<span>تومان</span></a>
+      <a href="https://t.me/VipaxShopBot" data-link>۵۰۰٬۰۰۰<span>تومان</span></a>
     </div>
-  </section>
+  </div>
+  <div class="card">
+    <h2>🎁 کد هدیه</h2>
+    <div class="field"><input placeholder="کد هدیه‌ات را اینجا وارد کن"></div>
+    <a class="btn btn-ghost" style="margin-top:12px" href="https://t.me/VipaxShopBot" data-link>ثبت کد در ربات</a>
+  </div>
+  <div class="card empty"><div class="ic">📜</div><b>تراکنش‌ها</b><p>تاریخچهٔ شارژ و خریدهایت در ربات قابل مشاهده است.</p>
+    <a class="btn btn-ghost" href="https://t.me/VipaxShopBot" data-link>مشاهده در ربات</a></div>
+</div>
 
-  <section id="guide">
-    <h2>آموزش اتصال</h2>
-    <p class="sub">سیستم‌عامل دستگاهت را انتخاب کن.</p>
-    <div class="os">
-      <button class="on" onclick="setOs('android',this)">📱 اندروید</button>
-      <button onclick="setOs('ios',this)">🍎 آیفون</button>
-      <button onclick="setOs('windows',this)">🪟 ویندوز</button>
-      <button onclick="setOs('mac',this)">💻 مک</button>
+<!-- پروفایل -->
+<div class="page" id="p-profile">
+  <h1>👤 پروفایل</h1>
+  <div class="card" style="text-align:center">
+    <div style="font-size:54px">🛡️</div>
+    <b id="uName" style="font-size:18px">کاربر ویپکس</b>
+    <p class="sub" id="uId" style="margin:6px 0 12px">شناسهٔ تلگرام در ربات نمایش داده می‌شود.</p>
+    <button class="btn btn-ghost" onclick="copyId()">📋 کپی شناسه</button>
+  </div>
+  <div class="card">
+    <h2>🎨 ظاهر برنامه</h2>
+    <div class="theme">
+      <button id="th-light" onclick="setTheme('light')">☀️ روشن</button>
+      <button id="th-dark" onclick="setTheme('dark')">🌙 تیره</button>
+      <button id="th-system" onclick="setTheme('system')">📱 سیستم</button>
     </div>
-    <div class="card"><ol class="guide" id="guideList"></ol></div>
-  </section>
+  </div>
+  <div class="menu">
+    <div onclick="go('buy')">💰 تعرفه‌ها و خرید <span>‹</span></div>
+    <a href="https://t.me/VipaxShopBot" data-link>🎁 تست رایگان <span>‹</span></a>
+    <div onclick="go('referral')">🔗 دعوت دوستان <span>‹</span></div>
+    <div onclick="go('guide')">📚 آموزش اتصال <span>‹</span></div>
+    <div onclick="go('support')">🎫 تیکت و پشتیبانی <span>‹</span></div>
+    <a href="https://t.me/theVipax" data-link>📢 کانال ویپکس <span>‹</span></a>
+    <a href="https://t.me/itsyouguys" data-link>💬 سفارش و پشتیبانی <span>‹</span></a>
+  </div>
+</div>
 
-  <section>
-    <div class="card gold">
-      <h2>🎉 قرعه‌کشی اشتراک رایگان</h2>
-      <p class="sub" style="margin-bottom:14px">در کانال ویپکس یک اشتراک یک‌ماههٔ رایگان قرعه‌کشی می‌شود؛ قرعه‌کشی <b style="color:var(--text)">۱ ژانویه</b> برگزار و برنده در کانال اعلام می‌شود. برای شرکت، عضو کانال شو و پست قرعه‌کشی را برای دوستت بفرست.</p>
-      <a class="btn btn-ghost" href="https://t.me/theVipax" data-link>📢 ورود به کانال ویپکس</a>
-    </div>
-  </section>
+<!-- دعوت -->
+<div class="page" id="p-referral">
+  <div class="card gold" style="text-align:center;margin-top:6px">
+    <div style="font-size:56px">🔗</div>
+    <h1>دوستت را دعوت کن</h1>
+    <p class="sub">لینک دعوت اختصاصی‌ات را بفرست تا دوستت هم با تست رایگان شروع کند. جزئیات و آمار دعوت‌ها در ربات است.</p>
+    <button class="btn btn-primary" onclick="shareInvite()">📤 اشتراک‌گذاری دعوت</button>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="copyInvite()">📋 کپی لینک ربات</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>—</b><span>دعوت‌شده‌ها</span></div>
+    <div class="stat"><b>—</b><span>خریدها</span></div>
+    <div class="stat"><b>—</b><span>درآمد دعوت</span></div>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:12px">آمار واقعی زیرمجموعه‌گیری در ربات نمایش داده می‌شود.</p>
+  <a class="btn btn-ghost" href="https://t.me/VipaxShopBot" data-link>🔗 لینک دعوت اختصاصی در ربات</a>
+</div>
 
-  <section id="faq">
-    <h2>سؤالات متداول</h2>
-    <p class="sub">پاسخ سؤال‌های پرتکرار مشتری‌ها.</p>
-    <details><summary>تست رایگان چطور می‌گیرم؟</summary><p>وارد ربات ویپکس شو و روی دکمهٔ «تست رایگان» بزن؛ درخواستت ثبت می‌شود و تست برایت ارسال می‌شود تا قبل از خرید، کیفیت اتصال را خودت بررسی کنی.</p></details>
-    <details><summary>هر اشتراک چند کاربر دارد؟</summary><p>همهٔ پلن‌های ویپکس کاربر نامحدود دارند؛ می‌توانی روی چند دستگاه و برای اعضای خانواده از یک اشتراک استفاده کنی.</p></details>
-    <details><summary>پرداخت چطور انجام می‌شود؟</summary><p>پرداخت کارت‌به‌کارت است. بعد از انتخاب پلن در ربات، راه پرداخت نمایش داده می‌شود و رسید را همان‌جا ارسال می‌کنی.</p></details>
-    <details><summary>کدام حجم برای من مناسب است؟</summary><p>برای شبکه‌های اجتماعی و پیام‌رسان‌ها حجم‌های کمتر کافی است؛ برای ویدیو و یوتیوب حجم بالاتر بگیر. اگر بین دو پلن مرددی، اول تست رایگان بگیر.</p></details>
-    <details><summary>اشتراکم چطور تمدید می‌شود؟</summary><p>از داخل ربات، در بخش «سرویس‌های من» می‌توانی سرویس‌ات را ببینی و برای تمدید اقدام کنی؛ یا به پشتیبانی پیام بده.</p></details>
-  </section>
+<!-- پشتیبانی -->
+<div class="page" id="p-support">
+  <h1>🎧 پشتیبانی</h1>
+  <p class="sub">پاسخ سؤال‌های پرتکرار؛ اگر حل نشد، در ربات تیکت ثبت کن.</p>
+  <details><summary>تست رایگان چطور می‌گیرم؟</summary><p>وارد ربات ویپکس شو و روی «تست رایگان» بزن؛ درخواستت ثبت می‌شود و تست برایت ارسال می‌شود تا قبل از خرید کیفیت اتصال را بررسی کنی.</p></details>
+  <details><summary>هر اشتراک چند کاربر دارد؟</summary><p>همهٔ پلن‌های ویپکس کاربر نامحدود دارند؛ روی چند دستگاه و برای اعضای خانواده از یک اشتراک استفاده کن.</p></details>
+  <details><summary>پرداخت چطور انجام می‌شود؟</summary><p>پرداخت کارت‌به‌کارت یا از کیف پول ربات است؛ رسید را همان‌جا ارسال می‌کنی و بعد از تأیید، لینک اشتراک ارسال می‌شود.</p></details>
+  <details><summary>کدام حجم برای من مناسب است؟</summary><p>برای شبکه‌های اجتماعی حجم کمتر کافی است؛ برای ویدیو و یوتیوب حجم بالاتر بگیر. مرددی؟ اول تست رایگان بگیر.</p></details>
+  <details><summary>اشتراکم چطور تمدید می‌شود؟</summary><p>در ربات، بخش «سرویس‌های من» اشتراکت را ببین و تمدید کن؛ یا به پشتیبانی پیام بده.</p></details>
+  <details><summary>وصل نمی‌شوم، چه کار کنم؟</summary><p>اشتراک را در اپ به‌روزرسانی کن و لوکیشن دیگری را امتحان کن؛ اگر باز هم وصل نشد، در ربات تیکت ثبت کن تا بررسی شود.</p></details>
+  <a class="btn btn-primary" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link>🎫 ثبت تیکت در ربات</a>
+  <a class="btn btn-ghost" style="margin-top:10px" href="https://t.me/itsyouguys" data-link>💬 پیام به پشتیبانی</a>
+</div>
 
-  <section id="panel">
-    <h2>🌐 پنل من</h2>
-    <p class="sub">سرویس‌ها، کیف پول و حساب‌ات را از ربات مدیریت کن؛ تمدید و خرید حجم اضافه هم همان‌جاست.</p>
-    <div class="features">
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">📦</div><b>سرویس‌های من</b><span>وضعیت، انقضا و تمدید اشتراک‌ها</span></a>
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">💳</div><b>کیف پول</b><span>موجودی و افزایش اعتبار برای خرید سریع‌تر</span></a>
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">👤</div><b>حساب کاربری</b><span>مشخصات حساب و خریدهای قبلی</span></a>
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">🔗</div><b>زیرمجموعه‌گیری</b><span>لینک دعوت اختصاصی‌ات را برای دوستت بفرست</span></a>
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">🎁</div><b>کد هدیه و تخفیف</b><span>کد داری؟ هنگام خرید در ربات واردش کن</span></a>
-      <a class="feature" href="https://t.me/VipaxShopBot" data-link><div class="ic">🎫</div><b>تیکت پشتیبانی</b><span>مشکل اتصال داری؟ در ربات تیکت ثبت کن</span></a>
-    </div>
-  </section>
+<!-- آموزش -->
+<div class="page" id="p-guide">
+  <h1>📚 آموزش اتصال</h1>
+  <p class="sub">سیستم‌عامل دستگاهت را انتخاب کن.</p>
+  <div class="os">
+    <button class="on" onclick="setOs('android',this)">📱 اندروید</button>
+    <button onclick="setOs('ios',this)">🍎 آیفون</button>
+    <button onclick="setOs('windows',this)">🪟 ویندوز</button>
+    <button onclick="setOs('mac',this)">💻 مک</button>
+  </div>
+  <div class="card"><ol class="guide" id="guideList"></ol></div>
+  <a class="btn btn-green" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link>🎁 اول تست رایگان بگیر</a>
+</div>
 
-  <section id="support">
-    <h2>پشتیبانی و ارتباط</h2>
-    <p class="sub">هر سؤالی داری، اینجاییم.</p>
-    <div class="links">
-      <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>🤖 ربات فروش ویپکس</a>
-      <a class="btn btn-ghost" href="https://t.me/theVipax" data-link>📢 کانال ویپکس</a>
-      <a class="btn btn-ghost" href="https://t.me/itsyouguys" data-link>💬 پشتیبانی و سفارش</a>
-    </div>
-  </section>
-
-  <footer>ویپکس ⚡ فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از ۱۰ گیگ ماهانه ۱۰۰ هزار تومان · کاربر نامحدود · تست رایگان</footer>
+<footer>ویپکس ⚡ فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از ۱۰ گیگ ماهانه ۱۰۰ هزار تومان · کاربر نامحدود · تست رایگان</footer>
 </div>
 
 <nav class="bottom"><div class="in">
-  <a href="#home" class="on"><span class="ic">🏠</span>خانه</a>
-  <a href="#buy"><span class="ic">🛒</span>خرید</a>
-  <a href="#trial"><span class="ic">🎁</span>تست رایگان</a>
-  <a href="#guide"><span class="ic">📚</span>آموزش</a>
-  <a href="#support"><span class="ic">🎧</span>پشتیبانی</a>
+  <button class="on" data-nav="home" onclick="go('home')"><span class="ic">🏠</span>خانه</button>
+  <button data-nav="buy" onclick="go('buy')"><span class="ic">🛒</span>خرید</button>
+  <button data-nav="services" onclick="go('services')"><span class="ic">📦</span>سرویس‌ها</button>
+  <button data-nav="wallet" onclick="go('wallet')"><span class="ic">💳</span>کیف پول</button>
+  <button data-nav="profile" onclick="go('profile')"><span class="ic">👤</span>پروفایل</button>
 </div></nav>
 
 <script>
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 function haptic(){ if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impactOccurred('light'); } catch(e){} } }
+setTimeout(function(){ var s=document.getElementById('skel'); s.style.opacity='0'; setTimeout(function(){s.remove();},420); }, 650);
+
+var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+var firstName = user && user.first_name && user.first_name !== 'Un' + 'known' ? user.first_name : '';
+document.getElementById('greet').textContent = firstName ? 'سلام ' + firstName + ' 👋' : 'سلام 👋';
+if (user) {
+  document.getElementById('uName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'کاربر ویپکس';
+  document.getElementById('uId').textContent = 'شناسهٔ تلگرام: ' + user.id + (user.username ? ' · @' + user.username : '');
+}
+function copyText(t, msg){
+  haptic();
+  if (navigator.clipboard) navigator.clipboard.writeText(t);
+  if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
+}
+function copyId(){ copyText(user ? String(user.id) : 'https://t.me/VipaxShopBot', 'کپی شد ✅'); }
+function copyInvite(){ copyText('https://t.me/VipaxShopBot', 'لینک کپی شد ✅ لینک دعوت اختصاصی‌ات در ربات است.'); }
+function shareInvite(){
+  haptic();
+  var url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/VipaxShopBot') +
+    '&text=' + encodeURIComponent('⚡ ویپکس | فیلترشکن مولتی‌لوکیشن، کاربر نامحدود و تست رایگان قبل از خرید 🎁');
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+}
 document.querySelectorAll('[data-link]').forEach(function(a){
   a.addEventListener('click', function(ev){
     haptic();
     if (tg && tg.openTelegramLink) { ev.preventDefault(); tg.openTelegramLink(a.href); }
   });
 });
-document.querySelectorAll('nav.bottom a').forEach(function(a){
-  a.addEventListener('click', function(){
-    haptic();
-    document.querySelectorAll('nav.bottom a').forEach(function(x){x.classList.remove('on')});
-    a.classList.add('on');
+var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:'profile',support:'profile',guide:'home'};
+function go(page){
+  haptic();
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  document.getElementById('p-' + page).classList.add('on');
+  document.querySelectorAll('nav.bottom button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.nav === NAVMAP[page]);
   });
-});
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function chip(el){
+  haptic();
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+  el.classList.add('on');
+}
+function setTheme(mode){
+  haptic();
+  try { localStorage.setItem('vipax-theme', mode); } catch(e){}
+  var dark = mode === 'dark' || (mode === 'system' && (!tg || tg.colorScheme !== 'light') && window.matchMedia('(prefers-color-scheme: dark)').matches) || (mode === 'system' && tg && tg.colorScheme === 'dark');
+  document.body.classList.toggle('light', !dark);
+  ['light','dark','system'].forEach(function(m){
+    document.getElementById('th-' + m).classList.toggle('on', m === mode);
+  });
+  if (tg && tg.setHeaderColor) { try { tg.setHeaderColor(dark ? '#050b1a' : '#eef5ff'); } catch(e){} }
+}
+var savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('vipax-theme') || 'dark'; } catch(e){}
+setTheme(savedTheme);
 
 var PLANS = {
-  1: [ {gb:10,price:100000},{gb:15,price:140000},{gb:20,price:180000,pop:true},{gb:30,price:250000},{gb:40,price:300000},{gb:50,price:350000} ],
-  3: [ {gb:10,price:250000},{gb:15,price:350000},{gb:20,price:450000,pop:true},{gb:30,price:600000},{gb:40,price:700000},{gb:50,price:800000} ]
+  1: [{gb:10,price:100000},{gb:15,price:140000},{gb:20,price:180000,pop:true},{gb:30,price:250000},{gb:40,price:300000},{gb:50,price:350000}],
+  3: [{gb:10,price:250000},{gb:15,price:350000},{gb:20,price:450000,pop:true},{gb:30,price:600000},{gb:40,price:700000},{gb:50,price:800000}]
 };
 var term = 1, selected = 2, qty = 1;
-function setQty(d){ qty = Math.min(20, Math.max(1, qty + d)); haptic(); renderPlans(); }
 function fa(n){ return n.toLocaleString('fa-IR'); }
+function planCard(p, i, onclick){
+  var perGb = Math.round(p.price / p.gb);
+  var perMonth = Math.round(p.price / term);
+  return '<div class="plan' + (i === selected ? ' sel' : '') + '" onclick="' + onclick + '(' + i + ')">' +
+    (p.pop ? '<span class="pop">پیشنهاد ما ⭐</span>' : '') +
+    '<div class="gb">' + fa(p.gb) + ' <small>گیگ</small></div>' +
+    '<div class="price">' + fa(p.price) + ' تومان</div>' +
+    '<div class="per">هر گیگ ' + fa(perGb) + ' تومان' + (term === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '<br>کاربر نامحدود 👥</div></div>';
+}
 function renderPlans(){
-  var box = document.getElementById('plans'); box.innerHTML = '';
-  PLANS[term].forEach(function(p, i){
-    var d = document.createElement('div');
-    d.className = 'plan' + (i === selected ? ' sel' : '');
-    var perMonth = Math.round(p.price / term);
-    d.innerHTML = (p.pop ? '<span class="pop">پیشنهاد ما ⭐</span>' : '') +
-      '<div class="gb">' + fa(p.gb) + ' <small>گیگ</small></div>' +
-      '<div class="price">' + fa(p.price) + ' تومان</div>' +
-      '<div class="per">' + (term === 3 ? 'ماهانه ' + fa(perMonth) + ' تومان · ' : '') + 'کاربر نامحدود 👥</div>';
-    d.onclick = function(){ selected = i; haptic(); renderPlans(); };
-    box.appendChild(d);
-  });
+  document.getElementById('plans').innerHTML = PLANS[term].map(function(p,i){ return planCard(p,i,'pick'); }).join('');
+  document.getElementById('featured').innerHTML = [PLANS[term][0], PLANS[term][2]].map(function(p){
+    return planCard(p, PLANS[term].indexOf(p), 'pickHome');
+  }).join('');
   var p = PLANS[term][selected];
-  document.getElementById('selText').textContent =
-    fa(p.gb) + ' گیگ · ' + (term === 1 ? 'یک‌ماهه' : 'سه‌ماهه') + ' · ' + fa(p.price) + ' تومان';
+  document.getElementById('selText').textContent = fa(p.gb) + ' گیگ · ' + (term === 1 ? 'یک‌ماهه' : 'سه‌ماهه') + ' × ' + fa(qty);
   document.getElementById('qtyText').textContent = fa(qty);
   document.getElementById('totalText').textContent = fa(p.price * qty) + ' تومان';
 }
+function pick(i){ selected = i; haptic(); renderPlans(); }
+function pickHome(i){ selected = i; haptic(); renderPlans(); go('buy'); }
+function setQty(d){ qty = Math.min(20, Math.max(1, qty + d)); haptic(); renderPlans(); }
 function setTerm(t){
   term = t; haptic();
   document.getElementById('t1').classList.toggle('on', t === 1);
   document.getElementById('t3').classList.toggle('on', t === 3);
   renderPlans();
 }
+document.getElementById('tariffs').innerHTML = PLANS[1].map(function(p, i){
+  return '<tr><td><b>' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td><td>' + fa(Math.round(p.price / p.gb)) + '</td></tr>';
+}).join('');
 renderPlans();
 
 var GUIDES = {
@@ -278,8 +456,7 @@ function setOs(os, btn){
   haptic();
   document.querySelectorAll('.os button').forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
-  document.getElementById('guideList').innerHTML =
-    GUIDES[os].map(function(s){ return '<li>' + s + '</li>'; }).join('');
+  document.getElementById('guideList').innerHTML = GUIDES[os].map(function(s){ return '<li>' + s + '</li>'; }).join('');
 }
 setOs('android', document.querySelector('.os button'));
 </script>
