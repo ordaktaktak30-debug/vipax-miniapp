@@ -356,8 +356,8 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
 
   <div class="walletcard rise d2">
     <div class="lbl">💳 کیف پول ویپکس</div>
-    <div class="bal">— تومان</div>
-    <div class="lbl">موجودی و شارژ کیف پول در ربات نمایش داده می‌شود.</div>
+    <div class="bal" id="homeBal">— تومان</div>
+    <div class="lbl" id="homeBalNote">موجودی و شارژ کیف پول در ربات نمایش داده می‌شود.</div>
     <div class="row">
       <a href="https://t.me/VipaxShopBot" data-link>➕ افزایش موجودی</a>
       <a href="https://t.me/VipaxShopBot" data-link>🎁 کد هدیه</a>
@@ -482,7 +482,8 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     <button class="chip" onclick="chip(this)">⏳ رو به اتمام</button>
     <button class="chip" onclick="chip(this)">🔴 منقضی</button>
   </div>
-  <div class="card empty">
+  <div id="svcList"></div>
+  <div class="card empty" id="svcEmpty">
     <div class="orb"><svg class="ic"><use href="#i-box"/></svg></div>
     <b>سرویس‌هایت در ربات است</b>
     <p>برای دیدن اشتراک‌ها، تمدید یا خرید حجم اضافه وارد ربات شو.<br>هنوز اشتراک نداری؟ اول تست رایگان بگیر.</p>
@@ -506,8 +507,8 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
   <p class="sub">با موجودی کیف پول، خرید و تمدید سریع‌تر انجام می‌شود.</p>
   <div class="walletcard">
     <div class="lbl">موجودی فعلی</div>
-    <div class="bal">— تومان</div>
-    <div class="lbl">موجودی واقعی در ربات نمایش داده می‌شود.</div>
+    <div class="bal" id="walletBal">— تومان</div>
+    <div class="lbl" id="walletBalNote">موجودی واقعی در ربات نمایش داده می‌شود.</div>
     <div class="row">
       <a href="https://t.me/VipaxShopBot" data-link>➕ افزایش موجودی</a>
       <a href="https://t.me/VipaxShopBot" data-link>📜 تراکنش‌ها</a>
@@ -532,8 +533,8 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     </div>
   </div>
   <div class="incentives">
-    <div class="incentive"><span class="qi q-gold"><svg class="ic"><use href="#i-gift"/></svg></span><b>گردونهٔ شانس</b><span>با هر سفارش پرداخت‌شده یک چرخش در ربات؛ جایزهٔ کیف پول تا ۲۰٬۰۰۰ تومان.</span></div>
-    <div class="incentive"><span class="qi q-violet"><svg class="ic"><use href="#i-ticket"/></svg></span><b>قرعه‌کشی ماهانهٔ ربات</b><span>بین خریداران، ۵۰٬۰۰۰ تومان اعتبار کیف پول.</span></div>
+    <div class="incentive"><span class="qi q-gold"><svg class="ic"><use href="#i-gift"/></svg></span><b>گردونهٔ شانس</b><span id="wheelStatus">با هر سفارش پرداخت‌شده یک چرخش در ربات؛ جایزهٔ کیف پول تا ۲۰٬۰۰۰ تومان.</span></div>
+    <div class="incentive"><span class="qi q-violet"><svg class="ic"><use href="#i-ticket"/></svg></span><b>قرعه‌کشی ماهانهٔ ربات</b><span id="lotteryStatus">بین خریداران، ۵۰٬۰۰۰ تومان اعتبار کیف پول.</span></div>
   </div>
   <div class="card gold">
     <div class="banner">
@@ -545,7 +546,7 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     </div>
     <a class="btn btn-gold" style="margin-top:16px" href="https://t.me/VipaxShopBot" data-link>ثبت کد هدیه در ربات</a>
   </div>
-  <div class="card empty">
+  <div class="card empty" id="txCard">
     <div class="orb"><svg class="ic"><use href="#i-card"/></svg></div>
     <b>تراکنش‌ها</b>
     <p>تاریخچهٔ شارژ و خریدهایت در ربات قابل مشاهده است.</p>
@@ -562,6 +563,7 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     <p class="sub" id="uId" style="margin:6px 0 16px">شناسهٔ تلگرام در ربات نمایش داده می‌شود.</p>
     <button class="btn btn-ghost" onclick="copyId()"><svg class="ic"><use href="#i-copy"/></svg>کپی شناسه</button>
   </div>
+  <div class="card hidden" id="ordersCard"><h2>🧾 سفارش‌های من</h2><div id="ordersList"></div></div>
   <div class="card">
     <h2>🎨 ظاهر برنامه</h2>
     <div class="theme">
@@ -596,12 +598,12 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     </div>
   </section>
   <div class="stats">
-    <div class="stat"><b>—</b><span>دعوت‌شده‌ها</span></div>
-    <div class="stat"><b>—</b><span>خریدها</span></div>
-    <div class="stat"><b>—</b><span>درآمد دعوت</span></div>
+    <div class="stat"><b id="refInvited">—</b><span>دعوت‌شده‌ها</span></div>
+    <div class="stat"><b id="refBuyers">—</b><span>خریدها</span></div>
+    <div class="stat"><b id="refEarned">—</b><span>درآمد دعوت</span></div>
   </div>
-  <p class="sub" style="text-align:center;margin-top:12px">آمار واقعی زیرمجموعه‌گیری در ربات نمایش داده می‌شود.</p>
-  <a class="btn btn-primary" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-link"/></svg>لینک دعوت اختصاصی در ربات</a>
+  <p class="sub" id="refNote" style="text-align:center;margin-top:12px">آمار واقعی زیرمجموعه‌گیری در ربات نمایش داده می‌شود.</p>
+  <a class="btn btn-primary" id="refLinkBtn" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-link"/></svg>لینک دعوت اختصاصی در ربات</a>
   <div class="card">
     <h2>چطور کار می‌کند؟</h2>
     <ol class="guide" style="margin-top:6px">
@@ -626,6 +628,12 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     <details><summary>تخفیف خرید اول و کش‌بک چطور است؟<span class="chev">‹</span></summary><p>خرید اولت ۱۰٪ تخفیف دارد و فقط یک بار اعمال می‌شود؛ مثلاً پلن ۱۰ گیگ یک‌ماهه به‌جای ۱۰۰٬۰۰۰ تومان، ۹۰٬۰۰۰ تومان می‌شود و تخفیف نهایی در فاکتور ربات دیده می‌شود. همچنین ۲٪ هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</p></details>
     <details><summary>گردونهٔ شانس و قرعه‌کشی ماهانه چیست؟<span class="chev">‹</span></summary><p>با هر سفارش پرداخت‌شده در ربات یک چرخش گردونه می‌گیری و جایزه‌اش اعتبار کیف پول تا ۲۰٬۰۰۰ تومان است. خریداران ربات همچنین در قرعه‌کشی ماهانهٔ ۵۰٬۰۰۰ تومان اعتبار کیف پول شرکت می‌کنند.</p></details>
     <details><summary>دعوت دوست چه مزیتی دارد؟<span class="chev">‹</span></summary><p>اگر دوستت با لینک دعوت اختصاصی تو وارد ربات شود و اولین خریدش پرداخت شود، ۱۰٪ مبلغ آن خرید به کیف پول تو در ربات برمی‌گردد.</p></details>
+  </div>
+  <div class="card hidden" id="ticketCard">
+    <h2>🎫 تیکت جدید</h2>
+    <div class="field"><textarea id="ticketText" rows="3" maxlength="2000" placeholder="مشکلت را بنویس…" style="width:100%"></textarea></div>
+    <button class="btn btn-primary" onclick="submitTicket()">ثبت تیکت</button>
+    <div id="myTickets" style="margin-top:12px"></div>
   </div>
   <a class="btn btn-primary" style="margin-top:16px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-ticket"/></svg>ثبت تیکت در ربات</a>
   <a class="btn btn-ghost" style="margin-top:10px" href="https://t.me/itsyouguys" data-link><svg class="ic"><use href="#i-head"/></svg>پیام به پشتیبانی</a>
@@ -678,10 +686,11 @@ function copyText(t, msg){
   if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
 }
 function copyId(){ copyText(user ? String(user.id) : 'https://t.me/VipaxShopBot', 'کپی شد ✅'); }
-function copyInvite(){ copyText('https://t.me/VipaxShopBot', 'لینک کپی شد ✅ لینک دعوت اختصاصی‌ات در ربات است.'); }
+var liveReferralLink = '';
+function copyInvite(){ copyText(liveReferralLink || 'https://t.me/VipaxShopBot', liveReferralLink ? 'لینک دعوت اختصاصی‌ات کپی شد ✅' : 'لینک کپی شد ✅ لینک دعوت اختصاصی‌ات در ربات است.'); }
 function shareInvite(){
   haptic();
-  var url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/VipaxShopBot') +
+  var url = 'https://t.me/share/url?url=' + encodeURIComponent(liveReferralLink || 'https://t.me/VipaxShopBot') +
     '&text=' + encodeURIComponent('⚡ ویپکس | فیلترشکن مولتی‌لوکیشن، کاربر نامحدود و تست رایگان قبل از خرید 🎁');
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
 }
@@ -769,7 +778,126 @@ function setTerm(t){
   term = t; haptic();
   document.getElementById('t1').classList.toggle('on', t === 1);
   document.getElementById('t3').classList.toggle('on', t === 3);
-  renderPlans();
+  
+/* ===== Live data API (Cloudflare Worker + D1) =====
+   Fill API_BASE with the deployed workers.dev URL, e.g.
+   'https://vipax-miniapp-api.<account>.workers.dev'. Empty = honest
+   fallback: placeholders stay and actions hand off to the bot. */
+var API_BASE = '';
+function apiHeaders(){
+  var h = {'Content-Type':'application/json'};
+  if (tg && tg.initData) h['X-Telegram-Init-Data'] = tg.initData;
+  else {
+    var t = new URLSearchParams(location.search).get('t');
+    if (t) h['X-Vipax-Token'] = t;
+  }
+  return h;
+}
+function api(path, opts){
+  opts = opts || {};
+  return fetch(API_BASE + path, {
+    method: opts.method || 'GET', headers: apiHeaders(),
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(function(r){
+    return r.json().then(function(j){
+      if (!r.ok) throw new Error(j.message || 'api error');
+      return j;
+    });
+  });
+}
+function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function faDate(ts){ return ts ? new Date(ts * 1000).toLocaleDateString('fa-IR') : '—'; }
+var ORDER_FA = {pending_payment:'در انتظار پرداخت', receipt_pending:'در انتظار تأیید رسید',
+  paid_awaiting_delivery:'پرداخت‌شده، در حال تحویل', delivered:'تحویل‌شده', cancelled:'لغوشده',
+  rejected:'ردشده'};
+var SVC_FA = {active:'🟢 فعال', expired:'🔴 منقضی', disabled:'⏸ غیرفعال', limited:'🟠 محدود'};
+function idemKey(prefix){
+  return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+}
+function loadLiveData(){
+  if (!API_BASE) return;
+  api('/api/me').then(function(me){
+    document.getElementById('homeBal').textContent = fa(me.wallet) + ' تومان';
+    document.getElementById('homeBalNote').textContent =
+      'سرویس فعال: ' + fa(me.active_services) + ' · خرید موفق: ' + fa(me.paid_orders);
+    document.getElementById('walletBal').textContent = fa(me.wallet) + ' تومان';
+    document.getElementById('walletBalNote').textContent = 'موجودی واقعی کیف پولت ✅';
+    if (me.wheel_spins_available > 0)
+      document.getElementById('wheelStatus').textContent =
+        '🎡 ' + fa(me.wheel_spins_available) + ' چرخش آماده داری؛ در ربات بچرخون و جایزه بگیر.';
+    if (me.lottery && me.lottery.entered)
+      document.getElementById('lotteryStatus').textContent = '✅ در قرعه‌کشی این ماه شرکت کردی؛ جایزه ۵۰٬۰۰۰ تومان اعتبار کیف پول.';
+    else if (me.lottery && me.lottery.eligible)
+      document.getElementById('lotteryStatus').textContent = 'می‌تونی در قرعه‌کشی این ماه شرکت کنی؛ جایزه ۵۰٬۰۰۰ تومان اعتبار کیف پول.';
+  }).catch(function(){});
+  api('/api/services').then(function(r){
+    if (!r.services.length) return;
+    document.getElementById('svcEmpty').classList.add('hidden');
+    document.getElementById('svcList').innerHTML = r.services.map(function(sv){
+      return '<div class="card"><b>' + fa(sv.gb) + ' گیگ · ' +
+        (sv.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + '</b>' +
+        '<p class="sub">' + esc(SVC_FA[sv.status] || sv.status) +
+        (sv.days_left != null ? ' · ' + fa(sv.days_left) + ' روز باقی‌مانده' : '') +
+        '<br>پایان: ' + faDate(sv.expires_at) + '</p>' +
+        (sv.link ? '<button class="btn btn-ghost" onclick="copyText(\'' +
+          esc(sv.link).replace(/'/g, '%27') + '\',\'لینک اشتراک کپی شد ✅\')">کپی لینک اشتراک</button>' : '') +
+        '</div>';
+    }).join('');
+  }).catch(function(){});
+  api('/api/wallet').then(function(w){
+    if (!w.transactions.length) return;
+    document.getElementById('txCard').innerHTML = '<b>تراکنش‌ها</b>' +
+      w.transactions.map(function(tx){
+        return '<div class="sumrow"><span>' + esc(tx.label) + '<br><small>' +
+          faDate(tx.created_at) + '</small></span><b>' +
+          (tx.amount >= 0 ? '+' : '−') + fa(Math.abs(tx.amount)) + ' تومان</b></div>';
+      }).join('');
+  }).catch(function(){});
+  api('/api/referral').then(function(r){
+    liveReferralLink = r.link;
+    document.getElementById('refInvited').textContent = fa(r.invited);
+    document.getElementById('refBuyers').textContent = fa(r.buyers);
+    document.getElementById('refEarned').textContent = fa(r.earned) + ' تومان';
+    document.getElementById('refNote').textContent = 'آمار واقعی دعوت‌های تو ✅';
+    var btn = document.getElementById('refLinkBtn');
+    btn.href = r.link; btn.innerHTML = '🔗 لینک دعوت اختصاصی تو';
+  }).catch(function(){});
+  api('/api/orders').then(function(r){
+    if (!r.orders.length) return;
+    document.getElementById('ordersCard').classList.remove('hidden');
+    document.getElementById('ordersList').innerHTML = r.orders.map(function(o){
+      return '<div class="sumrow"><span>#' + fa(o.id) + ' · ' + fa(o.gb) + ' گیگ · ' +
+        (o.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + '<br><small>' +
+        esc(ORDER_FA[o.status] || o.status) + ' · ' + faDate(o.created_at) +
+        '</small></span><b>' + fa(o.amount) + ' تومان</b></div>';
+    }).join('');
+  }).catch(function(){});
+  api('/api/support').then(function(r){
+    document.getElementById('ticketCard').classList.remove('hidden');
+    if (r.tickets.length)
+      document.getElementById('myTickets').innerHTML = r.tickets.map(function(t){
+        return '<div class="sumrow"><span>' + esc(t.text) + '<br><small>' +
+          faDate(t.created_at) + '</small></span><b>' +
+          (t.status === 'open' ? 'باز' : esc(t.status)) + '</b></div>';
+      }).join('');
+  }).catch(function(){});
+}
+function submitTicket(){
+  var text = document.getElementById('ticketText').value.trim();
+  if (!text) return;
+  haptic();
+  api('/api/support', {method:'POST',
+    body:{text:text, idempotency_key:idemKey('ticket')}})
+    .then(function(){
+      document.getElementById('ticketText').value = '';
+      copyText('', 'تیکتت ثبت شد ✅ پاسخش در ربات میاد.');
+      loadLiveData();
+    })
+    .catch(function(e){ copyText('', 'ثبت تیکت نشد؛ از ربات تیکت بزن.'); });
+}
+
+renderPlans();
+loadLiveData();
 }
 function orderData(){
   var p = PLANS[term][selected];
@@ -821,6 +949,11 @@ function confirmOrder(ev){
   ev.preventDefault();
   haptic();
   var o = orderData();
+  if (API_BASE) {
+    api('/api/orders', {method:'POST', body:{days:o.days, gb:o.gb, qty:o.qty,
+      name:o.name, discount:o.discount, idempotency_key:idemKey('order')}})
+      .catch(function(){});
+  }
   if (tg && tg.sendData) {
     try { tg.sendData(JSON.stringify({type:o.type, days:o.days, gb:o.gb, qty:o.qty, name:o.name, discount:o.discount})); } catch(e){}
   }
