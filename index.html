@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#04070f">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://vipax-api.ordaktaktak30.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://telegram.org">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 :root{
@@ -434,9 +436,9 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
       </div>
     </div>
     <div class="field"><label>نام دلخواه سرویس (اختیاری)</label>
-      <input id="svcName" placeholder="مثلاً: اشتراک من" maxlength="40" oninput="renderPlans()"></div>
+      <input id="svcName" placeholder="مثلاً: اشتراک من" maxlength="40" oninput="debounce('plans',renderPlans)"></div>
     <div class="field"><label>کد تخفیف (اختیاری)</label>
-      <input id="disc" placeholder="اگر کد تخفیف داری، اینجا وارد کن" maxlength="32" oninput="renderPlans()"></div>
+      <input id="disc" placeholder="اگر کد تخفیف داری، اینجا وارد کن" maxlength="32" oninput="debounce('plans',renderPlans)"></div>
     <div class="field"><label>روش پرداخت در ربات</label>
       <div class="pay" role="radiogroup" aria-label="روش پرداخت">
         <div id="payWallet" role="radio" aria-checked="false" aria-disabled="true" style="opacity:.55" onclick="pickPay('wallet')"><svg class="ic"><use href="#i-wallet"/></svg>کیف پول<span id="walletPayNote">موجودی کیف پول در ربات بررسی می‌شود</span></div>
@@ -476,7 +478,7 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
 <div class="page" id="p-services">
   <h1 class="page-title">سرویس‌های من</h1>
   <p class="sub">وضعیت، حجم و تاریخ انقضای اشتراک‌هایت در ربات مدیریت می‌شود.</p>
-  <div class="field"><input id="svcSearch" placeholder="🔎 جست‌وجوی سرویس…" oninput="renderServices()"></div>
+  <div class="field"><input id="svcSearch" placeholder="🔎 جست‌وجوی سرویس…" oninput="debounce('svc',renderServices)"></div>
   <div class="chips">
     <button class="chip on" data-f="all" onclick="chip(this)">همه</button>
     <button class="chip" data-f="active" onclick="chip(this)">🟢 فعال</button>
@@ -670,7 +672,7 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
 function haptic(){ if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impactOccurred('light'); } catch(e){} } }
-setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.style.opacity='0'; setTimeout(function(){s.remove();},460); }, 700);
+setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.style.opacity='0'; setTimeout(function(){s.remove();},460); }, 350);
 
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 function cleanNamePart(x){ x = (x || '').trim(); return x.toLowerCase() === 'unknown' ? '' : x; }
@@ -864,17 +866,36 @@ function apiHeaders(){
   else if (tg && tg.initData) h['X-Telegram-Init-Data'] = tg.initData;
   return h;
 }
+var _apiCache = {}, _apiInflight = {};
 function api(path, opts){
   opts = opts || {};
-  return fetch(API_BASE + path, {
+  var method = opts.method || 'GET';
+  if (method === 'GET') {
+    if (_apiInflight[path]) return _apiInflight[path];
+    var hit = _apiCache[path];
+    if (hit && Date.now() - hit.at < 30000) return Promise.resolve(hit.data);
+  } else { _apiCache = {}; }
+  var req = fetch(API_BASE + path, {
     method: opts.method || 'GET', headers: apiHeaders(),
     body: opts.body ? JSON.stringify(opts.body) : undefined
   }).then(function(r){
     return r.json().then(function(j){
       if (!r.ok) throw new Error(j.message || 'api error');
+      if (method === 'GET') _apiCache[path] = {at: Date.now(), data: j};
       return j;
     });
   });
+  if (method === 'GET') {
+    _apiInflight[path] = req;
+    req.then(function(){ delete _apiInflight[path]; },
+             function(){ delete _apiInflight[path]; });
+  }
+  return req;
+}
+var _deb = {};
+function debounce(key, fn, ms){
+  clearTimeout(_deb[key]);
+  _deb[key] = setTimeout(fn, ms || 120);
 }
 function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function faDate(ts){ return ts ? new Date(ts * 1000).toLocaleDateString('fa-IR-u-nu-latn',
