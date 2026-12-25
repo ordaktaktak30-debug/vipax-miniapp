@@ -31,7 +31,7 @@ body{margin:0;font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;color:var(--in
   background:radial-gradient(900px 520px at 90% -10%,rgba(34,211,238,.16),transparent 60%),
              radial-gradient(760px 560px at -10% 32%,rgba(139,92,246,.14),transparent 60%),
              linear-gradient(180deg,var(--bg2),var(--bg));
-  padding-bottom:118px;transition:background .35s,color .35s;overflow-x:hidden}
+  padding-bottom:calc(168px + env(safe-area-inset-bottom));transition:background .35s,color .35s;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -189,8 +189,8 @@ tr.hl td:first-child{border-radius:0 12px 12px 0}tr.hl td:last-child{border-radi
 .pay div{background:var(--card);border:1.5px solid var(--line);border-radius:17px;padding:15px 10px;text-align:center;font-weight:900;font-size:14px}
 .pay svg{color:var(--cyan);margin-bottom:5px}
 .pay span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:4px;line-height:1.8}
-.totalbar{position:sticky;bottom:104px;margin-top:16px;background:var(--card2);border:1.5px solid var(--line);
-  border-radius:22px;padding:17px;backdrop-filter:blur(16px);box-shadow:var(--shadow);z-index:5}
+.totalbar{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));scroll-margin-bottom:180px;margin-top:16px;background:var(--card2);border:1.5px solid var(--line);
+  border-radius:22px;padding:17px;backdrop-filter:blur(16px);box-shadow:var(--shadow);z-index:6}
 .totalbar .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:9px}
 .totalbar .row b{color:var(--ink)}
 .totalbar .big{font-size:20px;color:var(--cyan)!important;font-weight:900}
@@ -519,9 +519,9 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     <h2>شارژ سریع</h2>
     <p class="sub">مبلغ را انتخاب کن و در ربات شارژ را کامل کن.</p>
     <div class="presets">
-      <a href="https://t.me/VipaxShopBot?start=topup_100000" data-link>100,000<span>تومان</span></a>
-      <a href="https://t.me/VipaxShopBot?start=topup_200000" data-link>200,000<span>تومان</span></a>
-      <a href="https://t.me/VipaxShopBot?start=topup_500000" data-link>500,000<span>تومان</span></a>
+      <a href="https://t.me/VipaxShopBot?start=topup_100000" data-link>100,000 <span>تومان</span></a>
+      <a href="https://t.me/VipaxShopBot?start=topup_200000" data-link>200,000 <span>تومان</span></a>
+      <a href="https://t.me/VipaxShopBot?start=topup_500000" data-link>500,000 <span>تومان</span></a>
     </div>
   </div>
   <div class="card mint">
@@ -673,12 +673,18 @@ function haptic(){ if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impact
 setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.style.opacity='0'; setTimeout(function(){s.remove();},460); }, 700);
 
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-var firstName = user && user.first_name && user.first_name !== 'Un' + 'known' ? user.first_name : '';
-document.getElementById('greet').textContent = firstName ? 'سلام ' + firstName + ' 👋' : 'سلام 👋';
+function cleanNamePart(x){ x = (x || '').trim(); return x.toLowerCase() === 'unknown' ? '' : x; }
+function applyName(full, first){
+  full = cleanNamePart(full); first = cleanNamePart(first) || full.split(' ')[0];
+  if (first) document.getElementById('greet').textContent = 'سلام ' + first + ' 👋';
+  if (full) {
+    document.getElementById('uName').textContent = full;
+    document.getElementById('avatar').textContent = full.trim().charAt(0);
+  }
+}
+var firstName = user ? cleanNamePart(user.first_name) : '';
+applyName(user ? [cleanNamePart(user.first_name), cleanNamePart(user.last_name)].filter(Boolean).join(' ') : '', firstName);
 if (user) {
-  var fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
-  document.getElementById('uName').textContent = fullName || 'کاربر ویپکس';
-  document.getElementById('avatar').textContent = (fullName || 'و').trim().charAt(0);
   document.getElementById('uId').textContent = 'شناسهٔ تلگرام: ' + user.id + (user.username ? ' · @' + user.username : '');
 }
 function notify(msg){
@@ -871,7 +877,10 @@ function api(path, opts){
   });
 }
 function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function faDate(ts){ return ts ? new Date(ts * 1000).toLocaleDateString('fa-IR-u-nu-latn') : '—'; }
+function faDate(ts){ return ts ? new Date(ts * 1000).toLocaleDateString('fa-IR-u-nu-latn',
+  {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'}) : '—'; }
+function daysLeft(sv){ return sv.expires_at ?
+  Math.max(0, Math.floor((sv.expires_at - Date.now() / 1000) / 86400)) : sv.days_left; }
 var ORDER_FA = {pending_payment:'در انتظار پرداخت', receipt_pending:'در انتظار تأیید رسید',
   paid_awaiting_delivery:'پرداخت‌شده، در حال تحویل', delivered:'تحویل‌شده', cancelled:'لغوشده',
   rejected:'ردشده'};
@@ -882,6 +891,9 @@ function idemKey(prefix){
 function loadLiveData(){
   if (!API_BASE) return;
   api('/api/me').then(function(me){
+    if (me.name) applyName(me.name, '');
+    if (me.id && !user) document.getElementById('uId').textContent =
+      'شناسهٔ تلگرام: ' + me.id + (me.username ? ' · @' + me.username : '');
     liveWallet = me.wallet;
     liveFirstEligible = !!me.first_purchase_eligible;
     renderPlans();
@@ -949,7 +961,7 @@ function renderServices(){
   var q = (document.getElementById('svcSearch').value || '').trim();
   var list = liveServices.filter(function(sv){
     if (svcFilter === 'active' && sv.status !== 'active') return false;
-    if (svcFilter === 'ending' && !(sv.status === 'active' && sv.days_left != null && sv.days_left <= 3)) return false;
+    if (svcFilter === 'ending' && !(sv.status === 'active' && daysLeft(sv) != null && daysLeft(sv) <= 3)) return false;
     if (svcFilter === 'expired' && sv.status !== 'expired') return false;
     if (q && (String(sv.gb).indexOf(q) < 0 && (SVC_FA[sv.status] || '').indexOf(q) < 0)) return false;
     return true;
@@ -960,7 +972,7 @@ function renderServices(){
     return '<div class="card"><b>' + fa(sv.gb) + ' گیگ · ' +
       (sv.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + '</b>' +
       '<p class="sub">' + esc(SVC_FA[sv.status] || sv.status) +
-      (sv.days_left != null ? ' · ' + fa(sv.days_left) + ' روز باقی‌مانده' : '') +
+      (daysLeft(sv) != null ? ' · ' + fa(daysLeft(sv)) + ' روز باقی‌مانده' : '') +
       '<br>پایان: ' + faDate(sv.expires_at) + '</p>' +
       (sv.link ? '<button class="btn btn-ghost" onclick="copyServiceLink(' + i + ')">کپی لینک اشتراک</button>' : '') +
       '</div>';
