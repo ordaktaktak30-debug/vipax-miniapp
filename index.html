@@ -78,6 +78,10 @@ th{color:var(--muted);font-size:12px}td b{color:var(--cyan)}
 .totalbar{position:sticky;bottom:96px;margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
 .totalbar .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
 .totalbar .row b{color:var(--text)}.totalbar .big{font-size:19px;color:var(--cyan)!important}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sumrow b{color:var(--text);text-align:end}.sumrow.total{font-size:17px}.sumrow.total b{color:var(--cyan)}
+.note{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.9;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:800;font-size:13px;padding:9px 15px;border-radius:999px;cursor:pointer}
 .chip.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none}
@@ -135,7 +139,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
   <div class="card gold">
     <h2>🎁 اول تست کن، بعد بخر</h2>
     <p class="sub" style="margin-bottom:12px">تست رایگان بگیر و خودت سرعت و کیفیت اتصال را امتحان کن.</p>
-    <a class="btn btn-green" href="https://t.me/VipaxShopBot" data-link>🎁 دریافت تست رایگان</a>
+    <a class="btn btn-green" href="https://t.me/VipaxShopBot?start=trial_1" data-link>🎁 دریافت تست رایگان</a>
   </div>
   <div class="walletcard">
     <div class="lbl">💳 کیف پول ویپکس</div>
@@ -175,11 +179,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
 <!-- خرید -->
 <div class="page" id="p-buy">
   <h1>🛒 خرید اشتراک</h1>
-  <p class="sub">پلنت را انتخاب کن؛ سفارش نهایی در ربات ثبت می‌شود.</p>
+  <p class="sub">پلنت را انتخاب کن و سفارش را همین‌جا ثبت کن؛ پرداخت در ربات انجام می‌شود.</p>
   <div class="stepsbar">
-    <div class="st on"><i>۱</i>انتخاب پلن</div><div class="ln"></div>
-    <div class="st on"><i>۲</i>تکمیل سفارش</div><div class="ln"></div>
-    <div class="st"><i>۳</i>پرداخت در ربات</div>
+    <div class="st on" id="st1"><i>۱</i>انتخاب پلن</div><div class="ln"></div>
+    <div class="st on" id="st2"><i>۲</i>تکمیل سفارش</div><div class="ln"></div>
+    <div class="st" id="st3"><i>۳</i>تأیید و پرداخت</div>
   </div>
   <div class="toggle">
     <button id="t1" class="on" onclick="setTerm(1)">یک‌ماهه<small>شروع سریع</small></button>
@@ -196,8 +200,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
     <div class="field"><label>تعداد اشتراک (۱ تا ۲۰)</label>
       <div class="stepper"><button onclick="setQty(-1)">−</button><b id="qtyText">۱</b><button onclick="setQty(1)">+</button></div>
     </div>
-    <div class="field"><label>نام دلخواه سرویس (اختیاری)</label><input id="svcName" placeholder="مثلاً: اشتراک من"></div>
-    <div class="field"><label>کد تخفیف (اختیاری)</label><input id="disc" placeholder="اگر کد داری، در ربات اعمال می‌شود"></div>
+    <div class="field"><label>نام دلخواه سرویس (اختیاری)</label><input id="svcName" placeholder="مثلاً: اشتراک من" oninput="renderPlans()"></div>
+    <div class="field"><label>کد تخفیف (اختیاری)</label><input id="disc" placeholder="اگر کد تخفیف داری، اینجا وارد کن" oninput="renderPlans()"></div>
     <div class="field"><label>روش پرداخت در ربات</label>
       <div class="pay">
         <div>💰 کیف پول<span>پرداخت سریع با موجودی کیف پول</span></div>
@@ -208,11 +212,20 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
   <div class="totalbar">
     <div class="row"><span>پلن انتخابی</span><b id="selText">—</b></div>
     <div class="row"><span>مبلغ قابل پرداخت</span><b class="big" id="totalText">—</b></div>
-    <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>🛒 ادامه و سفارش در ربات</a>
+    <button class="btn btn-primary" onclick="reviewOrder()">🧾 بررسی و تأیید سفارش</button>
+  </div>
+  <div class="card hidden" id="confirmCard">
+    <h2>✅ تأیید نهایی سفارش</h2>
+    <p class="sub">مشخصات سفارشت را بررسی کن؛ با زدن دکمهٔ ثبت، سفارش در ربات ثبت می‌شود و برای پرداخت به ربات می‌روی.</p>
+    <div id="orderSummary"></div>
+    <div class="note">💳 پرداخت کارت‌به‌کارت یا از کیف پول، داخل ربات انجام می‌شود.<br>⚡ بعد از تأیید پرداخت، لینک اشتراک به‌صورت دستی برایت ارسال می‌شود.</div>
+    <div class="note hidden" id="discountNote"></div>
+    <a class="btn btn-green" style="margin-top:14px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_20_1" onclick="confirmOrder(event)">✅ ثبت سفارش و ادامه در ربات</a>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="editOrder()">✏️ ویرایش سفارش</button>
   </div>
   <div class="card">
     <h2>خرید در ۳ قدم</h2>
-    <p class="sub" style="margin:0">۱) پلن را انتخاب کن · ۲) در ربات پرداخت کن و رسید بفرست · ۳) لینک اشتراک را بگیر و وصل شو ⚡</p>
+    <p class="sub" style="margin:0">۱) پلن را انتخاب و سفارش را همین‌جا ثبت کن · ۲) در ربات پرداخت کن و رسید بفرست · ۳) لینک اشتراک را بگیر و وصل شو ⚡</p>
   </div>
 </div>
 
@@ -231,7 +244,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
     <div class="ic">📦</div><b>سرویس‌هایت در ربات است</b>
     <p>برای دیدن اشتراک‌ها، تمدید یا خرید حجم اضافه وارد ربات شو. هنوز اشتراک نداری؟ اول تست رایگان بگیر.</p>
     <a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>📦 مشاهدهٔ سرویس‌ها در ربات</a>
-    <a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot" data-link>🎁 دریافت تست رایگان</a>
+    <a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot?start=trial_1" data-link>🎁 دریافت تست رایگان</a>
   </div>
 </div>
 
@@ -280,7 +293,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
   </div>
   <div class="menu">
     <div onclick="go('buy')">💰 تعرفه‌ها و خرید <span>‹</span></div>
-    <a href="https://t.me/VipaxShopBot" data-link>🎁 تست رایگان <span>‹</span></a>
+    <a href="https://t.me/VipaxShopBot?start=trial_1" data-link>🎁 تست رایگان <span>‹</span></a>
     <div onclick="go('referral')">🔗 دعوت دوستان <span>‹</span></div>
     <div onclick="go('guide')">📚 آموزش اتصال <span>‹</span></div>
     <div onclick="go('support')">🎫 تیکت و پشتیبانی <span>‹</span></div>
@@ -332,7 +345,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;margi
     <button onclick="setOs('mac',this)">💻 مک</button>
   </div>
   <div class="card"><ol class="guide" id="guideList"></ol></div>
-  <a class="btn btn-green" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link>🎁 اول تست رایگان بگیر</a>
+  <a class="btn btn-green" style="margin-top:14px" href="https://t.me/VipaxShopBot?start=trial_1" data-link>🎁 اول تست رایگان بگیر</a>
 </div>
 
 <footer>ویپکس ⚡ فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از ۱۰ گیگ ماهانه ۱۰۰ هزار تومان · کاربر نامحدود · تست رایگان</footer>
@@ -423,6 +436,8 @@ function planCard(p, i, onclick){
     '<div class="per">هر گیگ ' + fa(perGb) + ' تومان' + (term === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '<br>کاربر نامحدود 👥</div></div>';
 }
 function renderPlans(){
+  var cc = document.getElementById('confirmCard');
+  if (cc && !cc.classList.contains('hidden')) setTimeout(function(){ reviewQuiet=true; reviewOrder(); reviewQuiet=false; }, 0);
   document.getElementById('plans').innerHTML = PLANS[term].map(function(p,i){ return planCard(p,i,'pick'); }).join('');
   document.getElementById('featured').innerHTML = [PLANS[term][0], PLANS[term][2]].map(function(p){
     return planCard(p, PLANS[term].indexOf(p), 'pickHome');
@@ -440,6 +455,64 @@ function setTerm(t){
   document.getElementById('t1').classList.toggle('on', t === 1);
   document.getElementById('t3').classList.toggle('on', t === 3);
   renderPlans();
+}
+function orderData(){
+  var p = PLANS[term][selected];
+  var days = term === 1 ? 30 : 90;
+  var name = document.getElementById('svcName').value.trim().slice(0, 40);
+  var discRaw = document.getElementById('disc').value.trim();
+  var discSafe = /^[A-Za-z0-9_-]{1,32}$/.test(discRaw);
+  return {type:'order', days:days, gb:p.gb, qty:qty, name:name,
+          discount: discSafe ? discRaw : '', discountUnsafe: !!discRaw && !discSafe,
+          unitPrice:p.price, total:p.price * qty,
+          link:'https://t.me/VipaxShopBot?start=buy_' + days + '_' + p.gb + '_' + qty};
+}
+var reviewQuiet=false;
+function reviewOrder(){
+  if(!reviewQuiet) haptic();
+  var o = orderData();
+  var rows = [
+    ['پلن', fa(o.gb) + ' گیگ · ' + (o.days === 30 ? 'یک‌ماهه' : 'سه‌ماهه') + ' · کاربر نامحدود 👥'],
+    ['تعداد اشتراک', fa(o.qty)],
+    ['قیمت هر اشتراک', fa(o.unitPrice) + ' تومان']
+  ];
+  if (o.name) rows.push(['نام سرویس', o.name.replace(/</g,'&lt;')]);
+  if (o.discount) rows.push(['کد تخفیف', o.discount]);
+  document.getElementById('orderSummary').innerHTML =
+    rows.map(function(r){ return '<div class="sumrow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
+    '<div class="sumrow total"><span>مبلغ قابل پرداخت</span><b>' + fa(o.total) + ' تومان</b></div>';
+  var dn = document.getElementById('discountNote');
+  if (o.discountUnsafe) {
+    dn.textContent = '⚠️ کد تخفیفت با این قالب قابل ارسال نیست؛ سفارش ثبت می‌شود و کد را در ربات وارد کن تا اعمال شود.';
+    dn.classList.remove('hidden');
+  } else if (o.discount) {
+    dn.textContent = '🎟️ کد تخفیف همراه سفارش ارسال می‌شود و مبلغ نهایی بعد از اعمال کد، در ربات مشخص می‌شود.';
+    dn.classList.remove('hidden');
+  } else {
+    dn.classList.add('hidden');
+  }
+  document.getElementById('confirmBtn').href = o.link;
+  document.getElementById('confirmCard').classList.remove('hidden');
+  document.getElementById('st3').classList.add('on');
+  if(!reviewQuiet) document.getElementById('confirmCard').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function editOrder(){
+  haptic();
+  document.getElementById('confirmCard').classList.add('hidden');
+  document.getElementById('st3').classList.remove('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function confirmOrder(ev){
+  ev.preventDefault();
+  haptic();
+  var o = orderData();
+  if (tg && tg.sendData) {
+    try { tg.sendData(JSON.stringify({type:o.type, days:o.days, gb:o.gb, qty:o.qty, name:o.name, discount:o.discount})); } catch(e){}
+  }
+  setTimeout(function(){
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(o.link);
+    else window.location.href = o.link;
+  }, 300);
 }
 document.getElementById('tariffs').innerHTML = PLANS[1].map(function(p, i){
   return '<tr><td><b>' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td><td>' + fa(Math.round(p.price / p.gb)) + '</td></tr>';
