@@ -819,17 +819,17 @@ function setTerm(t){
   document.getElementById('t3').classList.toggle('on', t === 3);
   
 /* ===== Live data API (Cloudflare Worker + D1) =====
-   Fill API_BASE with the deployed workers.dev URL, e.g.
-   'https://vipax-miniapp-api.<account>.workers.dev'. Empty = honest
-   fallback: placeholders stay and actions hand off to the bot. */
-var API_BASE = '';
+   Deployed backend; empty API_BASE would mean honest fallback:
+   placeholders stay and actions hand off to the bot. */
+var API_BASE = 'https://vipax-api.ordaktaktak30.workers.dev';
 function apiHeaders(){
   var h = {'Content-Type':'application/json'};
-  if (tg && tg.initData) h['X-Telegram-Init-Data'] = tg.initData;
-  else {
-    var t = new URLSearchParams(location.search).get('t');
-    if (t) h['X-Vipax-Token'] = t;
-  }
+  /* Signed per-user token from the bot button wins: the Worker validates
+     it with MINIAPP_SECRET. initData is only sent when there is no token
+     (Worker initData validation needs a BOT_TOKEN secret we do not set). */
+  var t = new URLSearchParams(location.search).get('t');
+  if (t) h['X-Vipax-Token'] = t;
+  else if (tg && tg.initData) h['X-Telegram-Init-Data'] = tg.initData;
   return h;
 }
 function api(path, opts){
