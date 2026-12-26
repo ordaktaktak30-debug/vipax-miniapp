@@ -340,7 +340,7 @@ footer{text-align:center;color:var(--faint);font-size:12.5px;line-height:2.1;mar
 .adm-skel i{display:block;height:52px;border-radius:16px;background:linear-gradient(100deg,var(--card) 40%,var(--card2) 50%,var(--card) 60%);
   background-size:220% 100%;animation:admSh 1.1s linear infinite}
 @keyframes admSh{from{background-position:180% 0}to{background-position:-40% 0}}
-.adm-toast{position:fixed;inset-inline:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
+.adm-toast{direction:rtl;text-align:right;position:fixed;inset-inline:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
   max-width:528px;margin:0 auto;background:linear-gradient(120deg,#065f46,#0d9488);color:#fff;border-radius:18px;
   padding:15px 17px;font-weight:900;font-size:14px;line-height:1.9;box-shadow:0 20px 44px rgba(0,0,0,.45);
   transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.22,1,.36,1)}
@@ -1059,11 +1059,20 @@ function api(path, opts){
     method: opts.method || 'GET', headers: apiHeaders(),
     body: opts.body ? JSON.stringify(opts.body) : undefined
   }).then(function(r){
-    return r.json().then(function(j){
-      if (!r.ok) throw new Error(j.message || 'api error');
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if (!r.ok) {
+        var m = (j && j.message && /[\u0600-\u06FF]/.test(j.message)) ? j.message
+          : (r.status === 401 || r.status === 403
+             ? 'دسترسی منقضی شده؛ مینی‌اپ را ببند و از دکمهٔ تازهٔ ربات دوباره باز کن.'
+             : 'سرور پاسخ درستی نداد؛ چند لحظه دیگر دوباره تلاش کن.');
+        throw new Error(m);
+      }
       if (method === 'GET') _apiCache[path] = {at: Date.now(), data: j};
       return j;
     });
+  }).catch(function(e){
+    if (e && /[\u0600-\u06FF]/.test(e.message || '')) throw e;
+    throw new Error('اتصال برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.');
   });
   if (method === 'GET') {
     _apiInflight[path] = req;
@@ -1299,7 +1308,7 @@ function admToast(msg, bad){
   el.textContent = msg;
   el.className = 'adm-toast show' + (bad ? ' bad' : '');
   clearTimeout(admToastTimer);
-  admToastTimer = setTimeout(function(){ el.className = 'adm-toast'; }, 5200);
+  admToastTimer = setTimeout(function(){ el.className = 'adm-toast'; }, 7000);
   if (tg && tg.HapticFeedback) { try {
     tg.HapticFeedback.notificationOccurred(bad ? 'error' : 'success'); } catch(e){} }
 }
@@ -1332,18 +1341,25 @@ function admChip(status){
     cancelled:['st-bad','لغوشده'], refunded:['st-dim','بازپرداخت‌شده'], rejected:['st-bad','ردشده'],
     active:['st-ok','فعال'], expired:['st-bad','منقضی'], disabled:['st-dim','غیرفعال'],
     limited:['st-wait','محدود'], open:['st-ok','باز'], closed:['st-dim','بسته']};
-  var m = map[status] || ['st-dim', status];
+  var m = map[status] || ['st-dim', 'نامشخص'];
   return '<span class="st ' + m[0] + '">' + esc(m[1]) + '</span>';
 }
-function admAction(payload, label){
+function admMark(el, text){
+  if (!el) return;
+  el.disabled = true; el.style.opacity = '.65'; el.textContent = text;
+}
+function admAction(payload, label, optimistic, successMsg){
   admConfirm(label, function(){
     payload.idempotency_key = idemKey('adm');
     admToast('⏳ در حال ثبت عملیات…');
     api('/api/admin/action', {method:'POST', body:payload}).then(function(r){
-      admToast('✅ ' + (r.note || 'عملیات ثبت شد و در همگام‌سازی بعدی اعمال می‌شود.'));
+      if (optimistic) { try { optimistic(); } catch(e){} }
+      admToast('✅ ' + (successMsg || 'عملیات ثبت شد.') +
+        ' حداکثر تا 1 دقیقه روی داده‌ها اعمال می‌شود و صفحه خودش تازه می‌شود.');
       document.querySelectorAll('.adm-inline.open').forEach(function(x){ x.classList.remove('open'); });
-      setTimeout(function(){ admLoad(true); }, 4500);
-    }).catch(function(e){ admToast('❌ انجام نشد: ' + e.message, true); });
+      [20000, 45000, 75000].forEach(function(ms){
+        setTimeout(function(){ admLoad(true); }, ms); });
+    }).catch(function(e){ admToast('❌ انجام نشد: ' + e.message, true); admLoad(true); });
   });
 }
 function admKpi(icon, cls, label, value, sub){
@@ -1409,7 +1425,7 @@ function admLoad(force){
         (s.username ? ' @' + esc(s.username) : '') + ' ' + admChip(s.status) +
         '<small>' + fa(s.gb) + ' گیگ · ' + (s.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') +
         ' · ' + fa(s.days_left == null ? 0 : s.days_left) + ' روز مانده · انقضا ' + faDate(s.expires_at) +
-        '</small><span class="adm-acts"><button class="ok" onclick="admExtend(' + s.id +
+        '</small><span class="adm-acts"><button class="ok" onclick="admExtend(this,' + s.id +
         ')">➕ تمدید 30 روز</button></span></span></div>';
     }).join('') : admEmpty('📋', 'هنوز سرویسی ساخته نشده.');
   }).catch(function(e){ admErr('admServices', 'سرویس‌ها خوانده نشد: ' + e.message, 'admLoad(true)'); });
@@ -1455,7 +1471,11 @@ function admLoad(force){
         fa(s.counts.orders) + ' · سرویس ' + fa(s.counts.services) + ' · تیکت ' + fa(s.counts.tickets) + '</b></div>' +
       (s.audit.length ? '<p class="sub" style="margin-top:12px"><b>آخرین عملیات مدیریت</b></p>' +
         s.audit.slice(0, 8).map(function(a){
-          return '<div class="sumrow"><span>' + esc(a.action) + '<br><small>' + esc(a.detail || '') +
+          var actFa = {miniapp_order_cancel:'لغو سفارش از مینی‌اپ', miniapp_block_user:'مسدود کردن کاربر',
+            miniapp_unblock_user:'آزاد کردن کاربر', miniapp_balance_adjust:'تغییر موجودی کیف پول', miniapp_balance_change:'تغییر موجودی کیف پول',
+            miniapp_ticket_reply:'پاسخ به تیکت', miniapp_create_code:'ساخت کد', miniapp_code_create:'ساخت کد',
+            miniapp_broadcast:'پیام همگانی', miniapp_extend_service:'تمدید سرویس', miniapp_svc_extend:'تمدید سرویس'}[a.action] || 'عملیات مدیریت';
+          return '<div class="sumrow"><span>' + actFa + '<br><small>' + esc(a.detail || '') +
             '</small></span><b>' + admRel(a.created_at) + '</b></div>';
         }).join('') : admEmpty('⚙️', 'هنوز عملیاتی ثبت نشده.'));
   }).catch(function(e){ admErr('admSystem', 'وضعیت سیستم خوانده نشد: ' + e.message, 'admLoad(true)'); });
@@ -1474,13 +1494,13 @@ function admOrders(){
     document.getElementById('admOrders').innerHTML = r.orders.length ? r.orders.map(function(o){
       var cancellable = o.status === 'pending_payment' || o.status === 'receipt_pending';
       var kindFa = {subscription:'اشتراک', topup:'شارژ کیف پول', extra_volume:'حجم اضافه',
-        extra_time:'زمان اضافه', renew:'تمدید'}[o.kind] || o.kind;
+        extra_time:'زمان اضافه', renew:'تمدید'}[o.kind] || 'سفارش';
       return '<div class="adm-row"><span>#' + fa(o.id) + ' · ' + esc(o.name || 'کاربر') +
         (o.username ? ' @' + esc(o.username) : '') + ' ' + admChip(o.status) +
         '<small>' + esc(kindFa) + (o.gb ? ' · ' + fa(o.gb) + ' گیگ' : '') +
         (o.months ? ' · ' + (o.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') : '') +
         ' · تعداد ' + fa(o.qty) + ' · ' + faDate(o.created_at) + ' · ' + admRel(o.created_at) + '</small>' +
-        (cancellable ? '<span class="adm-acts"><button class="danger" onclick="admCancelOrder(' + o.id +
+        (cancellable ? '<span class="adm-acts"><button class="danger" onclick="admCancelOrder(this,' + o.id +
           ')">✖ لغو سفارش</button></span>' : '') +
         '</span><span class="amt">' + fa(o.amount) + ' تومان</span></div>';
     }).join('') : admEmpty('🧾', 'سفارشی با این وضعیت نیست.');
@@ -1500,8 +1520,8 @@ function admUsers(){
         faDate(u.created_at) + '</small><span class="adm-acts">' +
         '<button onclick="admToggle(\'admB' + u.id + '\')">💳 تغییر موجودی</button>' +
         (u.blocked
-          ? '<button class="ok" onclick="admBlock(' + u.id + ',false)">آزاد کردن</button>'
-          : '<button class="danger" onclick="admBlock(' + u.id + ',true)">مسدود کردن</button>') +
+          ? '<button class="ok" onclick="admBlock(this,' + u.id + ',false)">آزاد کردن</button>'
+          : '<button class="danger" onclick="admBlock(this,' + u.id + ',true)">مسدود کردن</button>') +
         '</span><span class="adm-inline" id="admB' + u.id + '">' +
         '<input id="admB' + u.id + 'Amt" type="number" inputmode="numeric" placeholder="مبلغ (تومان؛ منفی یعنی کم کردن)">' +
         '<input id="admB' + u.id + 'Why" maxlength="100" placeholder="دلیل (مثلاً جبران قطعی)" value="تنظیم مدیریت">' +
@@ -1510,13 +1530,17 @@ function admUsers(){
     }).join('') : admEmpty('👥', 'کاربری با این جست‌وجو پیدا نشد.');
   }).catch(function(e){ admErr('admUsers', 'کاربران خوانده نشد: ' + e.message, 'admUsers()'); });
 }
-function admCancelOrder(id){
+function admCancelOrder(el, id){
   admAction({action:'cancel_order', order_id:id},
-    'سفارش #' + fa(id) + ' لغو بشه؟\nبه مشتری اطلاع داده می‌شه.');
+    'سفارش #' + fa(id) + ' لغو بشه؟\nبه مشتری اطلاع داده می‌شه.',
+    function(){ admMark(el, '⏳ در حال لغو…'); },
+    'لغو سفارش #' + fa(id) + ' ثبت شد.');
 }
-function admBlock(id, block){
+function admBlock(el, id, block){
   admAction({action: block ? 'block_user' : 'unblock_user', user_id:id},
-    'کاربر ' + fa(id) + (block ? ' مسدود بشه و دیگه نتونه از ربات استفاده کنه؟' : ' آزاد بشه؟'));
+    'کاربر ' + fa(id) + (block ? ' مسدود بشه و دیگه نتونه از ربات استفاده کنه؟' : ' آزاد بشه؟'),
+    function(){ admMark(el, block ? '⏳ در حال مسدود کردن…' : '⏳ در حال آزاد کردن…'); },
+    (block ? 'مسدود کردن' : 'آزاد کردن') + ' کاربر ' + fa(id) + ' ثبت شد.');
 }
 function admBalanceSubmit(id){
   var raw = document.getElementById('admB' + id + 'Amt').value;
@@ -1524,17 +1548,21 @@ function admBalanceSubmit(id){
   if (!amount) { admToast('❌ مبلغ معتبر وارد کن.', true); return; }
   var reason = document.getElementById('admB' + id + 'Why').value.trim() || 'تنظیم مدیریت';
   admAction({action:'balance_adjust', user_id:id, amount:amount, reason:reason},
-    'موجودی کاربر ' + fa(id) + ' به اندازهٔ ' + fa(amount) + ' تومان تغییر کنه؟\nدلیل: ' + reason);
+    'موجودی کاربر ' + fa(id) + ' به اندازهٔ ' + fa(amount) + ' تومان تغییر کنه؟\nدلیل: ' + reason,
+    null, 'تغییر موجودی کاربر ' + fa(id) + ' به اندازهٔ ' + fa(amount) + ' تومان ثبت شد.');
 }
-function admExtend(id){
+function admExtend(el, id){
   admAction({action:'extend_service', service_id:id, days:30},
-    'سرویس #' + fa(id) + ' به اندازهٔ 30 روز تمدید بشه؟\nبه مشتری اطلاع داده می‌شه.');
+    'سرویس #' + fa(id) + ' به اندازهٔ 30 روز تمدید بشه؟\nبه مشتری اطلاع داده می‌شه.',
+    function(){ admMark(el, '⏳ در حال تمدید…'); },
+    'تمدید 30 روزهٔ سرویس #' + fa(id) + ' ثبت شد.');
 }
 function admTicketSubmit(id){
   var text = document.getElementById('admT' + id + 'Txt').value.trim();
   if (!text) { admToast('❌ متن پاسخ خالی است.', true); return; }
   admAction({action:'ticket_reply', ticket_id:id, text:text},
-    'این پاسخ برای مشتری ارسال و تیکت #' + fa(id) + ' بسته بشه؟\n\n' + text);
+    'این پاسخ برای مشتری ارسال و تیکت #' + fa(id) + ' بسته بشه؟\n\n' + text,
+    null, 'پاسخ تیکت #' + fa(id) + ' ثبت شد و تیکت بسته می‌شود.');
 }
 function admCodeKindHint(){
   var kind = document.getElementById('admCodeKind').value;
@@ -1554,7 +1582,10 @@ function admCreateCode(){
   admAction({action:'create_code', code:code, kind:kind, value:value, max_uses:uses, days:days || 0},
     'کد ' + code + ' ساخته بشه؟\n' +
     (kind === 'gift' ? 'هدیهٔ ' + fa(value) + ' تومان' : 'تخفیف ' + fa(value) + '%') +
-    ' · سقف ' + fa(uses) + ' استفاده · ' + (days ? fa(days) + ' روز اعتبار' : 'بدون انقضا'));
+    ' · سقف ' + fa(uses) + ' استفاده · ' + (days ? fa(days) + ' روز اعتبار' : 'بدون انقضا'),
+    function(){ document.getElementById('admCode').value = '';
+      document.getElementById('admCodeValue').value = ''; },
+    'ساخت کد ' + code + ' ثبت شد.');
 }
 function admBroadcast(){
   var seg = document.getElementById('admSeg').value;
@@ -1562,7 +1593,9 @@ function admBroadcast(){
   var text = document.getElementById('admBcast').value.trim();
   if (!text) { admToast('❌ متن پیام همگانی خالی است.', true); return; }
   admAction({action:'broadcast', segment:seg, text:text},
-    'پیام همگانی برای «' + segFa + '» ارسال بشه؟\n\n' + text);
+    'پیام همگانی برای «' + segFa + '» ارسال بشه؟\n\n' + text,
+    function(){ document.getElementById('admBcast').value = ''; },
+    'پیام همگانی برای «' + segFa + '» ثبت شد و ارسال می‌شود.');
 }
 
 loadLiveData();
