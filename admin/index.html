@@ -226,7 +226,7 @@ h2{font-size:18px;font-weight:900;margin:0;letter-spacing:-.2px}
   padding:12px 14px;font-size:13.5px;line-height:2;color:var(--muted);margin-top:12px}
 
 /* ---------- dashboard KPI cards ---------- */
-.adm-kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.adm-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
 .adm-kpi{position:relative;overflow:hidden;border-radius:22px;padding:17px 16px 15px;
   background:linear-gradient(160deg,var(--card2),var(--card) 60%);
   border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -532,7 +532,7 @@ footer b{color:var(--muted)}
 }
 @media (min-width:820px){
   .wrap{max-width:780px;padding-top:26px}
-  .adm-kpis{grid-template-columns:repeat(4,1fr)}
+  .adm-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .adm-nav{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
   .adm-modal .sheet,.adm-detail .sheet{max-width:640px;border-radius:30px;margin-bottom:26px;
     border-bottom:1px solid var(--line2)}
@@ -541,6 +541,54 @@ footer b{color:var(--muted)}
 }
 
 /* ---------- reduced motion ---------- */
+
+/* ---------- responsive hardening: 320px phones -> tablets, landscape ---------- */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.wrap{width:min(100%,560px);padding-top:calc(16px + env(safe-area-inset-top))}
+.adm-nav{top:calc(8px + env(safe-area-inset-top))}
+.adm-hero h1{font-size:clamp(24px,7.5vw,30px)}
+.adm-kpi{min-width:0}.adm-kpi b{font-size:clamp(16px,5.2vw,20px);overflow-wrap:anywhere}
+.adm-inline .row2,.adm-modal .row2{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.adm-inline .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field input,.field select,.adm-form input,.adm-form select,.adm-form textarea,
+.adm-inline input,.adm-inline select,.adm-inline textarea,
+.setrow .edit input,.setrow .edit textarea,details.adm-det textarea{font-size:16px}
+.adm-row{flex-wrap:wrap}.adm-row .amt{margin-inline-start:auto}
+.st{max-width:100%;white-space:normal}
+.adm-modal .sheet,.adm-detail .sheet{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.adm-toast{overflow-wrap:break-word}
+@media (max-width:380px){
+  .adm-chart{gap:3px;padding-inline:7px}
+  .adm-chart .bar:nth-child(even) em{visibility:hidden}
+  .adm-chart .bar.today em{visibility:visible}
+}
+@media (max-width:340px){
+  .wrap{padding-inline:11px}.adm-nav{margin-inline:-11px;padding-inline:11px}
+  .adm-hero{padding:20px 15px 17px}
+  .adm-kpis{gap:8px}.adm-kpi{padding:13px 11px 11px}.adm-kpi .ki{width:36px;height:36px}
+  .card{padding:16px 12px}.adm-sub{padding:13px 9px 6px}
+  .adm-row{padding:12px 10px;gap:8px}.adm-row .amt{font-size:13.5px}
+  .adm-acts button{flex:1 1 auto;padding-inline:10px}
+  .adm-modal .sheet,.adm-detail .sheet{padding:26px 15px calc(18px + env(safe-area-inset-bottom))}
+  .adm-toast{inset-inline:11px;padding:14px 15px;font-size:13.5px}
+  .brand b{font-size:16.5px}
+}
+@media (min-width:640px){
+  .wrap{max-width:700px;padding-inline:22px}
+  .adm-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .adm-nav{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  .adm-modal,.adm-detail{place-items:center}
+  .adm-modal .sheet,.adm-detail .sheet{max-width:640px;border-radius:30px;margin-bottom:26px;border-bottom:1px solid var(--line2)}
+  .adm-toast{max-width:640px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .adm-hero{padding:17px 20px 14px}.adm-hero h1{font-size:23px}
+  .adm-chart{height:104px}
+  .adm-modal .sheet,.adm-detail .sheet{max-height:94dvh;padding-top:24px}
+  .adm-toast{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .skel .logo{width:64px;height:64px;border-radius:21px;margin-bottom:11px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

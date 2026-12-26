@@ -274,7 +274,7 @@ body.light .plan .firstoff{color:#047857;background:rgba(52,211,153,.2)}
 .incentive span{color:var(--muted);font-size:12.5px;line-height:1.92;display:block;margin-top:3px}
 .tablewrap{overflow-x:auto;margin:8px -4px 0;padding:0 4px;scrollbar-width:none}
 .tablewrap::-webkit-scrollbar{display:none}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:320px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:280px}
 th,td{padding:12px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:none}
 th{color:var(--faint);font-size:12px;font-weight:800}
@@ -514,6 +514,50 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   nav.bottom{left:9px;right:9px}
   nav.bottom button{font-size:10.5px}
   h1.page-title{font-size:25px}
+}
+
+/* ---------- responsive hardening: 320px phones -> tablets, landscape ---------- */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.wrap{width:min(100%,560px);padding-top:calc(16px + env(safe-area-inset-top))}
+.hero h1{font-size:clamp(28px,9vw,37px)}
+h1.page-title{font-size:clamp(24px,7vw,28px)}
+.field input,.field textarea,select{font-size:16px}
+.plan,.incentive,.quick,.hstat,.stat,.pay>*,.os button{min-width:0;overflow-wrap:break-word}
+nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:340px){
+  .wrap{padding-inline:11px}
+  .hero{padding:20px 15px 16px}.hero-cta{gap:8px}.hero-cta .btn{font-size:13px;padding:12px 5px}
+  .hero-stats{gap:6px}.hstat{padding:10px 4px}.hstat b{font-size:11px}
+  .grid{gap:6px}.quick{font-size:10.5px;min-height:80px;padding:12px 1px 9px}
+  .quick .qi{width:36px;height:36px;border-radius:12px}
+  .plans{gap:7px}.plan{padding:15px 10px 11px;min-height:116px}
+  .plan .gb{font-size:20px}.plan .price{font-size:14px}.plan .per{font-size:11px}
+  .incentives{gap:7px}.incentive{padding:13px 10px}.incentive b{font-size:13px}
+  .walletcard{padding:20px 16px}.walletcard .bal{font-size:26px}
+  .os{gap:6px}.os button{font-size:11px;padding-inline:2px}
+  .pay{gap:7px}.presets{gap:7px}
+  table{font-size:12.5px}th,td{padding-inline:6px}
+  nav.bottom{left:7px;right:7px}nav.bottom .in{padding:5px;gap:2px}
+  nav.bottom button{font-size:10px;min-height:54px}
+}
+@media (min-width:640px){
+  .wrap{max-width:680px;padding-inline:22px}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .incentives{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav.bottom .in{max-width:620px}
+  .hero{padding:34px 30px 26px}
+}
+@media (min-width:900px){.wrap{max-width:760px}}
+@media (max-height:500px) and (orientation:landscape){
+  body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .hero{padding:18px 22px 15px}.hero h1{font-size:26px;margin:8px 0 5px}
+  .hero-stats{margin-top:11px}
+  nav.bottom{bottom:calc(8px + env(safe-area-inset-bottom))}
+  nav.bottom button{min-height:48px;padding:5px 1px 4px}
+  nav.bottom button svg{width:19px;height:19px;margin-bottom:1px}
+  .totalbar{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .skel .logo{width:64px;height:64px;border-radius:21px;margin-bottom:11px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
