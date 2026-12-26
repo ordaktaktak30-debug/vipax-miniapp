@@ -260,6 +260,26 @@ body.light .stat b{color:#0369a1}
 .banner .grow{flex:1;min-width:0}
 footer{text-align:center;color:var(--faint);font-size:12.5px;line-height:2.1;margin-top:32px}
 
+/* ---------- admin (owner only) ---------- */
+.adm-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.adm-kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;backdrop-filter:blur(10px)}
+.adm-kpi small{color:var(--muted);font-size:12px;font-weight:800;display:block}
+.adm-kpi b{font-size:19px;font-weight:900;display:block;margin-top:4px}
+.adm-kpi span{color:var(--faint);font-size:11.5px}
+.adm-chart{display:flex;align-items:flex-end;gap:4px;height:96px;margin:14px 0 6px;direction:ltr}
+.adm-chart i{flex:1;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--grad);opacity:.9}
+.adm-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.adm-row:last-child{border-bottom:none}
+.adm-row small{color:var(--faint);display:block;margin-top:2px;line-height:1.8}
+.adm-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.adm-acts button{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:11px;
+  padding:8px 11px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;min-height:38px}
+.adm-acts button.danger{color:#fb7185;border-color:rgba(251,113,133,.45)}
+.adm-acts button.ok{color:#34d399;border-color:rgba(52,211,153,.45)}
+.adm-form{display:grid;gap:9px;margin-top:12px}
+.adm-form input,.adm-form select,.adm-form textarea,.field select{width:100%;font-family:inherit;font-size:14.5px;
+  padding:13px;border-radius:15px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink)}
+
 /* ---------- splash & nav ---------- */
 .skel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--hero);color:#fff;transition:opacity .45s}
 .skel .box{text-align:center}
@@ -657,6 +677,47 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
   <button class="btn btn-ghost" style="margin-top:10px" onclick="go('support')">مشکل اتصال دارم</button>
 </div>
 
+<!-- ================= مدیریت (فقط مالک) ================= -->
+<div class="page" id="p-admin">
+  <h1 class="page-title">🛠 پنل مدیریت</h1>
+  <p class="sub">فقط برای مالک · دادهٔ واقعی فروشگاه · اعداد به تومان</p>
+  <div id="admMsg" class="note hidden"></div>
+  <div class="adm-kpis" id="admKpis"><div class="card">در حال بارگذاری…</div></div>
+  <div class="card"><b>📈 فروش 14 روز اخیر</b><div class="adm-chart" id="admChart"></div>
+    <div id="admByStatus"></div></div>
+  <div class="card"><b>🧾 سفارش‌ها</b>
+    <div class="field" style="margin-top:10px"><select id="admOrderStatus" onchange="admOrders()">
+      <option value="">همهٔ وضعیت‌ها</option><option value="pending_payment">در انتظار پرداخت</option>
+      <option value="receipt_pending">در انتظار تأیید رسید</option>
+      <option value="paid_awaiting_delivery">پرداخت‌شده، در حال تحویل</option>
+      <option value="delivered">تحویل‌شده</option><option value="cancelled">لغوشده</option>
+    </select></div><div id="admOrders"></div></div>
+  <div class="card"><b>👥 کاربران</b>
+    <div class="field" style="margin-top:10px"><input id="admUserQ" placeholder="🔎 جست‌وجو با نام، یوزرنیم یا شناسه…"
+      oninput="debounce('admU',admUsers,300)"></div><div id="admUsers"></div></div>
+  <div class="card"><b>📋 سرویس‌ها</b><div id="admServices"></div></div>
+  <div class="card"><b>🎧 تیکت‌های پشتیبانی</b><div id="admTickets"></div></div>
+  <div class="card"><b>🎟 کدهای تخفیف و هدیه</b><div id="admCodes"></div>
+    <div class="adm-form">
+      <input id="admCode" placeholder="کد (مثل VIP10)" maxlength="32" dir="ltr">
+      <select id="admCodeKind"><option value="discount">تخفیف درصدی</option><option value="gift">هدیهٔ کیف پول</option></select>
+      <input id="admCodeValue" type="number" placeholder="درصد یا مبلغ" min="1">
+      <input id="admCodeUses" type="number" placeholder="سقف استفاده" min="1" value="10">
+      <input id="admCodeDays" type="number" placeholder="روز اعتبار (0 = نامحدود)" min="0" value="30">
+      <button class="btn btn-primary" onclick="admCreateCode()">ساخت کد</button>
+    </div></div>
+  <div class="card"><b>📣 پیام همگانی</b>
+    <div class="adm-form">
+      <select id="admSeg"><option value="all">همهٔ کاربران</option><option value="buyers">خریداران</option>
+        <option value="nonbuyers">بدون خرید</option><option value="active">سرویس فعال</option>
+        <option value="expired">سرویس منقضی‌شده</option><option value="winback">بازگردانی مشتری</option></select>
+      <textarea id="admBcast" rows="3" maxlength="3000" placeholder="متن پیام همگانی…"></textarea>
+      <button class="btn btn-gold" onclick="admBroadcast()">ارسال پیام همگانی</button>
+    </div></div>
+  <div class="card"><b>⚙️ وضعیت سیستم</b><div id="admSystem"></div></div>
+  <button class="btn btn-ghost" style="margin-top:14px" onclick="admLoad(true)">🔄 به‌روزرسانی داده‌ها</button>
+</div>
+
 <footer>ویپکس ⚡ فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از 10 گیگ ماهانه 100 هزار تومان · کاربر نامحدود · تست رایگان</footer>
 </div>
 
@@ -666,6 +727,7 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
   <button data-nav="services" onclick="go('services')"><svg class="ic"><use href="#i-box"/></svg>سرویس‌ها</button>
   <button data-nav="wallet" onclick="go('wallet')"><svg class="ic"><use href="#i-wallet"/></svg>کیف پول</button>
   <button data-nav="profile" onclick="go('profile')"><svg class="ic"><use href="#i-user"/></svg>پروفایل</button>
+  <button data-nav="admin" id="admNav" class="hidden" onclick="go('admin')"><span style="display:block;font-size:21px;line-height:23px;margin-bottom:3px">🛠</span>مدیریت</button>
 </div></nav>
 
 <script>
@@ -715,7 +777,7 @@ document.querySelectorAll('[data-link]').forEach(function(a){
     if (tg && tg.openTelegramLink) { ev.preventDefault(); tg.openTelegramLink(a.href); }
   });
 });
-var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:'profile',support:'profile',guide:'home'};
+var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:'profile',support:'profile',guide:'home',admin:'admin'};
 var mainBtnMode = null;
 function syncMainButton(){
   if (!tg || !tg.MainButton) return;
@@ -768,6 +830,7 @@ function go(page){
     b.classList.toggle('on', b.dataset.nav === NAVMAP[page]);
   });
   window.scrollTo({top:0, behavior:'smooth'});
+  if (page === 'admin') admLoad(false);
 }
 function chip(el){
   haptic();
@@ -915,6 +978,9 @@ function loadLiveData(){
     if (me.name) applyName(me.name, '');
     if (me.id && !user) document.getElementById('uId').textContent =
       'شناسهٔ تلگرام: ' + me.id + (me.username ? ' · @' + me.username : '');
+    if (me.is_admin) { isAdmin = true;
+      var an = document.getElementById('admNav'); an.classList.remove('hidden');
+      document.querySelector('nav.bottom .in').style.gridTemplateColumns = 'repeat(6,1fr)'; }
     liveWallet = me.wallet;
     liveFirstEligible = !!me.first_purchase_eligible;
     renderPlans();
@@ -1104,6 +1170,169 @@ function setOs(os, btn){
   document.getElementById('guideList').innerHTML = GUIDES[os].map(function(s){ return '<li>' + s + '</li>'; }).join('');
 }
 setOs('android', document.querySelector('.os button'));
+/* ===== Admin (owner only; server enforces 403 for everyone else) ===== */
+var isAdmin = false, admLoaded = false;
+function admConfirm(msg, fn){
+  if (tg && tg.showConfirm) tg.showConfirm(msg, function(ok){ if (ok) fn(); });
+  else if (confirm(msg)) fn();
+}
+function admSay(msg){
+  var el = document.getElementById('admMsg');
+  el.textContent = msg; el.classList.remove('hidden');
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function admAction(payload, label){
+  admConfirm(label + '\n\nانجام بشه؟', function(){
+    payload.idempotency_key = idemKey('adm');
+    api('/api/admin/action', {method:'POST', body:payload}).then(function(r){
+      admSay('✅ ' + (r.note || 'عملیات ثبت شد و در همگام‌سازی بعدی اعمال می‌شود.'));
+      setTimeout(function(){ admLoad(true); }, 4000);
+    }).catch(function(e){ admSay('❌ انجام نشد: ' + e.message); });
+  });
+}
+function admKpi(label, value, sub){
+  return '<div class="adm-kpi"><small>' + label + '</small><b>' + value + '</b><span>' + sub + '</span></div>';
+}
+function admLoad(force){
+  if (!isAdmin) return;
+  if (admLoaded && !force) return;
+  admLoaded = true;
+  api('/api/admin/dashboard').then(function(d){
+    document.getElementById('admKpis').innerHTML =
+      admKpi('فروش امروز', fa(d.revenue.today) + ' تومان', fa(d.revenue.orders_today) + ' سفارش پرداخت‌شده') +
+      admKpi('فروش 7 روز', fa(d.revenue.d7) + ' تومان', fa(d.revenue.orders_7d) + ' سفارش') +
+      admKpi('فروش 30 روز', fa(d.revenue.d30) + ' تومان', fa(d.revenue.orders_30d) + ' سفارش') +
+      admKpi('کاربران', fa(d.users), 'خریدار ' + fa(d.buyers) + ' · تبدیل ' + fa(d.conversion_percent) + '%') +
+      admKpi('سرویس فعال', fa(d.services.active), 'منقضی‌شده ' + fa(d.services.expired)) +
+      admKpi('موجودی کیف پول‌ها', fa(d.wallet_liability) + ' تومان', 'بدهی فروشگاه به کاربران') +
+      admKpi('کارهای در انتظار', fa(d.pending.receipts + d.pending.trials + d.pending.tickets),
+        'رسید ' + fa(d.pending.receipts) + ' · تست رایگان ' + fa(d.pending.trials) + ' · تیکت ' + fa(d.pending.tickets)) +
+      admKpi('سفارش‌ها', fa(d.orders_by_status.reduce(function(a,x){return a+x.count;},0)), 'در همهٔ وضعیت‌ها');
+    var max = Math.max.apply(null, d.daily.map(function(x){ return x.revenue; }).concat([1]));
+    document.getElementById('admChart').innerHTML = d.daily.map(function(x){
+      return '<i style="height:' + Math.max(3, Math.round(x.revenue * 100 / max)) + '%" title="' +
+        fa(x.revenue) + '"></i>';
+    }).join('');
+    document.getElementById('admByStatus').innerHTML = d.orders_by_status.map(function(x){
+      return '<div class="sumrow"><span>' + esc(ORDER_FA[x.status] || x.status) + '</span><b>' +
+        fa(x.count) + ' · ' + fa(x.amount) + ' تومان</b></div>';
+    }).join('');
+  }).catch(function(e){ admSay('❌ داشبورد خوانده نشد: ' + e.message); });
+  admOrders(); admUsers();
+  api('/api/admin/services').then(function(r){
+    document.getElementById('admServices').innerHTML = r.services.length ? r.services.map(function(s){
+      return '<div class="adm-row"><span>#' + fa(s.id) + ' · ' + esc(s.name || '') +
+        (s.username ? ' @' + esc(s.username) : '') + '<small>' + fa(s.gb) + ' گیگ · ' +
+        (s.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · ' + esc(SVC_FA[s.status] || s.status) +
+        ' · ' + fa(s.days_left == null ? 0 : s.days_left) + ' روز مانده · انقضا ' + faDate(s.expires_at) +
+        '</small><span class="adm-acts"><button class="ok" onclick="admExtend(' + s.id + ')">تمدید 30 روز</button></span></span></div>';
+    }).join('') : '<p class="sub">سرویسی نیست.</p>';
+  }).catch(function(){});
+  api('/api/admin/tickets').then(function(r){
+    document.getElementById('admTickets').innerHTML = r.tickets.length ? r.tickets.map(function(t){
+      return '<div class="adm-row"><span>#' + fa(t.id) + ' · ' + esc(t.name || '') +
+        (t.username ? ' @' + esc(t.username) : '') + '<small>' + esc(t.text) + '<br>' +
+        (t.status === 'open' ? '🟢 باز' : 'بسته') + ' · ' + faDate(t.created_at) + '</small>' +
+        (t.status === 'open' ? '<span class="adm-acts"><button onclick="admTicketReply(' + t.id + ')">پاسخ و بستن</button></span>' : '') +
+        '</span></div>';
+    }).join('') : '<p class="sub">تیکتی نیست.</p>';
+  }).catch(function(){});
+  api('/api/admin/codes').then(function(r){
+    document.getElementById('admCodes').innerHTML = r.codes.length ? r.codes.map(function(c){
+      return '<div class="sumrow"><span><b dir="ltr">' + esc(c.code) + '</b><br><small>' +
+        (c.kind === 'gift' ? 'هدیه ' + fa(c.value) + ' تومان' : 'تخفیف ' + fa(c.value) + '%') +
+        ' · استفاده ' + fa(c.used) + '/' + fa(c.max_uses) + (c.active ? '' : ' · غیرفعال') +
+        '</small></span><b>' + (c.expires_at ? faDate(c.expires_at) : 'نامحدود') + '</b></div>';
+    }).join('') : '<p class="sub">کدی ساخته نشده.</p>';
+  }).catch(function(){});
+  api('/api/admin/system').then(function(s){
+    document.getElementById('admSystem').innerHTML =
+      '<div class="sumrow"><span>آخرین همگام‌سازی</span><b>' +
+        (s.last_sync ? faDate(s.last_sync) : 'نامشخص') + '</b></div>' +
+      '<div class="sumrow"><span>صف عملیات</span><b>در انتظار ' + fa(s.queue.pending || 0) +
+        ' · انجام‌شده ' + fa(s.queue.done || 0) + '</b></div>' +
+      '<div class="sumrow"><span>رکوردها</span><b>کاربر ' + fa(s.counts.users) + ' · سفارش ' +
+        fa(s.counts.orders) + ' · سرویس ' + fa(s.counts.services) + ' · تیکت ' + fa(s.counts.tickets) + '</b></div>' +
+      s.audit.slice(0, 8).map(function(a){
+        return '<div class="sumrow"><span>' + esc(a.action) + '<br><small>' + esc(a.detail || '') +
+          '</small></span><b>' + faDate(a.created_at) + '</b></div>';
+      }).join('');
+  }).catch(function(){});
+}
+function admOrders(){
+  if (!isAdmin) return;
+  var st = document.getElementById('admOrderStatus').value;
+  api('/api/admin/orders' + (st ? '?status=' + encodeURIComponent(st) : '')).then(function(r){
+    document.getElementById('admOrders').innerHTML = r.orders.length ? r.orders.map(function(o){
+      var cancellable = o.status === 'pending_payment' || o.status === 'receipt_pending';
+      return '<div class="adm-row"><span>#' + fa(o.id) + ' · ' + esc(o.name || '') +
+        (o.username ? ' @' + esc(o.username) : '') + '<small>' + fa(o.gb) + ' گیگ · ' +
+        (o.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · تعداد ' + fa(o.qty) + ' · ' +
+        esc(ORDER_FA[o.status] || o.status) + ' · ' + faDate(o.created_at) + '</small>' +
+        (cancellable ? '<span class="adm-acts"><button class="danger" onclick="admCancelOrder(' + o.id + ')">لغو سفارش</button></span>' : '') +
+        '</span><b>' + fa(o.amount) + ' تومان</b></div>';
+    }).join('') : '<p class="sub">سفارشی نیست.</p>';
+  }).catch(function(){});
+}
+function admUsers(){
+  if (!isAdmin) return;
+  var q = document.getElementById('admUserQ').value.trim();
+  api('/api/admin/users' + (q ? '?q=' + encodeURIComponent(q) : '')).then(function(r){
+    document.getElementById('admUsers').innerHTML = r.users.length ? r.users.map(function(u){
+      return '<div class="adm-row"><span>' + esc(u.name || 'کاربر') +
+        (u.username ? ' @' + esc(u.username) : '') + '<small>شناسه ' + fa(u.id) +
+        ' · کیف پول ' + fa(u.wallet) + ' تومان' + (u.blocked ? ' · ⛔ مسدود' : '') +
+        ' · عضویت ' + faDate(u.created_at) + '</small><span class="adm-acts">' +
+        '<button onclick="admBalance(' + u.id + ')">تغییر موجودی</button>' +
+        (u.blocked
+          ? '<button class="ok" onclick="admBlock(' + u.id + ',false)">آزاد کردن</button>'
+          : '<button class="danger" onclick="admBlock(' + u.id + ',true)">مسدود کردن</button>') +
+        '</span></span></div>';
+    }).join('') : '<p class="sub">کاربری پیدا نشد.</p>';
+  }).catch(function(){});
+}
+function admCancelOrder(id){ admAction({action:'cancel_order', order_id:id}, 'سفارش #' + fa(id) + ' لغو بشه؟'); }
+function admBlock(id, block){
+  admAction({action: block ? 'block_user' : 'unblock_user', user_id:id},
+    'کاربر ' + fa(id) + (block ? ' مسدود' : ' آزاد') + ' بشه؟');
+}
+function admBalance(id){
+  var v = prompt('مبلغ تغییر موجودی (تومان؛ منفی یعنی کم کردن):');
+  if (!v) return;
+  var amount = parseInt(String(v).replace(/[^0-9-]/g, ''), 10);
+  if (!amount) { admSay('❌ مبلغ معتبر نیست.'); return; }
+  var reason = prompt('دلیل:', 'تنظیم مدیریت') || 'تنظیم مدیریت';
+  admAction({action:'balance_adjust', user_id:id, amount:amount, reason:reason},
+    'موجودی کاربر ' + fa(id) + ' به اندازهٔ ' + fa(amount) + ' تومان تغییر کنه؟');
+}
+function admExtend(id){
+  admAction({action:'extend_service', service_id:id, days:30},
+    'سرویس #' + fa(id) + ' به اندازهٔ 30 روز تمدید بشه؟');
+}
+function admTicketReply(id){
+  var text = prompt('پاسخ تیکت #' + fa(id) + ':');
+  if (!text) return;
+  admAction({action:'ticket_reply', ticket_id:id, text:text},
+    'پاسخ برای مشتری ارسال و تیکت بسته بشه؟');
+}
+function admCreateCode(){
+  var code = document.getElementById('admCode').value.trim().toUpperCase();
+  var kind = document.getElementById('admCodeKind').value;
+  var value = parseInt(document.getElementById('admCodeValue').value, 10);
+  var uses = parseInt(document.getElementById('admCodeUses').value, 10);
+  var days = parseInt(document.getElementById('admCodeDays').value, 10);
+  if (!code || !value || !uses) { admSay('❌ کد، مقدار و سقف استفاده را کامل وارد کن.'); return; }
+  admAction({action:'create_code', code:code, kind:kind, value:value, max_uses:uses, days:days || 0},
+    'کد ' + code + ' ساخته بشه؟');
+}
+function admBroadcast(){
+  var seg = document.getElementById('admSeg').value;
+  var text = document.getElementById('admBcast').value.trim();
+  if (!text) { admSay('❌ متن پیام همگانی خالی است.'); return; }
+  admAction({action:'broadcast', segment:seg, text:text},
+    'پیام همگانی برای بخش انتخاب‌شده ارسال بشه؟\n\n' + text);
+}
+
 loadLiveData();
 </script>
 </body>
