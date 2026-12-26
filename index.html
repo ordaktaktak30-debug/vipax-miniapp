@@ -558,7 +558,8 @@ nav.bottom button.on{color:#fff;background:var(--grad);box-shadow:0 10px 24px rg
     <div class="note">💳 پرداخت کارت‌به‌کارت یا از کیف پول، داخل ربات انجام می‌شود.<br>🎉 تخفیف خرید اول (10%، فقط یک بار) و تخفیف تعداد بالا با سقف مجموع 20% در فاکتور ربات اعمال می‌شود؛ اگر موجودی/سابقه‌ات در مینی‌اپ خوانده شده باشد، مبلغ بالا همان مبلغ فاکتور است.<br>💰 بعد از پرداخت، 2% مبلغ خرید به کیف پولت برمی‌گردد و یک چرخش گردونهٔ شانس می‌گیری.<br>⚡ بعد از تأیید پرداخت، لینک اشتراک برایت ارسال می‌شود.</div>
     <div class="note hidden" id="discountNote"></div>
     <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_20_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
-    <button class="btn btn-ghost" style="margin-top:10px" onclick="copyAmount()">📋 کپی مبلغ قابل پرداخت</button>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="copyAmount('toman')">📋 کپی مبلغ (تومان)</button>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="copyAmount('rial')">📋 کپی مبلغ (ریال)</button>
     <button class="btn btn-ghost" style="margin-top:10px" onclick="editOrder()">✏️ ویرایش سفارش</button>
   </div>
 
@@ -857,9 +858,21 @@ function notify(msg){
 }
 function copyText(t, msg){
   haptic();
-  if (navigator.clipboard && navigator.clipboard.writeText)
-    try { var _p = navigator.clipboard.writeText(t); if (_p && _p.catch) _p.catch(function(){}); } catch(e){}
+  var done = false;
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try { var _p = navigator.clipboard.writeText(t); done = true;
+      if (_p && _p.catch) _p.catch(function(){ copyFallback(t); }); } catch(e){}
+  }
+  if (!done) copyFallback(t);
   notify(msg);
+}
+function copyFallback(t){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  } catch(e){}
 }
 function copyId(){ copyText(user ? String(user.id) : 'https://t.me/VipaxShopBot', 'کپی شد ✅'); }
 var liveReferralLink = '';
@@ -914,9 +927,12 @@ function pickPay(m){
   document.getElementById('payWallet').style.borderColor = m === 'wallet' ? 'var(--cyan)' : '';
   document.getElementById('payCard').style.borderColor = m === 'card' ? 'var(--cyan)' : '';
 }
-function copyAmount(){
+function copyAmount(unit){
   var o = orderData();
-  copyText(String(o.total), 'مبلغ کپی شد ✅ ' + fa(o.total) + ' تومان');
+  if (unit === 'rial')
+    copyText(String(o.total * 10), 'مبلغ کپی شد ✅ ' + fa(o.total * 10) + ' ریال');
+  else
+    copyText(String(o.total), 'مبلغ کپی شد ✅ ' + fa(o.total) + ' تومان');
 }
 function go(page){
   haptic();
