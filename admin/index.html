@@ -856,7 +856,7 @@ function debounce(key, fn, ms){
 }
 function esc(x){ return String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function faDate(ts){ return ts ? new Date(ts * 1000).toLocaleDateString('fa-IR-u-nu-latn',
-  {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'}) : '—'; }
+  {timeZone:'Asia/Tehran', day:'numeric', month:'long', year:'numeric'}) : '—'; }
 function daysLeft(sv){ return sv.expires_at ?
   Math.max(0, Math.floor((sv.expires_at - Date.now() / 1000) / 86400)) : sv.days_left; }
 var ORDER_FA = {pending_payment:'در انتظار پرداخت', receipt_pending:'در انتظار تأیید رسید',
