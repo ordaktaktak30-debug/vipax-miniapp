@@ -1392,6 +1392,17 @@ function serviceActs(s, pfx){
     goBtn('📦 افزودن حجم ✅', 'admAddGbSubmit(this,' + sid + ',\'' + pfx + 'G' + sid + 'Gb\')'));
   return h;
 }
+function usageLine(s){
+  if (typeof s.remaining_gb === 'number' && typeof s.used_gb === 'number') {
+    var total = (typeof s.total_gb === 'number' && s.total_gb > 0) ? s.total_gb : N(s.gb);
+    var pct = total > 0 ? Math.max(0, Math.min(100, s.remaining_gb / total * 100)) : 0;
+    return '<br>📦 باقی‌مانده: <b>' + s.remaining_gb.toFixed(2) + ' گیگ</b>' +
+      ' · مصرف‌شده: ' + s.used_gb.toFixed(2) + ' از ' + total.toFixed(2) + ' گیگ' +
+      '<span style="display:block;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:4px;overflow:hidden">' +
+      '<span style="display:block;height:100%;width:' + pct.toFixed(1) + '%;background:#2ecc71"></span></span>';
+  }
+  return '<br>📦 مصرف زنده در دسترس نیست';
+}
 function admServices(){
   if (!isAdmin) return;
   var st = document.getElementById('admSvcStatus').value;
@@ -1406,7 +1417,8 @@ function admServices(){
     document.getElementById('admServices').innerHTML = svcs.length ? svcs.map(function(s){
       return '<div class="adm-row"><span class="grow">#' + F(s.id) + ' · ' + uLabel(s) + ' ' + admChip(s.status) +
         '<small>' + F(s.gb) + ' گیگ · ' + (N(s.months) === 3 ? 'سه‌ماهه' : 'یک‌ماهه') +
-        ' · ' + F(s.days_left) + ' روز مانده · انقضا ' + faDate(s.expires_at) + '</small>' +
+        ' · ' + F(s.days_left) + ' روز مانده · انقضا ' + faDate(s.expires_at) +
+        usageLine(s) + '</small>' +
         serviceActs(s, 's') + '</span></div>';
     }).join('') : admEmpty('📋', q || st ? 'سرویسی با این جست‌وجو و وضعیت نیست.' : 'هنوز سرویسی ساخته نشده.');
   }).catch(function(e){ admErr('admServices', 'سرویس‌ها خوانده نشد: ' + e.message, 'admServices()'); });
@@ -2051,7 +2063,7 @@ function svcHistRow(s){
   return '<div class="adm-row"><span class="grow">📋 سرویس #' + F(s.id) + ' ' + admChip(s.status) +
     '<small>' + F(s.gb) + ' گیگ · ' + (N(s.months) === 3 ? 'سه‌ماهه' : N(s.months) === 1 ? 'یک‌ماهه' : F(s.months) + ' ماهه') +
     (s.days_left != null ? ' · ' + F(s.days_left) + ' روز مانده' : '') +
-    ' · انقضا ' + faDate(s.expires_at) + '</small></span></div>';
+    ' · انقضا ' + faDate(s.expires_at) + usageLine(s) + '</small></span></div>';
 }
 function histRow(x){
   if (!x || typeof x !== 'object')

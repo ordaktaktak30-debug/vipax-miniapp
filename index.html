@@ -1411,7 +1411,7 @@ function renderServices(){
       (daysLeft(sv) != null ? ' · ⏳ ' + fa(daysLeft(sv)) + ' روز باقی‌مانده' : '') +
       (rem != null ? '<br>📦 حجم باقی‌مانده: <b>' + rem.toFixed(2) + ' گیگ</b>' +
         (used != null ? ' · مصرف‌شده: ' + used.toFixed(2) + ' گیگ' : '') +
-        ' از ' + fa(sv.gb) + ' گیگ' : '<br>📦 حجم باقی‌مانده را در ربات، بخش «سرویس‌های من» زنده ببین.') +
+        ' از ' + fa(sv.gb) + ' گیگ' : '<br>📦 مصرف زنده در دسترس نیست؛ در ربات، بخش «سرویس‌های من» زنده ببین.') +
       '<br>پایان: ' + faDate(sv.expires_at) + '</p>' +
       (sv.link ? '<button class="btn btn-ghost" onclick="copyServiceLink(' + i + ')">کپی لینک اشتراک</button>' : '') +
       '<a class="btn btn-primary" style="margin-top:10px" href="https://t.me/VipaxShopBot" data-link>🔄 تمدید · 📦 حجم اضافه · 🔗 ریست لینک در ربات</a>' +
