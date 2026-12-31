@@ -124,7 +124,7 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
   box-shadow:0 14px 30px rgba(59,130,246,.45),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 16px rgba(30,27,120,.35)}
 .logo::after{content:"";position:absolute;inset:-4px;border-radius:21px;border:1px solid var(--line2);opacity:.65}
 .logo svg{width:28px;height:28px}
-.brand b{font-size:20px;font-weight:900;letter-spacing:-.2px;display:block;line-height:1.2}
+.brand b{font-size:20px;font-weight:900;letter-spacing:0;display:block;line-height:1.2}
 .brand small{color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.14em;direction:ltr;display:inline-block}
 .brand .owner{display:inline-flex;align-items:center;gap:5px;margin-inline-start:7px;padding:2px 9px;border-radius:999px;
   font-size:10.5px;font-weight:900;letter-spacing:0;direction:rtl;color:var(--info-tx);
@@ -160,7 +160,7 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
   letter-spacing:.22em;direction:ltr;color:#a5f3fc;background:rgba(34,211,238,.12);
   border:1px solid rgba(34,211,238,.38);border-radius:999px;padding:5px 12px}
 .adm-hero .eyebrow svg{width:14px;height:14px}
-.adm-hero h1{margin:13px 0 0;font-size:30px;line-height:1.35;font-weight:900;letter-spacing:-.4px}
+.adm-hero h1{margin:13px 0 0;font-size:30px;line-height:1.35;font-weight:900;letter-spacing:0}
 .adm-hero h1 .hl{background:linear-gradient(90deg,#67e8f9,#a5b4fc,#6ee7b7);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .adm-hero p{margin:7px 0 0;color:#c7dcf5;font-size:13.5px;line-height:2;max-width:38ch}
@@ -201,8 +201,8 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
   box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.07)}
 .card::before{content:"";position:absolute;top:-1px;inset-inline:26px;height:1px;border-radius:2px;
   background:linear-gradient(90deg,transparent,rgba(103,232,249,.75),rgba(167,139,250,.75),transparent)}
-h1.page-title{font-size:26px;font-weight:900;margin:4px 0;letter-spacing:-.3px}
-h2{font-size:18px;font-weight:900;margin:0;letter-spacing:-.2px}
+h1.page-title{font-size:26px;font-weight:900;margin:4px 0;letter-spacing:0}
+h2{font-size:18px;font-weight:900;margin:0;letter-spacing:0}
 .sub{color:var(--muted);font-size:13.5px;line-height:2;margin:5px 0 0}
 .adm-sec{scroll-margin-top:84px}
 .adm-sec>h2,.card>h2{display:flex;align-items:center;gap:10px;font-size:17.5px}
@@ -251,7 +251,7 @@ h2{font-size:18px;font-weight:900;margin:0;letter-spacing:-.2px}
 .adm-kpi.rose .ki{background:var(--grad-rose);box-shadow:0 10px 22px rgba(225,29,72,.36),inset 0 1px 0 rgba(255,255,255,.38)}
 .adm-kpi small{position:relative;z-index:1;color:var(--muted);font-size:12px;font-weight:900;display:block}
 .adm-kpi b{position:relative;z-index:1;font-size:20px;font-weight:900;display:block;margin-top:4px;
-  line-height:1.45;word-break:break-word;letter-spacing:-.2px}
+  line-height:1.45;word-break:break-word;letter-spacing:0}
 .adm-kpi span{position:relative;z-index:1;color:var(--faint);font-size:11.5px;font-weight:700;line-height:1.95;display:block;margin-top:2px}
 
 /* ---------- 14-day chart ---------- */
@@ -626,6 +626,12 @@ button,.btn{min-height:44px} input,textarea,select{font-size:16px!important}
 #netBanner.on{display:flex} #netBanner button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;font-weight:900;background:#fff;color:#7f1d1d}
 body.kb-open nav.bottom,body.kb-open .adm-nav{display:none}
 @media (max-height:520px) and (orientation:landscape){.adm-modal .sheet,.adm-detail .sheet{max-height:96dvh}}
+/* manual-check fix 2027-01-01 */
+body{letter-spacing:0}
+.adm-row .grow{min-width:0}
+.adm-chart em{font-size:8.5px;white-space:nowrap}
+@media (max-width:380px){.adm-chart .bar:nth-child(even) em{visibility:visible}}
+input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 </style>
 </head>
 <body><div id="netBanner" role="alert"><span>📴 اینترنت قطع است؛ عملیات انجام نمی‌شود.</span><button onclick="location.reload()">تلاش دوباره</button></div>
@@ -732,7 +738,7 @@ body.kb-open nav.bottom,body.kb-open .adm-nav{display:none}
   </div>
 
   <div class="card adm-sec" id="admSecOrders"><h2><span class="h-ic"><svg class="ic"><use href="#i-receipt"/></svg></span>سفارش‌ها<span class="cnt" id="admOrdersCnt">—</span></h2>
-    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admOrderQ" placeholder="جست‌وجو با شماره سفارش، نام، یوزرنیم یا شناسه…"
+    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admOrderQ" placeholder="جست‌وجوی سفارش…"
       oninput="debounce('admO',admOrders,350)"></div></div>
     <div class="field" style="margin-top:10px"><select id="admOrderStatus" onchange="admOrders()">
       <option value="">همهٔ وضعیت‌ها</option><option value="pending_payment">در انتظار پرداخت</option>
@@ -743,11 +749,11 @@ body.kb-open nav.bottom,body.kb-open .adm-nav{display:none}
     </select></div><div id="admOrders"></div></div>
 
   <div class="card adm-sec" id="admSecUsers"><h2><span class="h-ic mint"><svg class="ic"><use href="#i-users"/></svg></span>کاربران<span class="cnt" id="admUsersCnt">—</span></h2>
-    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admUserQ" placeholder="جست‌وجو با نام، یوزرنیم یا شناسه…"
+    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admUserQ" placeholder="جست‌وجوی کاربر…"
       oninput="debounce('admU',admUsers,350)"></div></div><div id="admUsers"></div></div>
 
   <div class="card adm-sec" id="admSecSvc"><h2><span class="h-ic violet"><svg class="ic"><use href="#i-list"/></svg></span>سرویس‌ها<span class="cnt" id="admSvcCnt">—</span></h2>
-    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admSvcQ" placeholder="جست‌وجو با شماره سرویس، نام، یوزرنیم یا شناسه…"
+    <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admSvcQ" placeholder="جست‌وجوی سرویس…"
       oninput="debounce('admS',admServices,350)"></div></div>
     <div class="field" style="margin-top:10px"><select id="admSvcStatus" onchange="admServices()">
       <option value="">همهٔ وضعیت‌ها</option><option value="active">فعال</option>
@@ -822,7 +828,7 @@ body.kb-open nav.bottom,body.kb-open .adm-nav{display:none}
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-spark"/></svg>گردونهٔ شانس</h3><div id="admStatWheel"></div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-link"/></svg>برترین دعوت‌کننده‌ها</h3><div id="admStatReferral"></div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-trophy"/></svg>برترین خریداران</h3><div id="admStatTopBuyers"></div></div>
-    <div class="adm-sub"><h3><svg class="ic"><use href="#i-box"/></svg>فروش به تفکیک پلن</h3><div id="admStatPlans"></div></div>
+    <div class="adm-sub"><h3><svg class="ic"><use href="#i-box"/></svg>فروش به تفکیک پلن و نوع</h3><div id="admStatPlans"></div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-gift"/></svg>قرعه‌کشی ماهانهٔ خریداران</h3><div id="admStatLottery"></div>
       <button class="btn btn-gold" style="margin-top:12px" onclick="admLotteryDraw(this)"><svg class="ic"><use href="#i-spark"/></svg>انجام قرعه‌کشی و پرداخت جایزه</button></div>
   </div>
@@ -1042,6 +1048,8 @@ function admRel(ts){
 function A(x){ return Array.isArray(x) ? x : []; }
 function N(x){ var n = Number(x); return isFinite(n) ? n : 0; }
 function F(x){ return fa(N(x)); }
+function ID(x){ return String(N(x)); } /* ids: no commas, copy/search exact */
+function unameHtml(un){ return '<bdi dir="ltr" class="uname">@' + esc(String(un).replace(/^@/,'')) + '</bdi>'; }
 function pick(o, ks){ if (!o) return null;
   for (var i = 0; i < ks.length; i++) if (o[ks[i]] != null && o[ks[i]] !== '') return o[ks[i]];
   return null; }
@@ -1050,10 +1058,15 @@ function userIdOf(o){ return N(pick(o, ['user_id','uid','id'])); }
 function uLabel(o){
   var name = pick(o, ['name','user_name','first_name','display_name']);
   var un = pick(o, ['username','user_username']);
-  return esc(name || 'کاربر') + (un ? ' @' + esc(String(un).replace(/^@/, '')) : '');
+  if (name && un) return esc(name) + ' ' + unameHtml(un);
+  if (name) return esc(name);
+  if (un) return unameHtml(un);
+  var uid = pick(o, ['user_id','id']);
+  return uid ? 'کاربر <bdi dir="ltr">' + ID(uid) + '</bdi>' : 'کاربر';
 }
 function personBtn(o){
-  var name = pick(o, ['name','user_name','first_name','display_name']) || 'کاربر';
+  var name = pick(o, ['name','user_name','first_name','display_name']) ||
+    (pick(o, ['username','user_username']) ? '@' + String(pick(o, ['username','user_username'])).replace(/^@/, '') : 'کاربر');
   var uid = N(pick(o, ['user_id','uid']));
   var oid = N(pick(o, ['order_id','id']));
   var target = uid ? "admDetail('user'," + uid + ")" : "admDetail('order'," + oid + ")";
@@ -1062,7 +1075,8 @@ function personBtn(o){
 }
 function unameSmall(o){
   var un = pick(o, ['username','user_username']);
-  return un ? ' · <span class="uname">@' + esc(String(un).replace(/^@/, '')) + '</span>' : '';
+  var name = pick(o, ['name','user_name','first_name','display_name']);
+  return (un && name) ? ' · ' + unameHtml(un) : '';
 }
 function when(ts){ return ts ? faDate(ts) + ' · ' + admRel(ts) : 'نامشخص'; }
 function faTime(ts){ return ts ? new Date(ts * 1000).toLocaleTimeString('fa-IR-u-nu-latn',
@@ -1176,7 +1190,7 @@ function admDashboard(){
       admKpi('💰','gold','فروش امروز', F(rev.today) + ' تومان', F(rev.orders_today) + ' سفارش پرداخت‌شده') +
       admKpi('📅','','فروش 7 روز', F(rev.d7) + ' تومان', F(rev.orders_7d) + ' سفارش') +
       admKpi('🗓','','فروش 30 روز', F(rev.d30) + ' تومان', F(rev.orders_30d) + ' سفارش') +
-      admKpi('👥','mint','کاربران', F(d.users), 'خریدار ' + F(d.buyers) + ' · تبدیل <bdi>' + F(d.conversion_percent) + '%</bdi>') +
+      admKpi('👥','mint','کاربران', F(d.users), 'بدون مالک ' + F(d.users_excl_owner) + ' · خریدار ' + F(d.buyers) + ' · تبدیل <bdi>' + F(d.conversion_percent) + '%</bdi>') +
       admKpi('⚡','mint','سرویس فعال', F(svc.active), 'منقضی‌شده ' + F(svc.expired)) +
       admKpi('💳','','موجودی کیف پول‌ها', F(d.wallet_liability) + ' تومان', 'بدهی فروشگاه به کاربران') +
       admKpi('⏳', pendTotal ? 'rose' : 'mint', 'کارهای در انتظار', F(pendTotal),
@@ -1188,9 +1202,9 @@ function admDashboard(){
     var max = Math.max.apply(null, daily.map(function(x){ return N(x.revenue); }).concat([1]));
     document.getElementById('admChart').innerHTML = daily.length ? daily.map(function(x, i){
       var lbl = x.day ? new Date(x.day * 1000).toLocaleDateString('fa-IR-u-nu-latn',
-        {timeZone:'Asia/Tehran', day:'numeric'}) : '';
+        {timeZone:'Asia/Tehran', day:'numeric', month:'numeric'}) : '';
       return '<div class="bar' + (i === daily.length - 1 ? ' today' : '') + (N(x.revenue) ? '' : ' zero') +
-        '" title="' + F(x.revenue) + ' تومان · ' + F(x.orders) + ' سفارش"><i style="height:' +
+        '" title="' + (x.day ? faDate(x.day) + ' · ' : '') + F(x.revenue) + ' تومان · ' + F(x.orders) + ' سفارش"><i style="height:' +
         Math.max(3, Math.round(N(x.revenue) * 100 / max)) + '%"></i><em>' + lbl + '</em></div>';
     }).join('') : admEmpty('📈', 'دادهٔ فروشی برای نمودار نیست.');
     document.getElementById('admByStatus').innerHTML = A(d.orders_by_status).length
@@ -1718,7 +1732,10 @@ function statList(list, emptyIcon, emptyText){
   return list.map(function(x, i){
     if (!x || typeof x !== 'object')
       return '<div class="adm-row"><span class="grow">' + esc(x) + '</span></div>';
-    var title = pick(x, ['name','username','label','plan','segment','gb']);
+    var title = x.kind === 'topup' ? '💳 شارژ کیف پول'
+      : x.kind === 'extra_volume' ? '📦 حجم اضافه'
+      : x.kind === 'extra_time' ? '⏳ زمان اضافه'
+      : pick(x, ['name','username','label','plan','segment','gb']);
     var head = '#' + F(i + 1) + (title != null ? ' · ' +
       (x.username || x.name ? uLabel(x) : esc(title) + (x.gb && x.months ? ' گیگ · ' +
         (N(x.months) === 3 ? 'سه‌ماهه' : 'یک‌ماهه') : '')) : '');
@@ -1749,13 +1766,14 @@ function admStats(){
     .forEach(function(id){ document.getElementById(id).innerHTML = admSkel(1); });
   api('/api/admin/stats').then(function(r){
     r = r || {};
-    segCounts = normSegments(r.segments);
+    segCounts = normSegments(r.segments); delete segCounts.excludes_owner_blocked;
     fillSegSelects();
     var segKeys = Object.keys(segCounts);
-    document.getElementById('admStatSegments').innerHTML = segKeys.length
-      ? segKeys.map(function(k){
+    var segShow = segKeys.filter(function(k){ return k !== 'excludes_owner_blocked'; });
+    document.getElementById('admStatSegments').innerHTML = segShow.length
+      ? segShow.map(function(k){
           return '<div class="kv"><span>' + esc(segLabel(k)) + '</span><b>' + F(segCounts[k]) + ' نفر</b></div>';
-        }).join('')
+        }).join('') + '<p class="sub" style="margin-top:8px">شمارش بخش‌ها بدون مالک و کاربران مسدود است؛ برای همین «همهٔ کاربران» این‌جا از تعداد کل کاربران داشبورد کمتر است.</p>'
       : admEmpty('👥', 'آماری برای بخش‌های کاربران نیست.');
     var wheel = r.wheel;
     document.getElementById('admStatWheel').innerHTML = Array.isArray(wheel)
@@ -1771,7 +1789,10 @@ function admStats(){
     var parts = Array.isArray(lot) ? lot : A(lot.participants);
     var lotHead = Array.isArray(lot) ? '' : kvRows(
       {prize: lot.prize, participants: lot.participants_count != null ? lot.participants_count : parts.length},
-      STAT_LABELS);
+      STAT_LABELS) + (lot.eligible_buyers != null
+        ? '<div class="kv"><span>خریدار واجد شرایط</span><b>' + F(lot.eligible_buyers) + ' نفر</b></div>' +
+          '<p class="sub" style="margin-top:8px">خریدار خودکار وارد قرعه‌کشی نمی‌شود؛ شرکت‌کننده فقط کسی است که خودش در ربات شرکت کرده.</p>'
+        : '');
     document.getElementById('admStatLottery').innerHTML = lotHead + (parts.length
       ? parts.map(function(p, i){
           return '<div class="adm-row"><span class="grow">' + F(i + 1) + '. ' +
@@ -1895,7 +1916,7 @@ function admSettings(){
     document.getElementById('admAdmins').innerHTML = admins.length ? admins.map(function(a){
       var aid = typeof a === 'object' ? userIdOf(a) : N(a);
       var lbl = typeof a === 'object' && (a.name || a.username) ? uLabel(a) + ' · ' : '';
-      return '<div class="adm-row"><span class="grow">👑 ' + lbl + 'شناسه ' + F(aid) + '</span>' +
+      return '<div class="adm-row"><span class="grow">👑 ' + lbl + 'شناسه <bdi dir="ltr">' + ID(aid) + '</bdi>' + '</span>' +
         '<span class="adm-acts"><button class="danger" onclick="admAdminRemove(this,' + aid +
         ')">حذف مدیر</button></span></div>';
     }).join('') : admEmpty('👑', 'مدیر دیگری جز مالک ثبت نشده.');
@@ -2088,7 +2109,7 @@ var DETAIL_LABELS = {id:'شناسه', user_id:'شناسه کاربر', name:'ن�
   delivered_at:'تحویل', note:'یادداشت مدیریت', agent_discount:'تخفیف نمایندگی (%)',
   referral_code:'کد دعوت', invited_by:'دعوت‌کننده', phone:'شماره تماس', orders_count:'تعداد سفارش',
   services_count:'تعداد سرویس', active_services_count:'سرویس فعال', spent:'مجموع خرید (تومان)',
-  total_spent:'مجموع خرید (تومان)', link:'لینک اشتراک'};
+  total_spent:'مجموع خرید (تومان)', link:'لینک اشتراک', order_id:'شماره سفارش', ref_by:'دعوت‌کننده'};
 function detailKv(obj){
   if (!obj || typeof obj !== 'object') return admEmpty('🔎', 'جزئیاتی نیست.');
   var h = Object.keys(obj).filter(function(k){
@@ -2100,6 +2121,9 @@ function detailKv(obj){
     else if (k === 'kind') shown = esc(KIND_FA[v] || v);
     else if (/_at$/.test(k) && N(v) > 1000000000) shown = faDate(N(v)) + ' ساعت ' + faTime(N(v));
     else if (typeof v === 'boolean') shown = v ? 'بله' : 'نه';
+    else if (k === 'username') shown = unameHtml(v);
+    else if (k === 'id' || k === 'user_id' || k === 'order_id' || k === 'ref_by')
+      shown = '<bdi dir="ltr">' + ID(v) + '</bdi>';
     else if (typeof v === 'number') shown = F(v);
     else shown = esc(v);
     return '<div class="kv"><span>' + esc(DETAIL_LABELS[k] || k) + '</span><b>' + shown + '</b></div>';

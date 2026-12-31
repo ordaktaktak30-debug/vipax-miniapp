@@ -89,7 +89,7 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
   background:var(--grad);position:relative;
   box-shadow:0 14px 30px rgba(59,130,246,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(30,27,120,.35)}
 .logo svg{width:28px;height:28px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
-.brand b{font-size:20px;font-weight:900;letter-spacing:-.2px;display:block;line-height:1.2}
+.brand b{font-size:20px;font-weight:900;letter-spacing:0;display:block;line-height:1.2}
 .brand small{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.1px}
 .iconbtn{position:relative;width:48px;height:48px;min-height:48px;border-radius:17px;flex:none;
   border:1px solid transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;
@@ -121,7 +121,7 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
 .hero .hello{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#bae6fd;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;
   padding:5px 14px;backdrop-filter:blur(8px)}
-.hero h1{font-size:37px;line-height:1.32;font-weight:900;margin:14px 0 9px;letter-spacing:-.5px;
+.hero h1{font-size:37px;line-height:1.32;font-weight:900;margin:14px 0 9px;letter-spacing:0;
   text-shadow:0 6px 30px rgba(0,0,0,.35)}
 .hero h1 .hl{background:linear-gradient(92deg,#67e8f9,#a5b4fc 55%,#6ee7b7);
   -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -141,8 +141,8 @@ svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
 .hstat b{display:block;font-size:12.5px;font-weight:800;margin-top:5px}
 
 /* ---------- generic ---------- */
-h1.page-title{font-size:28px;font-weight:900;margin:2px 0 5px;letter-spacing:-.4px;line-height:1.35}
-h2{font-size:17.5px;font-weight:900;margin:0;letter-spacing:-.2px;line-height:1.6}
+h1.page-title{font-size:28px;font-weight:900;margin:2px 0 5px;letter-spacing:0;line-height:1.35}
+h2{font-size:17.5px;font-weight:900;margin:0;letter-spacing:0;line-height:1.6}
 .sub{color:var(--muted);font-size:14px;line-height:1.98;margin:4px 0 0}
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 2px 12px}
 .sec-head a,.sec-head button.link{color:var(--accent);font-size:13px;font-weight:900;background:none;
@@ -213,7 +213,7 @@ body.light .card.mint{background:linear-gradient(155deg,rgba(52,211,153,.2),rgba
   display:flex;align-items:center;gap:7px}
 .walletcard .lbl svg.ic{width:18px;height:18px}
 .walletcard .bal{font-size:34px;font-weight:900;margin:7px 0 4px;position:relative;z-index:1;
-  letter-spacing:-.4px;line-height:1.35;text-shadow:0 5px 24px rgba(0,0,0,.32)}
+  letter-spacing:0;line-height:1.35;text-shadow:0 5px 24px rgba(0,0,0,.32)}
 .walletcard .row{display:flex;gap:10px;margin-top:17px;position:relative;z-index:1}
 .walletcard .row a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);min-height:50px;
@@ -250,7 +250,7 @@ body.light .plan.sel{background:linear-gradient(162deg,rgba(34,211,238,.2),rgba(
 .plan .check svg{width:14px;height:14px;stroke-width:3.2}
 .plan.sel .check{background:var(--grad);border-color:transparent;color:#fff;
   box-shadow:0 7px 17px rgba(59,130,246,.55);transform:scale(1.08)}
-.plan .gb{font-size:27px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
+.plan .gb{font-size:27px;font-weight:900;letter-spacing:0;line-height:1.3}
 .plan .gb small{font-size:13px;color:var(--muted);font-weight:800}
 .plan .price{margin-top:8px;font-size:16.5px;font-weight:900;color:var(--accent);line-height:1.6}
 .plan .per{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.95;font-weight:600}
@@ -328,7 +328,7 @@ tr.hl td:first-child{border-radius:0 13px 13px 0}tr.hl td:last-child{border-radi
 .totalbar .row{display:flex;justify-content:space-between;align-items:center;gap:12px;
   font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.8}
 .totalbar .row b{color:var(--ink);text-align:end}
-.totalbar .big{font-size:21px;color:var(--accent)!important;font-weight:900;letter-spacing:-.2px}
+.totalbar .big{font-size:21px;color:var(--accent)!important;font-weight:900;letter-spacing:0}
 .sumrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;
   border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.85;text-align:start}
 .sumrow>span{text-align:start;min-width:0}
@@ -710,6 +710,18 @@ body.kb-open .totalbar{bottom:calc(8px + env(safe-area-inset-bottom))}
  .totalbar{bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 @media (max-width:340px){.plans{grid-template-columns:1fr 1fr;gap:7px}.plan{padding:12px 8px}.btn{font-size:14px}}
+/* manual-check fix 2027-01-01: ZWNJ spacing, nav/sticky clipping, greet photo */
+body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+.page{padding-bottom:28px}
+.hero .hello{display:inline-flex;align-items:center;gap:8px}
+.hero .hello img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.totalbar{scroll-margin-bottom:210px}
+#svcEmpty,.stats{scroll-margin-bottom:150px}
+@media (max-height:720px){
+  .totalbar{position:static;margin-top:14px}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  nav.bottom button{min-height:48px}
+}
 </style>
 </head>
 <body>
@@ -885,7 +897,7 @@ body.kb-open .totalbar{bottom:calc(8px + env(safe-area-inset-bottom))}
     <div id="orderSummary" style="margin-top:8px"></div>
     <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، وضعیت «در انتظار تأیید رسید» در ربات میاد و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات میاد؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
     <div class="note hidden" id="discountNote"></div>
-    <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_20_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
+    <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_10_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
     <div class="copyrow">
     <button class="btn btn-ghost" onclick="copyAmount('toman')"><svg class="ic"><use href="#i-copy"/></svg>کپی مبلغ (تومان)</button>
     <button class="btn btn-ghost" onclick="copyAmount('rial')"><svg class="ic"><use href="#i-copy"/></svg>کپی مبلغ (ریال)</button>
@@ -1108,13 +1120,24 @@ setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.s
 
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 function cleanNamePart(x){ x = (x || '').trim(); return x.toLowerCase() === 'unknown' ? '' : x; }
+function escHtml(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function unameHtml(username){
+  return '<bdi dir="ltr">@' + escHtml(String(username).replace(/^@/, '')) + '</bdi>'; }
 function applyName(full, first, username, photoUrl){
   full = cleanNamePart(full); first = cleanNamePart(first) || full.split(' ')[0];
   var display = full || (username ? '@' + String(username).replace(/^@/, '') : '');
-  if (first) document.getElementById('greet').textContent = 'سلام ' + first;
-  else if (username) document.getElementById('greet').textContent = 'سلام @' + String(username).replace(/^@/, '');
+  var greetEl = document.getElementById('greet');
+  if (first) greetEl.textContent = 'سلام ' + first;
+  else if (username) greetEl.innerHTML = 'سلام ' + unameHtml(username);
+  if (photoUrl && /^https:\/\//.test(photoUrl) && !greetEl.querySelector('img')) {
+    var gi = document.createElement('img'); gi.alt = ''; gi.src = photoUrl;
+    gi.onerror = function(){ gi.remove(); }; greetEl.prepend(gi);
+  }
   if (display) {
-    document.getElementById('uName').textContent = display;
+    var unEl = document.getElementById('uName');
+    if (!full && username) unEl.innerHTML = unameHtml(username);
+    else unEl.textContent = display;
     var av = document.getElementById('avatar');
     if (!av.querySelector('img')) av.textContent = display.replace(/^@/, '').trim().charAt(0).toUpperCase();
   }
@@ -1131,7 +1154,7 @@ var firstName = user ? cleanNamePart(user.first_name) : '';
 applyName(user ? [cleanNamePart(user.first_name), cleanNamePart(user.last_name)].filter(Boolean).join(' ') : '',
   firstName, user ? user.username : '', user ? user.photo_url : '');
 if (user) {
-  document.getElementById('uId').textContent = 'شناسهٔ تلگرام: ' + user.id + (user.username ? ' · @' + user.username : '');
+  document.getElementById('uId').innerHTML = 'شناسهٔ تلگرام: <bdi dir="ltr">' + user.id + '</bdi>' + (user.username ? ' · ' + unameHtml(user.username) : '');
 }
 function notify(msg){
   if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
@@ -1162,7 +1185,7 @@ function copyId(){
 }
 var liveReferralLink = '';
 var liveWallet = null;
-var liveFirstEligible = null;
+var liveFirstEligible = null; var liveFirstState = null;
 function copyInvite(){ copyText(liveReferralLink || 'https://t.me/VipaxShopBot', liveReferralLink ? 'لینک دعوت اختصاصی‌ات کپی شد ✅' : 'لینک کپی شد ✅ لینک دعوت اختصاصی‌ات در ربات است.'); }
 function shareInvite(){
   haptic();
@@ -1253,7 +1276,7 @@ var PLANS = {
   1: [{gb:10,price:100000},{gb:15,price:140000},{gb:20,price:180000,pop:true},{gb:30,price:250000},{gb:40,price:300000},{gb:50,price:350000}],
   3: [{gb:10,price:250000},{gb:15,price:350000},{gb:20,price:450000,pop:true},{gb:30,price:600000},{gb:40,price:700000},{gb:50,price:800000}]
 };
-var term = 1, selected = 2; var qty = 1; /* bot has no quantity step */
+var term = 1, selected = 0; /* default cheapest 10GB, matches bot/ads */ var qty = 1; /* bot has no quantity step */
 function fa(n){ var v = Number(n); return isFinite(v) ? v.toLocaleString('en-US') : '—'; }
 function tierEmoji(gb){ return {10:'🌱',15:'⚡',20:'🔥',30:'🚀',40:'👑',50:'💎'}[gb] || '⭐'; }
 function planCard(p, i, onclick, termOverride){
@@ -1283,8 +1306,15 @@ function renderPlans(){
     return planCard(p, PLANS[1].indexOf(p), 'pickHome', 1);
   }).join('');
   var _ho = document.getElementById('heroOffer'), _fn = document.getElementById('firstNote');
-  if (_ho) _ho.classList.toggle('hidden', liveFirstEligible === false);
-  if (_fn) _fn.classList.toggle('hidden', liveFirstEligible === false);
+  if (liveFirstState === 'reserved') {
+    if (_ho) { _ho.classList.remove('hidden');
+      _ho.textContent = '🎉 تخفیف خرید اولت روی فاکتور در انتظار پرداختت اعمال شده'; }
+    if (_fn) { _fn.classList.remove('hidden');
+      _fn.innerHTML = '<b>تخفیف خرید اولت روی فاکتور در انتظار پرداختت اعمال شده؛</b> اول همان را پرداخت یا لغو کن تا قیمت‌ها با تخفیف نمایش داده شوند.'; }
+  } else {
+    if (_ho) _ho.classList.toggle('hidden', liveFirstEligible === false);
+    if (_fn) _fn.classList.toggle('hidden', liveFirstEligible === false);
+  }
   renderTariffs();
   var p = PLANS[term][selected];
   document.getElementById('selText').textContent = tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ · ' + (term === 1 ? '⚡ یک‌ماهه' : '👑 سه‌ماهه');
@@ -1395,10 +1425,11 @@ function loadLiveData(){
     if (me.name || me.username) applyName(me.name || '', '', me.username || '',
       (user && user.photo_url) || me.photo_url || '');
     if (me.id) liveUserId = me.id;
-    if (me.id) document.getElementById('uId').textContent =
-      'شناسهٔ تلگرام: ' + me.id + (me.username ? ' · @' + me.username : '');
+    if (me.id) document.getElementById('uId').innerHTML =
+      'شناسهٔ تلگرام: <bdi dir="ltr">' + me.id + '</bdi>' + (me.username ? ' · ' + unameHtml(me.username) : '');
     liveWallet = me.wallet;
     liveFirstEligible = !!me.first_purchase_eligible;
+    liveFirstState = me.first_purchase_state || (liveFirstEligible ? 'eligible' : 'used');
     renderPlans();
     document.getElementById('homeBal').textContent = fa(me.wallet) + ' تومان';
     document.getElementById('homeBalNote').textContent =
