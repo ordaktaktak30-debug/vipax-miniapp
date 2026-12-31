@@ -619,9 +619,16 @@ img,svg,video{max-width:100%}
 .setrow .head.tgl .tgl-ctl{display:inline-flex;align-items:center;gap:7px;flex:none}
 .adm-detail .sheet h3{padding-inline-end:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-detail .sheet h3 .who{display:block;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* QA checklist */
+button,.btn{min-height:44px} input,textarea,select{font-size:16px!important}
+#netBanner{position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;z-index:120;background:#7f1d1d;color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;display:none;gap:10px;justify-content:space-between;align-items:center}
+#netBanner.on{display:flex} #netBanner button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;font-weight:900;background:#fff;color:#7f1d1d}
+body.kb-open nav.bottom,body.kb-open .adm-nav{display:none}
+@media (max-height:520px) and (orientation:landscape){.adm-modal .sheet,.adm-detail .sheet{max-height:96dvh}}
 </style>
 </head>
-<body>
+<body><div id="netBanner" role="alert"><span>📴 اینترنت قطع است؛ عملیات انجام نمی‌شود.</span><button onclick="location.reload()">تلاش دوباره</button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6V11c0 4.6-3 8.1-7 9.7C8 19.1 5 15.6 5 11V5.6L12 3z"/><path d="M12.8 7.2L9.6 12h2.5l-.9 4.8 3.2-4.8h-2.5l.9-4.8z"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11L9.8 21.5 18.5 10H12l1-7.5z"/></symbol>
@@ -903,8 +910,11 @@ function api(path, opts){
     var hit = _apiCache[path];
     if (hit && Date.now() - hit.at < 30000) return Promise.resolve(hit.data);
   } else { _apiCache = {}; }
+  var _ctrl = window.AbortController ? new AbortController() : null;
+  var _to = _ctrl ? setTimeout(function(){ _ctrl.abort(); }, 12000) : null;
   var req = fetch(API_BASE + path, {
     method: opts.method || 'GET', headers: apiHeaders(),
+    signal: _ctrl ? _ctrl.signal : undefined,
     body: opts.body ? JSON.stringify(opts.body) : undefined
   }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(j){
@@ -918,8 +928,12 @@ function api(path, opts){
       if (method === 'GET') _apiCache[path] = {at: Date.now(), data: j};
       return j;
     });
-  }).catch(function(e){
+  }).then(function(v){ if (_to) clearTimeout(_to); return v; })
+  .catch(function(e){
+    if (_to) clearTimeout(_to);
     if (e && /[\u0600-\u06FF]/.test(e.message || '')) throw e;
+    if (!navigator.onLine) throw new Error('اینترنت قطع است؛ اتصال را بررسی کن و دوباره تلاش کن.');
+    if (e && e.name === 'AbortError') throw new Error('پاسخ سرور طول کشید؛ چند لحظه دیگر دوباره تلاش کن.');
     throw new Error('اتصال برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.');
   });
   if (method === 'GET') {
@@ -2259,6 +2273,25 @@ api('/api/me').then(function(me){
   var d = document.getElementById('admDenied'); d.classList.remove('hidden');
   d.querySelector('p').textContent = 'دسترسی تأیید نشد؛ مینی‌اپ را ببندید و از دکمهٔ تازهٔ «مینی‌اپ مدیریت» در ربات فروش یا پشتیبانی فروش دوباره باز کنید.';
 });
+</script>
+
+<script>
+(function(){
+ function net(){var b=document.getElementById('netBanner'); if(b) b.classList.toggle('on',!navigator.onLine);}
+ window.addEventListener('offline',net); window.addEventListener('online',net); net();
+ var tg2=window.Telegram&&window.Telegram.WebApp;
+ if(tg2&&tg2.BackButton){try{tg2.BackButton.show();tg2.BackButton.onClick(function(){
+   var m=document.querySelector('.adm-modal.open,.adm-detail.open');
+   if(m){m.classList.remove('open');} else if(tg2.close){tg2.close();}
+ });}catch(e){}}
+ if(window.visualViewport){var h0=window.visualViewport.height;
+  window.visualViewport.addEventListener('resize',function(){
+   document.body.classList.toggle('kb-open',window.visualViewport.height<h0-120);});}
+ var last=Date.now();
+ document.addEventListener('visibilitychange',function(){
+   if(!document.hidden && Date.now()-last>60000){last=Date.now();
+     if(typeof admRefresh==='function') admRefresh();}});
+})();
 </script>
 </body>
 </html>

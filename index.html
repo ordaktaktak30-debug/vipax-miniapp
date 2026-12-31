@@ -685,6 +685,31 @@ summary{padding:8px 0!important;min-height:48px}
 .copyrow .btn{margin-top:0!important;font-size:13.5px;padding-inline:6px}
 .usagebar{height:9px;border-radius:99px;background:rgba(125,211,252,.16);overflow:hidden;margin:10px 0 4px}
 .usagebar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#34d399)}
+
+/* QA checklist: touch/keyboard/landscape/large-font */
+button,a.btn,.chip,.link{min-height:44px}
+.link{display:inline-flex;align-items:center;padding:8px 4px}
+.field input,.field textarea,input,textarea,select{font-size:16px!important}
+.btn{white-space:normal;line-height:1.6}
+.hero-cta .btn{white-space:normal}
+#uName,#uId,.sumrow b,.sumrow span{overflow-wrap:anywhere}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.chips{gap:8px}.copyrow{gap:8px}
+body.kb-open nav.bottom{display:none}
+body.kb-open{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.kb-open .totalbar{bottom:calc(8px + env(safe-area-inset-bottom))}
+#netBanner{position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;z-index:90;
+ background:#7f1d1d;color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;font-size:13.5px;
+ display:none;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#netBanner.on{display:flex}
+#netBanner button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;font-weight:900;background:#fff;color:#7f1d1d}
+#confirmBtn[aria-disabled="true"]{opacity:.6;pointer-events:none}
+@media (max-height:520px) and (orientation:landscape){
+ nav.bottom button{min-height:46px} .hero{padding:14px} h1{font-size:24px}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .totalbar{bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+@media (max-width:340px){.plans{grid-template-columns:1fr 1fr;gap:7px}.plan{padding:12px 8px}.btn{font-size:14px}}
 </style>
 </head>
 <body>
@@ -858,14 +883,14 @@ summary{padding:8px 0!important;min-height:48px}
     <h2>تأیید نهایی سفارش</h2>
     <p class="sub">مشخصات سفارشت را بررسی کن؛ با زدن دکمهٔ ثبت، سفارش در ربات ثبت می‌شود و برای پرداخت به ربات می‌روی.</p>
     <div id="orderSummary" style="margin-top:8px"></div>
-    <div class="note">پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات میاد؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
+    <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، وضعیت «در انتظار تأیید رسید» در ربات میاد و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات میاد؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
     <div class="note hidden" id="discountNote"></div>
     <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_20_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
     <div class="copyrow">
     <button class="btn btn-ghost" onclick="copyAmount('toman')"><svg class="ic"><use href="#i-copy"/></svg>کپی مبلغ (تومان)</button>
     <button class="btn btn-ghost" onclick="copyAmount('rial')"><svg class="ic"><use href="#i-copy"/></svg>کپی مبلغ (ریال)</button>
     </div>
-    <button class="btn btn-ghost" style="margin-top:10px" onclick="editOrder()"><svg class="ic"><use href="#i-edit"/></svg>ویرایش سفارش</button>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="editOrder()"><svg class="ic"><use href="#i-edit"/></svg>ویرایش / لغو سفارش</button>
   </div>
 
   <div class="card">
@@ -1066,6 +1091,7 @@ summary{padding:8px 0!important;min-height:48px}
 <footer><b>VIPAX</b> · فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از 10 گیگ ماهانه 100,000 تومان · کاربر نامحدود · تست رایگان</footer>
 </div>
 
+<div id="netBanner" role="alert"><span>📴 اینترنت قطع است؛ سفارش ثبت نمی‌شود. اتصال را بررسی کن.</span><button onclick="retryNet()">تلاش دوباره</button></div>
 <nav class="bottom"><div class="in">
   <button class="on" data-nav="home" onclick="go('home')"><svg class="ic"><use href="#i-home"/></svg>خانه</button>
   <button data-nav="buy" onclick="go('buy')"><svg class="ic"><use href="#i-cart"/></svg>خرید</button>
@@ -1313,8 +1339,11 @@ function api(path, opts){
     var hit = _apiCache[path];
     if (hit && Date.now() - hit.at < 30000) return Promise.resolve(hit.data);
   } else { _apiCache = {}; }
+  var _ctrl = window.AbortController ? new AbortController() : null;
+  var _to = _ctrl ? setTimeout(function(){ _ctrl.abort(); }, 12000) : null;
   var req = fetch(API_BASE + path, {
     method: opts.method || 'GET', headers: apiHeaders(),
+    signal: _ctrl ? _ctrl.signal : undefined,
     body: opts.body ? JSON.stringify(opts.body) : undefined
   }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(j){
@@ -1328,8 +1357,12 @@ function api(path, opts){
       if (method === 'GET') _apiCache[path] = {at: Date.now(), data: j};
       return j;
     });
-  }).catch(function(e){
+  }).then(function(v){ if (_to) clearTimeout(_to); return v; })
+  .catch(function(e){
+    if (_to) clearTimeout(_to);
     if (e && /[\u0600-\u06FF]/.test(e.message || '')) throw e;
+    if (!navigator.onLine) throw new Error('اینترنت قطع است؛ اتصال را بررسی کن و دوباره تلاش کن.');
+    if (e && e.name === 'AbortError') throw new Error('پاسخ سرور طول کشید؛ چند لحظه دیگر دوباره تلاش کن.');
     throw new Error('اتصال برقرار نشد؛ اینترنت را بررسی کن و دوباره تلاش کن.');
   });
   if (method === 'GET') {
@@ -1549,24 +1582,104 @@ function editOrder(){
   document.getElementById('st3').classList.remove('on');
   window.scrollTo({top:0, behavior:'smooth'});
 }
+var _confirming=false;
 function confirmOrder(ev){
   ev.preventDefault();
+  if (_confirming) return; /* duplicate click / duplicate payment lock */
+  if (!navigator.onLine) { notify('📴 اینترنت قطع است؛ سفارش ثبت نشد. اتصال را بررسی کن و دوباره تلاش کن.'); return; }
   haptic();
   var o = orderData();
-  if (API_BASE) {
-    api('/api/orders', {method:'POST', body:{days:o.days, gb:o.gb, qty:o.qty,
-      name:o.name, discount:o.discount, pay_method:payMethod, idempotency_key:idemKey('order')}})
-      .catch(function(){});
-  }
-  if (tg && tg.sendData) {
-    try { tg.sendData(JSON.stringify({type:o.type, days:o.days, gb:o.gb, qty:o.qty, name:o.name, discount:o.discount, pay_method:payMethod})); } catch(e){}
-  }
-  setTimeout(function(){
-    if (tg && tg.openTelegramLink) tg.openTelegramLink(o.link);
-    else window.location.href = o.link;
-  }, 300);
+  var sig = [o.days,o.gb,o.qty,o.name,o.discount,payMethod].join('|');
+  var key;
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('vipax-order-key')||'null');
+    key = (saved && saved.sig===sig) ? saved.key : idemKey('order');
+    sessionStorage.setItem('vipax-order-key', JSON.stringify({sig:sig, key:key}));
+  } catch(e){ key = idemKey('order'); }
+  _confirming=true;
+  var btn=document.getElementById('confirmBtn'), oldHtml=btn.innerHTML;
+  btn.setAttribute('aria-disabled','true'); btn.textContent='⏳ در حال ثبت سفارش… دوباره نزن';
+  var done=function(ok,msg){
+    _confirming=false; btn.removeAttribute('aria-disabled'); btn.innerHTML=oldHtml;
+    if (msg) notify(msg);
+    if (ok) {
+      try { localStorage.removeItem('vipax-draft'); sessionStorage.removeItem('vipax-order-key'); } catch(e){}
+      setTimeout(function(){
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(o.link);
+        else window.location.href = o.link;
+      }, 350);
+    }
+  };
+  var sendBot=function(){
+    if (tg && tg.sendData) {
+      try { tg.sendData(JSON.stringify({type:o.type, days:o.days, gb:o.gb, qty:o.qty, name:o.name, discount:o.discount, pay_method:payMethod})); } catch(e){}
+    }
+  };
+  if (!API_BASE) { sendBot(); done(true,'✅ سفارش برای ربات ارسال شد؛ پرداخت و تحویل در ربات انجام می‌شود.'); return; }
+  api('/api/orders', {method:'POST', body:{days:o.days, gb:o.gb, qty:o.qty,
+    name:o.name, discount:o.discount, pay_method:payMethod, idempotency_key:key}})
+    .then(function(){ sendBot(); done(true,'✅ سفارش ثبت شد؛ برای پرداخت به ربات می‌روی. پرداخت تکراری نکن.'); })
+    .catch(function(e){ done(false,'❌ سفارش ثبت نشد: '+(e.message||'خطا')+'\nدوباره تلاش کن؛ سفارش تکراری ساخته نمی‌شود.'); });
 }
+
+/* QA: offline banner, back button, keyboard, refresh, draft restore */
+var currentPage='home';
+function retryNet(){ _apiCache={}; loadLiveData(); if(navigator.onLine) document.getElementById('netBanner').classList.remove('on'); }
+function netState(){ document.getElementById('netBanner').classList.toggle('on', !navigator.onLine); }
+window.addEventListener('offline', netState);
+window.addEventListener('online', function(){ netState(); retryNet(); });
+netState();
+var _lastRefresh=Date.now();
+function refreshLive(){ if(Date.now()-_lastRefresh<15000) return; _lastRefresh=Date.now(); _apiCache={}; loadLiveData(); }
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshLive(); });
+window.addEventListener('pageshow', refreshLive);
+if (tg && tg.BackButton) {
+  try { tg.BackButton.onClick(function(){
+    if (!document.getElementById('confirmCard').classList.contains('hidden')) editOrder();
+    else if (currentPage !== 'home') go('home');
+  }); } catch(e){}
+}
+var _go0 = go;
+go = function(page){ currentPage=page; _go0(page);
+  if (tg && tg.BackButton) { try { page==='home' ? tg.BackButton.hide() : tg.BackButton.show(); } catch(e){} }
+  saveDraft();
+};
+if (window.visualViewport) {
+  var _vv0 = window.visualViewport.height;
+  window.visualViewport.addEventListener('resize', function(){
+    document.body.classList.toggle('kb-open', window.visualViewport.height < _vv0 - 120);
+  });
+}
+document.addEventListener('focusin', function(ev){
+  if (/INPUT|TEXTAREA/.test(ev.target.tagName))
+    setTimeout(function(){ ev.target.scrollIntoView({block:'center', behavior:'smooth'}); }, 300);
+});
+function saveDraft(){
+  try { localStorage.setItem('vipax-draft', JSON.stringify({term:term, selected:selected, pay:payMethod,
+    name:document.getElementById('svcName').value, disc:document.getElementById('disc').value,
+    review:!document.getElementById('confirmCard').classList.contains('hidden'), page:currentPage})); } catch(e){}
+}
+function restoreDraft(){
+  try { var d=JSON.parse(localStorage.getItem('vipax-draft')||'null'); if(!d) return;
+    if (d.term===1||d.term===3) term=d.term;
+    if (typeof d.selected==='number' && PLANS[term][d.selected]) selected=d.selected;
+    if (d.pay==='card'||d.pay==='wallet') payMethod=d.pay;
+    document.getElementById('svcName').value=(d.name||'').slice(0,40);
+    document.getElementById('disc').value=(d.disc||'').slice(0,32);
+    document.getElementById('t1').classList.toggle('on', term===1);
+    document.getElementById('t3').classList.toggle('on', term===3);
+    renderPlans();
+    if (d.page==='buy') { go('buy'); if (d.review) { reviewQuiet=true; reviewOrder(); reviewQuiet=false; } }
+  } catch(e){}
+}
+['svcName','disc'].forEach(function(id){ document.getElementById(id).addEventListener('input', saveDraft); });
+var _pick0=pick, _setTerm0=setTerm, _pickPay0=pickPay;
+pick=function(i){ _pick0(i); saveDraft(); };
+setTerm=function(t){ _setTerm0(t); saveDraft(); };
+pickPay=function(m){ _pickPay0(m); saveDraft(); };
+
 renderPlans();
+restoreDraft();
 
 var GUIDES = {
   android: ['لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','یک اپلیکیشن سازگار با لینک اشتراک روی گوشی نصب کن.','داخل اپ، گزینهٔ <b>افزودن اشتراک از کلیپ‌بورد</b> را بزن تا لینک وارد شود.','اشتراک را به‌روزرسانی کن، یک لوکیشن انتخاب کن و دکمهٔ <b>اتصال</b> را بزن.'],
