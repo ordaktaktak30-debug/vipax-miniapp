@@ -1128,25 +1128,14 @@ document.querySelectorAll('[data-link]').forEach(function(a){
   });
 });
 var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:'profile',support:'profile',guide:'home'};
+/* Single in-page CTA only: Telegram MainButton duplicated the buy/confirm
+   buttons and overlapped the bottom nav, so it stays hidden on every screen. */
 var mainBtnMode = null;
 function syncMainButton(){
   if (!tg || !tg.MainButton) return;
-  try {
-    if (mainBtnMode === 'confirm') {
-      tg.MainButton.setText('ثبت سفارش و ادامه در ربات ✅'); tg.MainButton.show();
-    } else if (mainBtnMode === 'review') {
-      var t = document.getElementById('totalText');
-      tg.MainButton.setText('بررسی سفارش' + (t && t.textContent !== '—' ? ' · ' + t.textContent : ''));
-      tg.MainButton.show();
-    } else tg.MainButton.hide();
-  } catch(e){}
+  try { tg.MainButton.hide(); } catch(e){}
 }
-if (tg && tg.MainButton && tg.MainButton.onClick) {
-  try { tg.MainButton.onClick(function(){
-    if (mainBtnMode === 'confirm') confirmOrder({preventDefault:function(){}});
-    else if (mainBtnMode === 'review') reviewOrder();
-  }); } catch(e){}
-}
+syncMainButton();
 var payMethod = 'card';
 function pickPay(m){
   haptic();
