@@ -593,6 +593,32 @@ img,svg,video{max-width:100%}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* QA fixes 2027-01-01: phone fit */
+.adm-nav{background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.adm-hero{padding:18px 18px 16px;border-radius:24px}
+.adm-hero h1{font-size:24px;margin-top:9px}
+.adm-hero p{font-size:12.5px;line-height:1.9;margin-top:4px}
+.adm-hero .live{margin-top:11px;padding:7px 13px}
+.adm-kpi{padding:13px 13px 11px;border-radius:18px}
+.adm-kpi .ki{width:36px;height:36px;border-radius:12px;margin-bottom:8px}
+.adm-kpi b{font-size:18px}
+.adm-empty{padding:16px 12px 12px}
+.adm-empty .big{width:48px;height:48px;border-radius:16px;margin-bottom:9px}
+.adm-empty .big svg{width:24px;height:24px}
+.person-btn{display:inline-flex;align-items:center;gap:5px;max-width:158px;vertical-align:middle;
+  border:1px solid var(--line2);background:rgba(34,211,238,.1);color:var(--ink);border-radius:999px;
+  padding:6px 11px;font-size:12.5px;font-weight:900;cursor:pointer;min-height:44px;line-height:1.6}
+.person-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-btn:active{transform:scale(.96)}
+.uname{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;direction:ltr}
+.setrow .head.tgl{flex-wrap:wrap}
+.setrow .head.tgl>span:first-child{flex:1 1 150px}
+.setrow .head.tgl .tgl-ctl{display:inline-flex;align-items:center;gap:7px;flex:none}
+.adm-detail .sheet h3{padding-inline-end:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-detail .sheet h3 .who{display:block;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -655,7 +681,7 @@ img,svg,video{max-width:100%}
     <div class="logo"><svg class="ic"><use href="#i-shield"/></svg></div>
     <div><b>مدیریت ویپکس</b><small>VIPAX ADMIN</small><span class="owner">فقط مالک</span></div>
   </div>
-  <button class="iconbtn" onclick="admLoad(true)" aria-label="به‌روزرسانی"><svg class="ic"><use href="#i-refresh"/></svg></button>
+  <button class="iconbtn" id="admTopRefresh" onclick="admLoad(true)" aria-label="به‌روزرسانی"><svg class="ic"><use href="#i-refresh"/></svg></button>
 </div>
 <div id="admDenied" class="card denied hidden">
   <div class="orb"><svg class="ic"><use href="#i-alert"/></svg></div>
@@ -682,6 +708,7 @@ img,svg,video{max-width:100%}
     <button onclick="admGo('admSecStats')"><svg class="ic"><use href="#i-trophy"/></svg>آمار و جوایز</button>
     <button onclick="admGo('admSecSettings')"><svg class="ic"><use href="#i-gear"/></svg>تنظیمات</button>
     <button onclick="admGo('admSecSystem')"><svg class="ic"><use href="#i-server"/></svg>سیستم</button>
+    <button onclick="admLoad(true)" aria-label="به‌روزرسانی داده‌ها"><svg class="ic"><use href="#i-refresh"/></svg>تازه‌سازی</button>
   </div>
 
   <div id="admSecDash" class="adm-sec">
@@ -734,8 +761,11 @@ img,svg,video{max-width:100%}
         <option value="discount">تخفیف درصدی (1 تا 90)</option>
         <option value="fixed">تخفیف مبلغ ثابت (تومان)</option>
         <option value="gift">هدیهٔ کیف پول (مبلغ تومان)</option></select>
+      <label>مقدار کد</label>
       <input id="admCodeValue" type="number" inputmode="numeric" placeholder="درصد تخفیف" min="1">
+      <label>سقف استفاده</label>
       <input id="admCodeUses" type="number" inputmode="numeric" placeholder="سقف استفاده" min="1" value="10">
+      <label>روز اعتبار (0 = نامحدود)</label>
       <input id="admCodeDays" type="number" inputmode="numeric" placeholder="روز اعتبار (0 = نامحدود)" min="0" value="30">
       <button class="btn btn-primary" onclick="admCreateCode(this)"><svg class="ic"><use href="#i-ticket"/></svg>ساخت کد</button>
     </div></div>
@@ -829,7 +859,6 @@ img,svg,video{max-width:100%}
       </div></div>
   </div>
 
-  <button class="btn btn-ghost" id="admRefresh" style="margin-top:14px" onclick="admLoad(true)"><svg class="ic"><use href="#i-refresh"/></svg>به‌روزرسانی داده‌ها</button>
   <div class="adm-toast" id="admToast" role="status"></div>
   <div class="adm-modal" id="admModal"><div class="sheet">
     <h3>تأیید عملیات</h3><p id="admModalText"></p>
@@ -847,7 +876,10 @@ img,svg,video{max-width:100%}
 <script>
 
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+if (tg) { try { tg.ready(); tg.expand();
+  if (tg.colorScheme === 'light' || tg.colorScheme === 'dark')
+    document.body.classList.add(tg.colorScheme);
+} catch(e){} }
 function haptic(){ if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impactOccurred('light'); } catch(e){} } }
 setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.style.opacity='0'; setTimeout(function(){s.remove();},460); }, 350);
 function fa(n){ return Number(n).toLocaleString('en-US'); }
@@ -985,11 +1017,12 @@ function admKpi(icon, cls, label, value, sub){
 }
 function admRel(ts){
   if (!ts) return 'نامشخص';
-  var d = Math.max(0, Math.floor(Date.now() / 1000) - ts);
-  if (d < 90) return 'همین الان';
-  if (d < 3600) return fa(Math.floor(d / 60)) + ' دقیقه پیش';
-  if (d < 86400) return fa(Math.floor(d / 3600)) + ' ساعت پیش';
-  return fa(Math.floor(d / 86400)) + ' روز پیش';
+  var d = Math.floor(Date.now() / 1000) - ts;
+  if (Math.abs(d) < 90) return 'همین الان';
+  var a = Math.abs(d), suf = d > 0 ? ' پیش' : ' دیگر';
+  if (a < 3600) return fa(Math.floor(a / 60)) + ' دقیقه' + suf;
+  if (a < 86400) return fa(Math.floor(a / 3600)) + ' ساعت' + suf;
+  return fa(Math.floor(a / 86400)) + ' روز' + suf;
 }
 /* ===== Admin parity: helpers ===== */
 function A(x){ return Array.isArray(x) ? x : []; }
@@ -1004,6 +1037,18 @@ function uLabel(o){
   var name = pick(o, ['name','user_name','first_name','display_name']);
   var un = pick(o, ['username','user_username']);
   return esc(name || 'کاربر') + (un ? ' @' + esc(String(un).replace(/^@/, '')) : '');
+}
+function personBtn(o){
+  var name = pick(o, ['name','user_name','first_name','display_name']) || 'کاربر';
+  var uid = N(pick(o, ['user_id','uid']));
+  var oid = N(pick(o, ['order_id','id']));
+  var target = uid ? "admDetail('user'," + uid + ")" : "admDetail('order'," + oid + ")";
+  return '<button class="person-btn" onclick="' + target + '" title="' + esc(name) +
+    '">👤 <span>' + esc(name) + '</span></button>';
+}
+function unameSmall(o){
+  var un = pick(o, ['username','user_username']);
+  return un ? ' · <span class="uname">@' + esc(String(un).replace(/^@/, '')) + '</span>' : '';
 }
 function when(ts){ return ts ? faDate(ts) + ' · ' + admRel(ts) : 'نامشخص'; }
 function faTime(ts){ return ts ? new Date(ts * 1000).toLocaleTimeString('fa-IR-u-nu-latn',
@@ -1117,7 +1162,7 @@ function admDashboard(){
       admKpi('💰','gold','فروش امروز', F(rev.today) + ' تومان', F(rev.orders_today) + ' سفارش پرداخت‌شده') +
       admKpi('📅','','فروش 7 روز', F(rev.d7) + ' تومان', F(rev.orders_7d) + ' سفارش') +
       admKpi('🗓','','فروش 30 روز', F(rev.d30) + ' تومان', F(rev.orders_30d) + ' سفارش') +
-      admKpi('👥','mint','کاربران', F(d.users), 'خریدار ' + F(d.buyers) + ' · تبدیل ' + F(d.conversion_percent) + '%') +
+      admKpi('👥','mint','کاربران', F(d.users), 'خریدار ' + F(d.buyers) + ' · تبدیل <bdi>' + F(d.conversion_percent) + '%</bdi>') +
       admKpi('⚡','mint','سرویس فعال', F(svc.active), 'منقضی‌شده ' + F(svc.expired)) +
       admKpi('💳','','موجودی کیف پول‌ها', F(d.wallet_liability) + ' تومان', 'بدهی فروشگاه به کاربران') +
       admKpi('⏳', pendTotal ? 'rose' : 'mint', 'کارهای در انتظار', F(pendTotal),
@@ -1149,9 +1194,9 @@ function admDashboard(){
 /* ===== Pending queue ===== */
 function receiptRow(o, pfx){
   var oid = N(pick(o, ['order_id','id']));
-  return '<div class="adm-row"><span class="grow">سفارش #' + F(oid) + ' · ' + uLabel(o) + ' ' +
+  return '<div class="adm-row"><span class="grow">سفارش #' + F(oid) + ' · ' + personBtn(o) + ' ' +
     admChip(o.status || 'receipt_pending') +
-    '<small>' + esc(planFa(o)) + ' · ' + F(o.amount) + ' تومان · ' + when(o.created_at) +
+    '<small>' + esc(planFa(o)) + ' · ' + F(o.amount) + ' تومان' + unameSmall(o) + ' · ' + when(o.created_at) +
     (o.receipt_note ? '<br>' + esc(o.receipt_note) : '') + '</small>' +
     '<span class="adm-acts">' +
     '<button class="ok" onclick="admReceipt(this,' + oid + ',true)">✅ تأیید رسید</button>' +
@@ -1207,8 +1252,8 @@ function admDeliverTrial(btn, uid, inputId){
 }
 function refundRow(r){
   var oid = N(pick(r, ['order_id','id'])), rid = N(pick(r, ['refund_id','id']));
-  return '<div class="adm-row"><span class="grow">سفارش #' + F(oid) + ' · ' + uLabel(r) +
-    '<small>' + F(pick(r, ['amount','refund_amount'])) + ' تومان · ' + when(r.created_at) +
+  return '<div class="adm-row"><span class="grow">سفارش #' + F(oid) + ' · ' + personBtn(r) +
+    '<small>' + F(pick(r, ['amount','refund_amount'])) + ' تومان' + unameSmall(r) + ' · ' + when(r.created_at) +
     (r.reason ? '<br>دلیل: ' + esc(r.reason) : '') + '</small>' +
     '<span class="adm-acts">' +
     '<button class="ok" onclick="admRefundDecide(this,' + oid + ',' + rid + ',true)">✅ تأیید بازگشت وجه</button>' +
@@ -1258,7 +1303,7 @@ function admPending(){
 /* ===== Orders ===== */
 function orderActs(o, pfx){
   var oid = idOf(o), h = '<span class="adm-acts">';
-  h += '<button onclick="admDetail(\'order\',' + oid + ')">🔎 جزئیات</button>';
+  if (pfx !== 'd') h += '<button onclick="admDetail(\'order\',' + oid + ')">🔎 جزئیات</button>';
   if (o.status === 'receipt_pending') {
     h += '<button class="ok" onclick="admReceipt(this,' + oid + ',true)">✅ تأیید رسید</button>' +
          '<button class="danger" onclick="admReceipt(this,' + oid + ',false)">✖ رد رسید</button>';
@@ -1289,8 +1334,8 @@ function admOrders(){
     var orders = A(r && r.orders);
     document.getElementById('admOrdersCnt').textContent = F(orders.length);
     document.getElementById('admOrders').innerHTML = orders.length ? orders.map(function(o){
-      return '<div class="adm-row"><span class="grow">#' + F(o.id) + ' · ' + uLabel(o) + ' ' + admChip(o.status) +
-        '<small>' + esc(planFa(o)) + ' · ' + when(o.created_at) +
+      return '<div class="adm-row"><span class="grow">#' + F(o.id) + ' · ' + personBtn(o) + ' ' + admChip(o.status) +
+        '<small>' + esc(planFa(o)) + unameSmall(o) + ' · ' + when(o.created_at) +
         (o.code ? ' · کد ' + esc(o.code) : '') +
         (N(o.discount) ? ' · تخفیف ' + F(o.discount) + ' تومان' : '') + '</small>' +
         orderActs(o, 'o') + '</span><span class="amt">' + F(o.amount) + ' تومان</span></div>';
@@ -1312,7 +1357,7 @@ function admRefundOrder(btn, oid, amount){
 /* ===== Users ===== */
 function userActs(u, pfx){
   var uid = idOf(u), h = '<span class="adm-acts">';
-  h += '<button onclick="admDetail(\'user\',' + uid + ')">🔎 جزئیات و تاریخچه</button>';
+  if (pfx !== 'd') h += '<button onclick="admDetail(\'user\',' + uid + ')">🔎 جزئیات و تاریخچه</button>';
   h += '<button onclick="admToggle(\'' + pfx + 'B' + uid + '\')">💳 تغییر موجودی</button>';
   h += '<button onclick="admToggle(\'' + pfx + 'M' + uid + '\')">💬 پیام به کاربر</button>';
   h += u.blocked
@@ -1342,7 +1387,7 @@ function admUsers(){
         return '<span class="tagchip">🏷 ' + esc(t) + '</span>'; }).join('');
       return '<div class="adm-row"><span class="grow">' + uLabel(u) +
         (u.blocked ? ' <span class="st st-bad">⛔ مسدود</span>' : '') +
-        (N(u.agent_discount) ? ' <span class="st st-info">نماینده ' + F(u.agent_discount) + '%</span>' : '') +
+        (N(u.agent_discount) ? ' <span class="st st-info">نماینده <bdi>' + F(u.agent_discount) + '%</bdi></span>' : '') +
         '<small>شناسه ' + F(u.id) + ' · کیف پول ' + F(u.wallet) + ' تومان · عضویت ' + faDate(u.created_at) +
         (u.orders_count != null ? ' · سفارش ' + F(u.orders_count) : '') +
         (u.services_count != null ? ' · سرویس ' + F(u.services_count) : '') +
@@ -1375,7 +1420,7 @@ function admMessageUser(btn, uid, inputId){
 /* ===== Services ===== */
 function serviceActs(s, pfx){
   var sid = idOf(s), h = '<span class="adm-acts">';
-  h += '<button onclick="admDetail(\'service\',' + sid + ')">🔎 جزئیات</button>';
+  if (pfx !== 'd') h += '<button onclick="admDetail(\'service\',' + sid + ')">🔎 جزئیات</button>';
   h += '<button class="ok" onclick="admToggle(\'' + pfx + 'E' + sid + '\')">➕ تمدید روز</button>';
   h += '<button onclick="admToggle(\'' + pfx + 'G' + sid + '\')">📦 افزودن حجم</button>';
   h += '<button onclick="admServiceResend(this,' + sid + ')">📩 ارسال دوبارهٔ لینک</button>';
@@ -1396,8 +1441,8 @@ function usageLine(s){
   if (typeof s.remaining_gb === 'number' && typeof s.used_gb === 'number') {
     var total = (typeof s.total_gb === 'number' && s.total_gb > 0) ? s.total_gb : N(s.gb);
     var pct = total > 0 ? Math.max(0, Math.min(100, s.remaining_gb / total * 100)) : 0;
-    return '<br>📦 باقی‌مانده: <b>' + s.remaining_gb.toFixed(2) + ' گیگ</b>' +
-      ' · مصرف‌شده: ' + s.used_gb.toFixed(2) + ' از ' + total.toFixed(2) + ' گیگ' +
+    return '<br>📦 باقی‌مانده <b>' + s.remaining_gb.toFixed(2) + ' از ' + total.toFixed(2) +
+      ' گیگ</b> · مصرف ' + s.used_gb.toFixed(2) +
       '<span style="display:block;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:4px;overflow:hidden">' +
       '<span style="display:block;height:100%;width:' + pct.toFixed(1) + '%;background:#2ecc71"></span></span>';
   }
@@ -1494,7 +1539,7 @@ function admTicketClose(btn, tid){
 function codeValFa(c){
   if (c.kind === 'gift') return 'هدیهٔ کیف پول ' + F(c.value) + ' تومان';
   if (c.kind === 'fixed' || N(c.amount) > 0) return 'تخفیف ثابت ' + F(pick(c, ['amount','value'])) + ' تومان';
-  return 'تخفیف ' + F(c.value) + '%';
+  return 'تخفیف <bdi>' + F(c.value) + '%</bdi>';
 }
 function admCodes(){
   if (!isAdmin) return;
@@ -1787,8 +1832,8 @@ function admSettings(){
     var h = '<div class="adm-sub" style="border-top:none;margin-top:6px"><h3>🔘 کلیدهای روشن و خاموش</h3>';
     TOGGLES.forEach(function(t){
       var on = truthy(settingVal(settings, t[0]), t[2]);
-      h += '<div class="setrow"><div class="head"><span>' + t[1] + '</span>' +
-        '<span>' + (on ? '<span class="st st-ok">✅ روشن</span>' : '<span class="st st-bad">⛔ خاموش</span>') +
+      h += '<div class="setrow"><div class="head tgl"><span>' + t[1] + '</span>' +
+        '<span class="tgl-ctl">' + (on ? '<span class="st st-ok">✅ روشن</span>' : '<span class="st st-bad">⛔ خاموش</span>') +
         ' <button class="tglbtn" onclick="admSettingToggle(this,' + reg(t[0]) + ',' + reg(t[1]) + ',' +
         (on ? 'true' : 'false') + ')">' + (on ? 'خاموش کردن' : 'روشن کردن') + '</button></span></div></div>';
     });
@@ -1819,7 +1864,7 @@ function admSettings(){
     var funtil = N(pick(flash, ['until','flash_until','ends_at']));
     var flashOn = fpct > 0 && (!funtil || funtil > Date.now() / 1000);
     document.getElementById('admFlash').innerHTML = flashOn
-      ? '<div class="kv"><span>وضعیت</span><b>🔥 فعال · تخفیف اضافه ' + F(fpct) + '%</b></div>' +
+      ? '<div class="kv"><span>وضعیت</span><b>🔥 فعال · تخفیف اضافه <bdi>' + F(fpct) + '%</bdi></b></div>' +
         (funtil ? '<div class="kv"><span>پایان</span><b>' + faDate(funtil) + ' ساعت ' + faTime(funtil) +
           ' تهران (' + F(Math.max(0, Math.floor((funtil - Date.now() / 1000) / 3600))) + ' ساعت مانده)</b></div>' : '')
       : admEmpty('🔥', 'فعلاً فروش ویژه‌ای فعال نیست.');
@@ -1983,10 +2028,6 @@ function admSystem(){
       '<div class="sumrow"><span>رکوردها</span><b>کاربر ' + F(counts.users) + ' · سفارش ' +
         F(counts.orders) + ' · سرویس ' + F(counts.services) + ' · تیکت ' + F(counts.tickets) +
         (counts.codes != null ? ' · کد ' + F(counts.codes) : '') + '</b></div>';
-    var sched = A(s.scheduled);
-    h += '<div class="adm-sub"><h3>🕐 پیام‌های زمان‌بندی‌شدهٔ در انتظار</h3>' +
-      (sched.length ? sched.map(scheduledRow).join('')
-                    : admEmpty('🕐', 'پیام زمان‌بندی‌شده‌ای در انتظار نیست.')) + '</div>';
     var errs = A(s.error_log || s.errors);
     h += '<div class="adm-sub"><h3>⚠️ گزارش خطاها</h3>' +
       (errs.length ? errs.slice(0, 15).map(function(e){
@@ -2038,7 +2079,7 @@ function detailKv(obj){
   if (!obj || typeof obj !== 'object') return admEmpty('🔎', 'جزئیاتی نیست.');
   var h = Object.keys(obj).filter(function(k){
     return obj[k] != null && obj[k] !== '' && typeof obj[k] !== 'object' &&
-      k !== 'receipt_file_id' && k !== 'file_id';
+      k !== 'receipt_file_id' && k !== 'file_id' && k !== 'link' && k !== 'sub_link' && k !== 'subscription_link';
   }).map(function(k){
     var v = obj[k], shown;
     if (k === 'status') shown = admChip(v);
@@ -2179,8 +2220,8 @@ function admDetail(type, id){
     r = r || {};
     var item = r.item || r[type] || r.detail || r;
     var titleFa = {user:'👤 کاربر', order:'🧾 سفارش', service:'📋 سرویس'}[type] || 'جزئیات';
-    var h = '<h3>' + titleFa + ' #' + F(id) +
-      (item && (item.name || item.username) ? ' · ' + uLabel(item) : '') + '</h3>' +
+    var h = '<h3>' + titleFa + (type === 'user' ? '' : ' #' + F(id)) +
+      (item && (item.name || item.username) ? '<span class="who">' + uLabel(item) + '</span>' : '') + '</h3>' +
       '<div style="margin-top:12px">' + detailKv(item) + '</div>';
     if (type === 'user' && item && idOf(item)) h += userDetailActs(item);
     if (type === 'order' && item && idOf(item))
@@ -2210,9 +2251,11 @@ api('/api/me').then(function(me){
   else {
     document.getElementById('p-admin').classList.remove('on');
     document.getElementById('admDenied').classList.remove('hidden');
+    document.getElementById('admTopRefresh').classList.add('hidden');
   }
 }).catch(function(){
   document.getElementById('p-admin').classList.remove('on');
+  document.getElementById('admTopRefresh').classList.add('hidden');
   var d = document.getElementById('admDenied'); d.classList.remove('hidden');
   d.querySelector('p').textContent = 'دسترسی تأیید نشد؛ مینی‌اپ را ببندید و از دکمهٔ تازهٔ «مینی‌اپ مدیریت» در ربات فروش یا پشتیبانی فروش دوباره باز کنید.';
 });
