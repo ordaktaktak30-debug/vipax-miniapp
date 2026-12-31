@@ -421,9 +421,10 @@ details p{color:var(--muted);font-size:14px;line-height:2.05;margin:2px 0 13px}
 .stat b{display:block;font-size:20px;color:var(--accent);font-weight:900;line-height:1.5;overflow-wrap:anywhere}
 .stat span{color:var(--muted);font-size:12px;font-weight:800}
 .avatar{width:90px;height:90px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#fff;
-  font-size:35px;font-weight:900;background:var(--grad);
+  font-size:35px;font-weight:900;background:var(--grad);overflow:hidden;
   box-shadow:0 20px 42px rgba(59,130,246,.48),inset 0 2px 0 rgba(255,255,255,.45);
   border:3px solid rgba(125,211,252,.55)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .profile-card{position:relative;overflow:hidden;text-align:center;padding:30px 20px 22px}
 .profile-card::before{content:"";position:absolute;inset:0 0 auto;height:118px;pointer-events:none;
   background:radial-gradient(80% 130% at 50% -30%,rgba(34,211,238,.34),transparent 70%),
@@ -1063,16 +1064,28 @@ setTimeout(function(){ var s=document.getElementById('skel'); if(!s) return; s.s
 
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 function cleanNamePart(x){ x = (x || '').trim(); return x.toLowerCase() === 'unknown' ? '' : x; }
-function applyName(full, first){
+function applyName(full, first, username, photoUrl){
   full = cleanNamePart(full); first = cleanNamePart(first) || full.split(' ')[0];
+  var display = full || (username ? '@' + String(username).replace(/^@/, '') : '');
   if (first) document.getElementById('greet').textContent = 'سلام ' + first;
-  if (full) {
-    document.getElementById('uName').textContent = full;
-    document.getElementById('avatar').textContent = full.trim().charAt(0);
+  else if (username) document.getElementById('greet').textContent = 'سلام @' + String(username).replace(/^@/, '');
+  if (display) {
+    document.getElementById('uName').textContent = display;
+    var av = document.getElementById('avatar');
+    if (!av.querySelector('img')) av.textContent = display.replace(/^@/, '').trim().charAt(0).toUpperCase();
+  }
+  if (photoUrl && /^https:\/\//.test(photoUrl)) {
+    var av2 = document.getElementById('avatar');
+    var img = document.createElement('img');
+    img.alt = display || '';
+    img.onerror = function(){ av2.textContent = (display || 'و').replace(/^@/, '').trim().charAt(0).toUpperCase(); };
+    img.src = photoUrl;
+    av2.textContent = ''; av2.appendChild(img);
   }
 }
 var firstName = user ? cleanNamePart(user.first_name) : '';
-applyName(user ? [cleanNamePart(user.first_name), cleanNamePart(user.last_name)].filter(Boolean).join(' ') : '', firstName);
+applyName(user ? [cleanNamePart(user.first_name), cleanNamePart(user.last_name)].filter(Boolean).join(' ') : '',
+  firstName, user ? user.username : '', user ? user.photo_url : '');
 if (user) {
   document.getElementById('uId').textContent = 'شناسهٔ تلگرام: ' + user.id + (user.username ? ' · @' + user.username : '');
 }
@@ -1323,8 +1336,9 @@ function idemKey(prefix){
 function loadLiveData(){
   if (!API_BASE) return;
   api('/api/me').then(function(me){
-    if (me.name) applyName(me.name, '');
-    if (me.id && !user) document.getElementById('uId').textContent =
+    if (me.name || me.username) applyName(me.name || '', '', me.username || '',
+      (user && user.photo_url) || me.photo_url || '');
+    if (me.id) document.getElementById('uId').textContent =
       'شناسهٔ تلگرام: ' + me.id + (me.username ? ' · @' + me.username : '');
     liveWallet = me.wallet;
     liveFirstEligible = !!me.first_purchase_eligible;
