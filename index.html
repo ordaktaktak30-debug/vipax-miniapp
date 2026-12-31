@@ -563,6 +563,70 @@ nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== VIPAX redesign 2027-01-01 — calm premium, zero clutter ===== */
+:root{--bg:#050a18;--bg2:#081226;--muted:#9db1cf;--faint:#6d82a3;
+--card:rgba(148,184,255,.05);--card2:rgba(148,184,255,.09);
+--line:rgba(125,211,252,.13);--line-strong:rgba(125,211,252,.3);
+--grad:linear-gradient(120deg,#06b6d4,#2563eb 58%,#7c3aed);
+--edge:linear-gradient(150deg,rgba(125,211,252,.3),rgba(139,92,246,.14) 50%,rgba(125,211,252,.07));
+--fill:linear-gradient(165deg,rgba(148,184,255,.075),rgba(148,184,255,.03) 60%,rgba(139,92,246,.035));
+--nav:rgba(7,13,29,.86);--shadow:0 22px 48px rgba(0,0,0,.46);--shadow-sm:0 10px 26px rgba(0,0,0,.3);
+--glow:0 12px 28px rgba(37,99,235,.4);--r-lg:24px;--r-md:20px;--r-sm:15px}
+body{font-size:14.5px;line-height:1.75;padding-bottom:calc(118px + env(safe-area-inset-bottom));
+background:radial-gradient(760px 420px at 90% -10%,rgba(34,211,238,.13),transparent 60%),
+radial-gradient(680px 500px at -12% 26%,rgba(124,58,237,.11),transparent 62%),
+linear-gradient(180deg,var(--bg2),var(--bg) 44%)}
+body::before{opacity:.28}
+.wrap{padding:14px 15px 6px}
+.topbar{padding:0 2px 13px}
+.logo{width:44px;height:44px;border-radius:15px}.logo svg{width:25px;height:25px}
+.brand b{font-size:18px}.brand small{font-size:11px}
+.iconbtn{width:44px;height:44px;min-height:44px;border-radius:15px}
+.hero{border-radius:26px;padding:21px 19px 17px;border-color:rgba(125,211,252,.3)}
+.hero::before{opacity:.3}.orbit{width:168px;height:168px;top:-92px;inset-inline-end:-72px;opacity:.65}
+.orbit::before{width:104px;height:104px;inset:31px}
+.hero .hello{font-size:12.5px;padding:4px 12px}
+.hero h1{font-size:30px;line-height:1.38;margin:11px 0 6px}
+.hero p{font-size:13.5px;line-height:1.95}
+.hero-cta{gap:9px;margin-top:16px}
+.hero-cta .btn{white-space:nowrap;font-size:14.5px;padding:12px 8px;min-height:52px;border-radius:16px}
+.offer{margin-top:11px!important;font-size:12.5px;border-radius:13px;padding:8px 12px;text-align:center}
+.hero-stats{gap:8px;margin-top:12px}
+.hstat{border-radius:14px;padding:9px 4px}.hstat svg{width:17px;height:17px}.hstat b{font-size:11.5px;margin-top:3px}
+.grid{gap:8px;margin-top:13px}
+.quick{min-height:78px;border-radius:18px;padding:11px 2px 9px;font-size:11.5px}
+.quick .qi{width:38px;height:38px;border-radius:13px;margin-bottom:6px}.quick .qi svg{width:20px;height:20px}
+.walletcard{border-radius:24px;padding:19px;margin-top:13px}
+.walletcard .bal{font-size:29px}
+.sec-head{margin:23px 2px 10px}h2{font-size:16.5px}
+.btn{min-height:52px;border-radius:16px;font-size:15px;padding:12px}
+.card{padding:18px;margin-top:12px}
+.plans{gap:10px;padding-top:7px}
+.plan{border-radius:21px;padding:17px 15px 13px;min-height:124px}
+.plan .gb{font-size:24px}.plan .price{font-size:15.5px;margin-top:6px}
+.plan .per{font-size:11.5px;margin-top:4px}
+.incentives{gap:9px;margin-top:12px}.incentive{border-radius:20px;padding:15px}
+.toggle{border-radius:18px;margin:14px 0 12px}.toggle button{min-height:53px;border-radius:14px}
+.totalbar{bottom:calc(92px + env(safe-area-inset-bottom));border-radius:22px;padding:16px}
+nav.bottom{bottom:calc(10px + env(safe-area-inset-bottom));left:11px;right:11px}
+nav.bottom .in{border-radius:24px;padding:6px}
+nav.bottom button{min-height:54px;border-radius:18px;font-size:11px}
+nav.bottom button svg{width:21px;height:21px}
+h1.page-title{font-size:25px}
+.field input,.field textarea{border-radius:15px;min-height:52px}
+.menu{border-radius:22px}.menu a,.menu>div{min-height:58px;padding:11px 14px}
+details{border-radius:18px}
+.stat{border-radius:19px;padding:15px 5px}
+@media(max-width:380px){.hero h1{font-size:27px}.hero-cta .btn{font-size:13.5px}}
+
+.hero>.orbit{position:absolute}
+.offer{white-space:normal}
+.plan .price{white-space:nowrap}
+.totalbar{padding:13px 15px}
+.totalbar .row{margin-bottom:6px;font-size:13px}
+.totalbar .big{font-size:18px}
+.totalbar .btn{min-height:48px}
 </style>
 </head>
 <body>
@@ -619,10 +683,10 @@ nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     <h1>آزاد، سریع،<br><span class="hl">بدون مرز.</span></h1>
     <p>فیلترشکن مولتی‌لوکیشن ویپکس؛ سرعت بالا و کاربر نامحدود روی همهٔ پلن‌ها. قبل از خرید، خودت امتحانش کن.</p>
     <div class="hero-cta">
-      <button class="btn btn-white" onclick="go('buy')"><svg class="ic"><use href="#i-cart"/></svg>🚀 خرید اشتراک</button>
+      <button class="btn btn-white" onclick="go('buy')"><svg class="ic"><use href="#i-cart"/></svg>🚀 خرید</button>
       <a class="btn btn-green" href="https://t.me/VipaxShopBot?start=trial_1" data-link><svg class="ic"><use href="#i-gift"/></svg>🎁 تست رایگان</a>
     </div>
-    <p class="offer">خرید اول 10% تخفیف دارد؛ پلن 10 گیگ یک‌ماهه <s>100,000</s> ← 90,000 تومان</p>
+    <p class="offer">💎 خرید اول 10% تخفیف · 10 گیگ: <s>100,000</s> ← 90,000 تومان</p>
     <div class="hero-stats">
       <div class="hstat"><svg class="ic"><use href="#i-globe"/></svg><b>مولتی‌لوکیشن</b></div>
       <div class="hstat"><svg class="ic"><use href="#i-users"/></svg><b>کاربر نامحدود</b></div>
@@ -862,7 +926,7 @@ nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     <div onclick="go('guide')"><span class="mi"><span class="qi q-cyan"><svg class="ic"><use href="#i-book"/></svg></span>آموزش اتصال</span><span class="chev">‹</span></div>
     <div onclick="go('support')"><span class="mi"><span class="qi q-rose"><svg class="ic"><use href="#i-ticket"/></svg></span>تیکت و پشتیبانی</span><span class="chev">‹</span></div>
     <a href="https://t.me/theVipax" data-link><span class="mi"><span class="qi q-blue"><svg class="ic"><use href="#i-send"/></svg></span>کانال ویپکس</span><span class="chev">‹</span></a>
-    <a href="https://t.me/VipaxShopBot" data-link><span class="mi"><span class="qi q-violet"><svg class="ic"><use href="#i-head"/></svg></span>پشتیبانی در ربات</span><span class="chev">‹</span></a>
+    <a href="https://t.me/itsyouguys" data-link><span class="mi"><span class="qi q-violet"><svg class="ic"><use href="#i-head"/></svg></span>پشتیبانی @itsyouguys</span><span class="chev">‹</span></a>
   </div>
 </div>
 
@@ -919,7 +983,7 @@ nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     <div id="myTickets" style="margin-top:12px"></div>
   </div>
   <a class="btn btn-primary" style="margin-top:16px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-ticket"/></svg>ثبت تیکت در ربات</a>
-  <a class="btn btn-ghost" style="margin-top:10px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-head"/></svg>پیام به پشتیبانی</a>
+  <a class="btn btn-ghost" style="margin-top:10px" href="https://t.me/itsyouguys" data-link><svg class="ic"><use href="#i-head"/></svg>پیام به پشتیبانی @itsyouguys</a>
 </div>
 
 <!-- ================= آموزش ================= -->
@@ -937,7 +1001,7 @@ nav.bottom button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   <button class="btn btn-ghost" style="margin-top:10px" onclick="go('support')">مشکل اتصال دارم</button>
 </div>
 
-<footer><b>VIPAX</b> · فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از 10 گیگ ماهانه 100 هزار تومان · کاربر نامحدود · تست رایگان</footer>
+<footer><b>VIPAX</b> · فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از 10 گیگ ماهانه 100,000 تومان · کاربر نامحدود · تست رایگان</footer>
 </div>
 
 <nav class="bottom"><div class="in">
