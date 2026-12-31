@@ -1345,7 +1345,8 @@ function admUsers(){
         (N(u.agent_discount) ? ' <span class="st st-info">نماینده ' + F(u.agent_discount) + '%</span>' : '') +
         '<small>شناسه ' + F(u.id) + ' · کیف پول ' + F(u.wallet) + ' تومان · عضویت ' + faDate(u.created_at) +
         (u.orders_count != null ? ' · سفارش ' + F(u.orders_count) : '') +
-        (u.services_count != null ? ' · سرویس ' + F(u.services_count) : '') + '</small>' +
+        (u.services_count != null ? ' · سرویس ' + F(u.services_count) : '') +
+        (N(u.active_services_count) ? ' · <b>سرویس فعال ' + F(u.active_services_count) + '</b>' : '') + '</small>' +
         (tags ? '<span>' + tags + '</span>' : '') + userActs(u, 'u') + '</span></div>';
     }).join('') : admEmpty('👥', q ? 'کاربری با این جست‌وجو پیدا نشد.' : 'هنوز کاربری ثبت نشده.');
   }).catch(function(e){ admErr('admUsers', 'کاربران خوانده نشد: ' + e.message, 'admUsers()'); });
@@ -2019,7 +2020,8 @@ var DETAIL_LABELS = {id:'شناسه', user_id:'شناسه کاربر', name:'ن�
   days_left:'روز مانده', expires_at:'انقضا', created_at:'ثبت', paid_at:'پرداخت',
   delivered_at:'تحویل', note:'یادداشت مدیریت', agent_discount:'تخفیف نمایندگی (%)',
   referral_code:'کد دعوت', invited_by:'دعوت‌کننده', phone:'شماره تماس', orders_count:'تعداد سفارش',
-  services_count:'تعداد سرویس', total_spent:'مجموع خرید (تومان)', link:'لینک اشتراک'};
+  services_count:'تعداد سرویس', active_services_count:'سرویس فعال', spent:'مجموع خرید (تومان)',
+  total_spent:'مجموع خرید (تومان)', link:'لینک اشتراک'};
 function detailKv(obj){
   if (!obj || typeof obj !== 'object') return admEmpty('🔎', 'جزئیاتی نیست.');
   var h = Object.keys(obj).filter(function(k){
@@ -2044,6 +2046,12 @@ function detailHistory(title, list, render){
   if (!list.length) return '';
   return '<div class="adm-sub"><h3>' + title + ' (' + F(list.length) + ')</h3>' +
     list.slice(0, 20).map(render).join('') + '</div>';
+}
+function svcHistRow(s){
+  return '<div class="adm-row"><span class="grow">📋 سرویس #' + F(s.id) + ' ' + admChip(s.status) +
+    '<small>' + F(s.gb) + ' گیگ · ' + (N(s.months) === 3 ? 'سه‌ماهه' : N(s.months) === 1 ? 'یک‌ماهه' : F(s.months) + ' ماهه') +
+    (s.days_left != null ? ' · ' + F(s.days_left) + ' روز مانده' : '') +
+    ' · انقضا ' + faDate(s.expires_at) + '</small></span></div>';
 }
 function histRow(x){
   if (!x || typeof x !== 'object')
@@ -2168,9 +2176,9 @@ function admDetail(type, id){
     if (type === 'service' && item && idOf(item))
       h += '<div class="adm-sub"><h3>🛠 عملیات سرویس</h3>' + serviceActs(item, 'd') + '</div>';
     h += detailHistory('🧾 سفارش‌ها', A(r.orders), histRow);
-    h += detailHistory('📋 سرویس‌ها', A(r.services), histRow);
+    h += detailHistory('📋 سرویس‌ها', A(r.services), svcHistRow);
     h += detailHistory('🎧 تیکت‌ها', A(r.tickets), histRow);
-    h += detailHistory('💳 گردش کیف پول', A(r.wallet_log || r.wallet_history), histRow);
+    h += detailHistory('💳 گردش کیف پول', A(r.wallet_tx || r.wallet_log || r.wallet_history), histRow);
     h += detailHistory('🕘 تاریخچه', A(r.history || r.events || r.audit), histRow);
     body.innerHTML = h;
   }).catch(function(e){
