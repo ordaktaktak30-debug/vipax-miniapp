@@ -866,7 +866,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>جدول تعرفه‌ها</h2>
     <p class="sub">مقایسهٔ سریع همهٔ پلن‌ها؛ همه کاربر نامحدود دارند.</p>
     <div class="tablewrap">
-      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th><th>هر گیگ (1 ماهه، با تخفیف خرید اول اگر واجد شرایطی)</th></tr></thead>
+      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th></tr></thead>
       <tbody id="tariffs"></tbody></table>
     </div>
   </div>
@@ -1281,8 +1281,6 @@ function fa(n){ var v = Number(n); return isFinite(v) ? v.toLocaleString('en-US'
 function tierEmoji(gb){ return {10:'🌱',15:'⚡',20:'🔥',30:'🚀',40:'👑',50:'💎'}[gb] || '⭐'; }
 function planCard(p, i, onclick, termOverride){
   var t = termOverride || term;
-  var disc0 = liveFirstEligible === true ? Math.floor(p.price * 0.9) : null;
-  var perGb = Math.round((disc0 != null ? disc0 : p.price) / p.gb);
   var perMonth = Math.round(p.price / t);
   var disc = liveFirstEligible === true ? Math.floor(p.price * 0.9) : null;
   return '<button type="button" class="plan' + (i === selected && t === term ? ' sel' : '') + '" onclick="' + onclick + '(' + i + ')" aria-pressed="' + (i === selected && t === term) + '">' +
@@ -1292,11 +1290,11 @@ function planCard(p, i, onclick, termOverride){
     (disc != null
       ? '<div class="price"><span class="was">' + fa(p.price) + '</span> ' + fa(disc) + ' تومان</div><span class="firstoff">خرید اول: 10% تخفیف</span>'
       : '<div class="price">' + fa(p.price) + ' تومان</div>') +
-    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود<br>هر گیگ ' + fa(perGb) + ' تومان' + (disc0 != null ? ' (با تخفیف خرید اول)' : '') + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
+    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود' + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
 }
 function renderTariffs(){
   document.getElementById('tariffs').innerHTML = PLANS[1].map(function(p, i){
-    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td><td>' + fa(Math.round((liveFirstEligible === true ? Math.floor(p.price*0.9) : p.price) / p.gb)) + '</td></tr>';
+    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td></tr>';
   }).join('');
 }
 function renderPlans(){
