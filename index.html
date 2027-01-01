@@ -722,6 +722,25 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   nav.bottom button{min-height:48px}
 }
+
+/* miniapp audit fix 2027-01-01 */
+body{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
+.page{padding-bottom:44px}
+nav.bottom{bottom:calc(10px + env(safe-area-inset-bottom))}
+.totalbar{bottom:calc(88px + env(safe-area-inset-bottom));z-index:20}
+@media (max-height:720px){.totalbar{position:static}body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}}
+.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;margin:0 0 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}
+.backbtn:active{transform:scale(.96)}
+.menu>button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border:none;border-bottom:1px solid var(--line);font-weight:800;font-size:15px;cursor:pointer;min-height:64px;width:100%;background:transparent;color:var(--ink);font-family:inherit;text-align:start}
+.menu>button:last-child{border-bottom:none}
+.menu>button:active{background:var(--accent-soft)}
+[aria-disabled="true"].dead{opacity:.5}
+#outsideBanner{display:none;margin:0 0 14px}
+body.outside-tg #outsideBanner{display:block}
+summary .chev{transform:none}
+details[open] summary .chev{transform:rotate(180deg)}
+.dlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pct{unicode-bidi:isolate;direction:ltr;display:inline-block}
 </style>
 </head>
 <body>
@@ -770,6 +789,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   <button class="iconbtn" onclick="go('support')" aria-label="پشتیبانی"><svg class="ic"><use href="#i-head"/></svg></button>
 </div>
 
+<div class="note" id="outsideBanner">ℹ️ مینی‌اپ را از داخل ربات باز کن تا موجودی، سرویس‌ها و سفارش‌ها نمایش داده شوند. <a href="https://t.me/VipaxShopBot" data-link style="color:var(--accent);font-weight:900">ورود به ربات ویپکس</a></div>
 <!-- ================= خانه ================= -->
 <div class="page on" id="p-home">
   <section class="hero rise">
@@ -781,7 +801,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
       <button class="btn btn-white" onclick="go('buy')"><svg class="ic"><use href="#i-cart"/></svg>🚀 خرید</button>
       <a class="btn btn-green" href="https://t.me/VipaxShopBot?start=trial_1" data-link><svg class="ic"><use href="#i-gift"/></svg>🎁 تست رایگان</a>
     </div>
-    <p class="offer" id="heroOffer">💎 خرید اول 10% تخفیف · 10 گیگ: 90,000 تومان</p>
+    <p class="offer" id="heroOffer">💎 خرید اول <span class="pct">10%</span> تخفیف · 10 گیگ: 90,000 تومان</p>
     <div class="hero-stats">
       <div class="hstat"><svg class="ic"><use href="#i-globe"/></svg><b>مولتی‌لوکیشن</b></div>
       <div class="hstat"><svg class="ic"><use href="#i-users"/></svg><b>کاربر نامحدود</b></div>
@@ -798,11 +818,11 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <button class="quick" onclick="go('support')"><span class="qi q-rose"><svg class="ic"><use href="#i-head"/></svg></span>پشتیبانی</button>
     <a class="quick" href="https://t.me/theVipax" data-link><span class="qi q-blue"><svg class="ic"><use href="#i-send"/></svg></span>کانال</a>
     <button class="quick" onclick="go('profile')"><span class="qi q-violet"><svg class="ic"><use href="#i-user"/></svg></span>حساب من</button>
-  </div>
+  </button>
 
   <div class="walletcard rise d2">
-    <div class="lbl"><svg class="ic"><use href="#i-wallet"/></svg>کیف پول ویپکس</div>
-    <div class="bal" id="homeBal">— تومان</div>
+    <div class="lbl"><svg class="ic"><use href="#i-wallet"/></svg>کیف پول ویپکس</button>
+    <div class="bal" id="homeBal">در ربات ببین</div>
     <div class="lbl" id="homeBalNote">موجودی و شارژ کیف پول در ربات نمایش داده می‌شود.</div>
     <div class="row">
       <a href="#" onclick="go('wallet');return false"><svg class="ic"><use href="#i-plus"/></svg>افزایش موجودی</a>
@@ -816,8 +836,8 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 
   <div class="sec-head rise d3"><h2>مزیت‌های خرید از ویپکس</h2></div>
   <div class="incentives rise d3">
-    <div class="incentive" id="firstIncentive"><span class="qi q-mint"><svg class="ic"><use href="#i-star"/></svg></span><b>خرید اول 10% تخفیف</b><span>فقط یک بار؛ تخفیف نهایی در فاکتور ربات اعمال می‌شود.</span></div>
-    <div class="incentive"><span class="qi q-cyan"><svg class="ic"><use href="#i-wallet"/></svg></span><b>2% کش‌بک هر خرید</b><span>2% هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</span></div>
+    <div class="incentive" id="firstIncentive"><span class="qi q-mint"><svg class="ic"><use href="#i-star"/></svg></span><b>خرید اول <span class="pct">10%</span> تخفیف</b><span>فقط یک بار؛ تخفیف نهایی در فاکتور ربات اعمال می‌شود.</span></div>
+    <div class="incentive"><span class="qi q-cyan"><svg class="ic"><use href="#i-wallet"/></svg></span><b><span class="pct">2%</span> کش‌بک هر خرید</b><span><span class="pct">2%</span> هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</span></div>
     <div class="incentive"><span class="qi q-gold"><svg class="ic"><use href="#i-gift"/></svg></span><b>گردونهٔ شانس</b><span>با هر سفارش پرداخت‌شده یک چرخش؛ جایزهٔ کیف پول تا 20,000 تومان.</span></div>
     <div class="incentive"><span class="qi q-violet"><svg class="ic"><use href="#i-ticket"/></svg></span><b>قرعه‌کشی ماهانه</b><span>بین خریداران ربات، 50,000 تومان اعتبار کیف پول.</span></div>
   </div>
@@ -858,7 +878,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <button id="t1" class="on" onclick="setTerm(1)">⚡ یک‌ماهه<small>شروع سریع</small></button>
     <button id="t3" onclick="setTerm(3)">👑 سه‌ماهه<small>به‌صرفه‌تر</small></button>
   </div>
-  <div class="note" id="firstNote" style="margin:0 0 14px"><b>خرید اول 10% تخفیف دارد</b> (فقط یک بار)؛ مثلاً پلن 10 گیگ یک‌ماهه <s>100,000</s> ← <b>90,000 تومان</b>. تخفیف نهایی در فاکتور ربات اعمال می‌شود.</div>
+  <div class="note" id="firstNote" style="margin:0 0 14px"><b>خرید اول <span class="pct">10%</span> تخفیف دارد</b> (فقط یک بار)؛ مثلاً پلن 10 گیگ یک‌ماهه <s>100,000</s> ← <b>90,000 تومان</b>. تخفیف نهایی در فاکتور ربات اعمال می‌شود.</div>
   <div class="plans" id="plans"></div>
   <a class="btn btn-ghost" style="margin-top:12px" href="https://t.me/VipaxShopBot" data-link>🎯 حجم دلخواه می‌خوای؟ در ربات انتخاب کن</a>
 
@@ -887,7 +907,9 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 
   <div class="totalbar" id="totalBar">
     <div class="row"><span>پلن انتخابی</span><b id="selText">—</b></div>
-    <div class="row"><span>مبلغ قابل پرداخت</span><b class="big" id="totalText">—</b></div>
+    <div class="row hidden" id="baseRow"><span>مبلغ بدون تخفیف</span><b id="baseText">—</b></div>
+    <div class="row hidden" id="discRow"><span>تخفیف خرید اول (<span class="pct"><span class="pct">10%</span></span>)</span><b id="discText" style="color:#34d399">—</b></div>
+    <div class="row"><span>مبلغ نهایی قابل پرداخت</span><b class="big" id="totalText">—</b></div>
     <button class="btn btn-primary" onclick="reviewOrder()">بررسی و تأیید سفارش</button>
   </div>
 
@@ -895,7 +917,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>تأیید نهایی سفارش</h2>
     <p class="sub">مشخصات سفارشت را بررسی کن؛ با زدن دکمهٔ ثبت، سفارش در ربات ثبت می‌شود و برای پرداخت به ربات می‌روی.</p>
     <div id="orderSummary" style="margin-top:8px"></div>
-    <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، تأییدش معمولاً کمتر از چند دقیقه طول می‌کشه و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات می‌آید؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
+    <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، تأییدش معمولاً کمتر از چند دقیقه طول می‌کشه و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (<span class="pct">10%</span>، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات می‌آید؛ <span class="pct">2%</span> مبلغ هم به کیف پولت برمی‌گردد.</div>
     <div class="note hidden" id="discountNote"></div>
     <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_10_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
     <div class="copyrow">
@@ -953,7 +975,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   <p class="sub">با موجودی کیف پول، خرید و تمدید سریع‌تر انجام می‌شود.</p>
   <div class="walletcard">
     <div class="lbl">موجودی فعلی</div>
-    <div class="bal" id="walletBal">— تومان</div>
+    <div class="bal" id="walletBal">در ربات ببین</div>
     <div class="lbl" id="walletBalNote">موجودی واقعی در ربات نمایش داده می‌شود.</div>
     <div class="row">
       <a href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-plus"/></svg>افزایش موجودی</a>
@@ -975,8 +997,8 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <div class="banner">
       <div class="orb" style="background:linear-gradient(140deg,#10b981,#0d9488)"><svg class="ic"><use href="#i-wallet"/></svg></div>
       <div class="grow">
-        <h2>کش‌بک 2%</h2>
-        <p class="sub">2% هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه. موجودی و واریز کش‌بک در ربات ثبت و نمایش داده می‌شود.</p>
+        <h2>کش‌بک <span class="pct">2%</span></h2>
+        <p class="sub"><span class="pct">2%</span> هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه. موجودی و واریز کش‌بک در ربات ثبت و نمایش داده می‌شود.</p>
       </div>
     </div>
   </div>
@@ -1021,11 +1043,11 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     </div>
   </div>
   <div class="menu">
-    <div onclick="go('buy')"><span class="mi"><span class="qi q-blue"><svg class="ic"><use href="#i-cart"/></svg></span>تعرفه‌ها و خرید</span><span class="chev">‹</span></div>
+    <button type="button" onclick="go('buy')"><span class="mi"><span class="qi q-blue"><svg class="ic"><use href="#i-cart"/></svg></span>تعرفه‌ها و خرید</span><span class="chev">‹</span></button>
     <a href="https://t.me/VipaxShopBot?start=trial_1" data-link><span class="mi"><span class="qi q-mint"><svg class="ic"><use href="#i-gift"/></svg></span>تست رایگان</span><span class="chev">‹</span></a>
-    <div onclick="go('referral')"><span class="mi"><span class="qi q-gold"><svg class="ic"><use href="#i-link"/></svg></span>دعوت دوستان</span><span class="chev">‹</span></div>
-    <div onclick="go('guide')"><span class="mi"><span class="qi q-cyan"><svg class="ic"><use href="#i-book"/></svg></span>آموزش اتصال</span><span class="chev">‹</span></div>
-    <div onclick="go('support')"><span class="mi"><span class="qi q-rose"><svg class="ic"><use href="#i-ticket"/></svg></span>تیکت و پشتیبانی</span><span class="chev">‹</span></div>
+    <button type="button" onclick="go('referral')"><span class="mi"><span class="qi q-gold"><svg class="ic"><use href="#i-link"/></svg></span>دعوت دوستان</span><span class="chev">‹</span></button>
+    <button type="button" onclick="go('guide')"><span class="mi"><span class="qi q-cyan"><svg class="ic"><use href="#i-book"/></svg></span>آموزش اتصال</span><span class="chev">‹</span></button>
+    <button type="button" onclick="go('support')"><span class="mi"><span class="qi q-rose"><svg class="ic"><use href="#i-ticket"/></svg></span>تیکت و پشتیبانی</span><span class="chev">‹</span></button>
     <a href="https://t.me/theVipax" data-link><span class="mi"><span class="qi q-blue"><svg class="ic"><use href="#i-send"/></svg></span>کانال ویپکس</span><span class="chev">‹</span></a>
     <a href="https://t.me/itsyouguys" data-link><span class="mi"><span class="qi q-violet"><svg class="ic"><use href="#i-head"/></svg></span>پشتیبانی @itsyouguys</span><span class="chev">‹</span></a>
   </div>
@@ -1033,22 +1055,23 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 
 <!-- ================= دعوت ================= -->
 <div class="page" id="p-referral">
+  <button class="backbtn" onclick="go('profile')">› بازگشت به حساب من</button>
   <section class="hero" style="text-align:center;padding:30px 22px 24px">
     <div class="orbit"></div>
     <div class="avatar" style="width:76px;height:76px;font-size:30px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)">
       <svg class="ic" style="width:36px;height:36px"><use href="#i-users"/></svg>
     </div>
     <h1 style="font-size:27px">دوستت را دعوت کن</h1>
-    <p style="margin:0 auto">لینک دعوت اختصاصی‌ات را بفرست تا دوستت هم با تست رایگان شروع کند. از اولین خرید پرداخت‌شدهٔ دوستت، <b>10% مبلغ (به تومان) به کیف پول تو</b> برمی‌گردد. جزئیات و آمار دعوت‌ها در ربات است.</p>
+    <p style="margin:0 auto">لینک دعوت اختصاصی‌ات را بفرست تا دوستت هم با تست رایگان شروع کند. از اولین خرید پرداخت‌شدهٔ دوستت، <b><span class="pct">10%</span> مبلغ (به تومان) به کیف پول تو</b> برمی‌گردد. جزئیات و آمار دعوت‌ها در ربات است.</p>
     <div class="hero-cta">
       <button class="btn btn-white" onclick="shareInvite()"><svg class="ic"><use href="#i-send"/></svg>اشتراک‌گذاری</button>
       <button class="btn btn-ghost" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff" onclick="copyInvite()" id="refCopyBtn"><svg class="ic"><use href="#i-copy"/></svg>کپی لینک ربات</button>
     </div>
   </section>
   <div class="stats">
-    <div class="stat"><b id="refInvited">—</b><span>دعوت‌شده‌ها</span></div>
-    <div class="stat"><b id="refBuyers">—</b><span>خریدها</span></div>
-    <div class="stat"><b id="refEarned">—</b><span>درآمد دعوت (تومان)</span></div>
+    <div class="stat"><b id="refInvited">در ربات</b><span>دعوت‌شده‌ها</span></div>
+    <div class="stat"><b id="refBuyers">در ربات</b><span>خریدها</span></div>
+    <div class="stat"><b id="refEarned">در ربات</b><span>درآمد دعوت (تومان)</span></div>
   </div>
   <p class="sub" id="refNote" style="text-align:center;margin-top:12px">آمار واقعی زیرمجموعه‌گیری در ربات نمایش داده می‌شود.</p>
   <a class="btn btn-primary" id="refLinkBtn" style="margin-top:14px" href="https://t.me/VipaxShopBot" data-link><svg class="ic"><use href="#i-link"/></svg>لینک دعوت اختصاصی در ربات</a>
@@ -1057,29 +1080,30 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <ol class="guide" style="margin-top:6px">
       <li>لینک دعوت اختصاصی‌ات را از <b>ربات</b> بگیر.</li>
       <li>برای دوستت <b>بفرست</b> تا وارد ربات شود.</li>
-      <li>دوستت با <b>تست رایگان</b> شروع می‌کند؛ وقتی اولین خریدش پرداخت شد، <b>10% مبلغ آن به کیف پول تو</b> در ربات واریز می‌شود.</li>
+      <li>دوستت با <b>تست رایگان</b> شروع می‌کند؛ وقتی اولین خریدش پرداخت شد، <b><span class="pct">10%</span> مبلغ آن به کیف پول تو</b> در ربات واریز می‌شود.</li>
     </ol>
   </div>
 </div>
 
 <!-- ================= پشتیبانی ================= -->
 <div class="page" id="p-support">
+  <button class="backbtn" onclick="go('profile')">› بازگشت به حساب من</button>
   <h1 class="page-title">پشتیبانی</h1>
   <p class="sub">پاسخ سؤال‌های پرتکرار؛ اگر حل نشد، در ربات تیکت ثبت کن.</p>
   <div style="margin-top:16px">
-    <details><summary>تست رایگان چطور می‌گیرم؟<span class="chev">‹</span></summary><p>وارد ربات ویپکس شو و روی «🎁 تست رایگان» بزن؛ با یک ضربه و خودکار همان لحظه فعال می‌شود تا قبل از خرید کیفیت اتصال را بررسی کنی.</p></details>
-    <details><summary>هر اشتراک چند کاربر دارد؟<span class="chev">‹</span></summary><p>همهٔ پلن‌های ویپکس کاربر نامحدود دارند؛ روی چند دستگاه و برای اعضای خانواده از یک اشتراک استفاده کن.</p></details>
-    <details><summary>پرداخت چطور انجام می‌شود؟<span class="chev">‹</span></summary><p>پرداخت از کیف پول فوری و خودکار است. کارت‌به‌کارت هم رسید را در ربات می‌فرستی؛ تأیید رسید معمولاً کمتر از چند دقیقه طول می‌کشه و بعدش اشتراکت خودکار و فوری فعال می‌شود.</p></details>
-    <details><summary>کدام حجم برای من مناسب است؟<span class="chev">‹</span></summary><p>برای شبکه‌های اجتماعی حجم کمتر کافی است؛ برای ویدیو و یوتیوب حجم بالاتر بگیر. مرددی؟ اول تست رایگان بگیر.</p></details>
-    <details><summary>اشتراکم چطور تمدید می‌شود؟<span class="chev">‹</span></summary><p>در ربات، بخش «سرویس‌های من» روی سرویس‌ت بزن و با یک ضربه تمدید کن؛ حجم و زمان باقی‌مانده‌ات هم همان‌جا زنده نمایش داده می‌شود.</p></details>
-    <details><summary>وصل نمی‌شوم، چه کار کنم؟<span class="chev">‹</span></summary><p>اشتراک را در اپ به‌روزرسانی کن و لوکیشن دیگری را امتحان کن؛ اگر باز هم وصل نشد، در ربات تیکت ثبت کن تا بررسی شود.</p></details>
-    <details><summary>تخفیف خرید اول و کش‌بک چطور است؟<span class="chev">‹</span></summary><p>خرید اولت 10% تخفیف دارد و فقط یک بار اعمال می‌شود؛ مثلاً پلن 10 گیگ یک‌ماهه به‌جای 100,000 تومان، 90,000 تومان می‌شود و تخفیف نهایی در فاکتور ربات دیده می‌شود. همچنین 2% هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</p></details>
-    <details><summary>گردونهٔ شانس و قرعه‌کشی ماهانه چیست؟<span class="chev">‹</span></summary><p>با هر سفارش پرداخت‌شده در ربات یک چرخش گردونه می‌گیری و جایزه‌اش اعتبار کیف پول تا 20,000 تومان است. خریداران ربات همچنین در قرعه‌کشی ماهانهٔ 50,000 تومان اعتبار کیف پول شرکت می‌کنند.</p></details>
-    <details><summary>دعوت دوست چه مزیتی دارد؟<span class="chev">‹</span></summary><p>اگر دوستت با لینک دعوت اختصاصی تو وارد ربات شود و اولین خریدش پرداخت شود، 10% مبلغ آن خرید به کیف پول تو در ربات برمی‌گردد.</p></details>
+    <details><summary>تست رایگان چطور می‌گیرم؟<span class="chev">⌄</span></summary><p>وارد ربات ویپکس شو و روی «🎁 تست رایگان» بزن؛ با یک ضربه و خودکار همان لحظه فعال می‌شود تا قبل از خرید کیفیت اتصال را بررسی کنی.</p></details>
+    <details><summary>هر اشتراک چند کاربر دارد؟<span class="chev">⌄</span></summary><p>همهٔ پلن‌های ویپکس کاربر نامحدود دارند؛ روی چند دستگاه و برای اعضای خانواده از یک اشتراک استفاده کن.</p></details>
+    <details><summary>پرداخت چطور انجام می‌شود؟<span class="chev">⌄</span></summary><p>پرداخت از کیف پول فوری و خودکار است. کارت‌به‌کارت هم رسید را در ربات می‌فرستی؛ تأیید رسید معمولاً کمتر از چند دقیقه طول می‌کشه و بعدش اشتراکت خودکار و فوری فعال می‌شود.</p></details>
+    <details><summary>کدام حجم برای من مناسب است؟<span class="chev">⌄</span></summary><p>برای شبکه‌های اجتماعی حجم کمتر کافی است؛ برای ویدیو و یوتیوب حجم بالاتر بگیر. مرددی؟ اول تست رایگان بگیر.</p></details>
+    <details><summary>اشتراکم چطور تمدید می‌شود؟<span class="chev">⌄</span></summary><p>در ربات، بخش «سرویس‌های من» روی سرویس‌ت بزن و با یک ضربه تمدید کن؛ حجم و زمان باقی‌مانده‌ات هم همان‌جا زنده نمایش داده می‌شود.</p></details>
+    <details><summary>وصل نمی‌شوم، چه کار کنم؟<span class="chev">⌄</span></summary><p>اشتراک را در اپ به‌روزرسانی کن و لوکیشن دیگری را امتحان کن؛ اگر باز هم وصل نشد، در ربات تیکت ثبت کن تا بررسی شود.</p></details>
+    <details><summary>تخفیف خرید اول و کش‌بک چطور است؟<span class="chev">⌄</span></summary><p>خرید اولت <span class="pct">10%</span> تخفیف دارد و فقط یک بار اعمال می‌شود؛ مثلاً پلن 10 گیگ یک‌ماهه به‌جای 100,000 تومان، 90,000 تومان می‌شود و تخفیف نهایی در فاکتور ربات دیده می‌شود. همچنین <span class="pct">2%</span> هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</p></details>
+    <details><summary>گردونهٔ شانس و قرعه‌کشی ماهانه چیست؟<span class="chev">⌄</span></summary><p>با هر سفارش پرداخت‌شده در ربات یک چرخش گردونه می‌گیری و جایزه‌اش اعتبار کیف پول تا 20,000 تومان است. خریداران ربات همچنین در قرعه‌کشی ماهانهٔ 50,000 تومان اعتبار کیف پول شرکت می‌کنند.</p></details>
+    <details><summary>دعوت دوست چه مزیتی دارد؟<span class="chev">⌄</span></summary><p>اگر دوستت با لینک دعوت اختصاصی تو وارد ربات شود و اولین خریدش پرداخت شود، <span class="pct">10%</span> مبلغ آن خرید به کیف پول تو در ربات برمی‌گردد.</p></details>
   </div>
   <div class="card hidden" id="ticketCard">
     <h2>تیکت جدید</h2>
-    <div class="field"><textarea id="ticketText" rows="3" maxlength="2000" placeholder="مشکلت را بنویس…" style="width:100%"></textarea></div>
+    <div class="field"><textarea id="ticketText" rows="3" maxlength="2000" placeholder="مشکلت را بنویس…" style="width:<span class="pct">100%</span>"></textarea></div>
     <button class="btn btn-primary" onclick="submitTicket()">ثبت تیکت</button>
     <div id="myTickets" style="margin-top:12px"></div>
   </div>
@@ -1089,6 +1113,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 
 <!-- ================= آموزش ================= -->
 <div class="page" id="p-guide">
+  <button class="backbtn" onclick="go('home')">› بازگشت به خانه</button>
   <h1 class="page-title">آموزش اتصال</h1>
   <p class="sub">سیستم‌عامل دستگاهت را انتخاب کن.</p>
   <div class="os">
@@ -1097,7 +1122,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <button onclick="setOs('windows',this)"><svg class="ic"><use href="#i-monitor"/></svg>ویندوز</button>
     <button onclick="setOs('mac',this)"><svg class="ic"><use href="#i-monitor"/></svg>مک</button>
   </div>
-  <div class="card"><ol class="guide" id="guideList"></ol></div>
+  <div class="card"><ol class="guide" id="guideList"></ol><div class="dlrow" id="guideDownloads"></div></div>
   <a class="btn btn-green" style="margin-top:16px" href="https://t.me/VipaxShopBot?start=trial_1" data-link><svg class="ic"><use href="#i-gift"/></svg>🎁 اول تست رایگان بگیر</a>
   <button class="btn btn-ghost" style="margin-top:10px" onclick="go('support')">مشکل اتصال دارم</button>
 </div>
@@ -1202,7 +1227,7 @@ document.addEventListener('click', function(ev){
   haptic();
   if (tg && tg.openTelegramLink) { ev.preventDefault(); tg.openTelegramLink(a.href); }
 });
-var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:'profile',support:'profile',guide:'home'};
+var NAVMAP = {home:'home',buy:'buy',services:'services',wallet:'wallet',profile:'profile',referral:null,support:null,guide:null};
 /* Single in-page CTA only: Telegram MainButton duplicated the buy/confirm
    buttons and overlapped the bottom nav, so it stays hidden on every screen. */
 var mainBtnMode = null;
@@ -1278,7 +1303,7 @@ var PLANS = {
   1: [{gb:10,price:100000},{gb:15,price:140000},{gb:20,price:180000,pop:true},{gb:30,price:250000},{gb:40,price:300000},{gb:50,price:350000}],
   3: [{gb:10,price:250000},{gb:15,price:350000},{gb:20,price:450000,pop:true},{gb:30,price:600000},{gb:40,price:700000},{gb:50,price:800000}]
 };
-var term = 1, selected = 0; /* default cheapest 10GB, matches bot/ads */ var qty = 1; /* bot has no quantity step */
+var term = 1, selected = 2; /* default = suggested 20GB plan (pop label) */ var qty = 1; /* bot has no quantity step */
 function fa(n){ var v = Number(n); return isFinite(v) ? v.toLocaleString('en-US') : '—'; }
 function tierEmoji(gb){ return {10:'🌱',15:'⚡',20:'🔥',30:'🚀',40:'👑',50:'💎'}[gb] || '⭐'; }
 function planCard(p, i, onclick, termOverride){
@@ -1327,6 +1352,11 @@ function renderPlans(){
   document.getElementById('selText').textContent = tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ · ' + (term === 1 ? '⚡ یک‌ماهه' : '👑 سه‌ماهه');
   var _o = orderData();
   document.getElementById('totalText').textContent = fa(_o.total) + ' تومان';
+  var _br=document.getElementById('baseRow'), _dr=document.getElementById('discRow');
+  if(_br&&_dr){ var _has=_o.discountAmt>0;
+    _br.classList.toggle('hidden',!_has); _dr.classList.toggle('hidden',!_has);
+    if(_has){ document.getElementById('baseText').textContent=fa(_o.base)+' تومان';
+      document.getElementById('discText').textContent='−'+fa(_o.discountAmt)+' تومان'; } }
   var wp = document.getElementById('payWallet'), wn = document.getElementById('walletPayNote');
   if (wp && wn && typeof liveWallet === 'number') {
     var enough = liveWallet >= _o.total;
@@ -1460,9 +1490,9 @@ function loadLiveData(){
   api('/api/services').then(function(r){
     if(!fresh()) return;
     liveServices = (r && r.services) || [];
-    servicesLoaded = true;
+    servicesLoaded = true; servicesError = false;
     renderServices();
-  }).catch(function(){});
+  }).catch(function(){ if(!fresh()) return; servicesLoaded = true; servicesError = true; renderServices(); });
   api('/api/wallet').then(function(w){
     if(!fresh()) return;
     if (w && typeof w.balance === 'number') {
@@ -1517,7 +1547,7 @@ function loadLiveData(){
       }).join('');
   }).catch(function(){});
 }
-var liveServices = [], svcFilter = 'all', servicesLoaded = false; var liveTrialStatus = null;
+var liveServices = [], svcFilter = 'all', servicesLoaded = false, servicesError = false; var liveTrialStatus = null;
 function clearSvcFilter(){
   document.getElementById('svcSearch').value = '';
   chip(document.querySelector('.chip[data-f="all"]'));
@@ -1544,6 +1574,15 @@ function renderServices(){
       '<b>هنوز سرویسی نداری</b><p>اول تست رایگان بگیر، یا همین حالا یک پلن انتخاب کن.</p>' +
       '<a class="btn btn-green" href="https://t.me/VipaxShopBot?start=trial_1" data-link><svg class="ic"><use href="#i-gift"/></svg>🎁 دریافت تست رایگان</a>' +
       '<button class="btn btn-primary" style="margin-top:10px" onclick="go(\'buy\')">خرید اشتراک</button>';
+  }
+  if (servicesError && !liveServices.length && liveTrialStatus !== 'delivered') {
+    document.getElementById('svcEmpty').classList.add('hidden');
+    document.getElementById('svcTools').classList.add('hidden');
+    document.getElementById('svcList').innerHTML = '<div class="card empty"><div class="orb"><svg class="ic"><use href="#i-box"/></svg></div>' +
+      '<b>سرویس‌ها اینجا خوانده نشد</b><p>مینی‌اپ را از داخل ربات باز کن تا سرویس‌هایت نمایش داده شوند؛ یا مستقیم در ربات ببینشان.</p>' +
+      '<a class="btn btn-primary" href="https://t.me/VipaxShopBot" data-link>مشاهدهٔ سرویس‌ها در ربات</a>' +
+      '<a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot?start=trial_1" data-link>🎁 دریافت تست رایگان</a></div>';
+    return;
   }
   var trialCard = liveTrialStatus === 'delivered'
     ? '<div class="card"><b>🎁 تست رایگان ویپکس</b><p class="sub">تستت فعاله؛ لینک و QR آن را در ربات دوباره ببین.</p>' +
@@ -1613,8 +1652,8 @@ function reviewOrder(){
   if (o.name) rows.push(['نام سرویس', esc(o.name)]);
   if (o.discount) rows.push(['کد تخفیف', o.discount]);
   if (o.discountAmt) rows.push(['مبلغ بدون تخفیف', fa(o.base) + ' تومان']);
-  if (o.firstPct) rows.push(['تخفیف خرید اول', fa(o.firstPct) + '%']);
-  if (o.discountAmt) rows.push(['مجموع تخفیف (سقف 20%)', '−' + fa(o.discountAmt) + ' تومان']);
+  if (o.firstPct) rows.push(['تخفیف خرید اول', '\u2066' + fa(o.firstPct) + '%\u2069']);
+  if (o.discountAmt) rows.push(['مجموع تخفیف (سقف \u206620%\u2069)', '−' + fa(o.discountAmt) + ' تومان']);
   document.getElementById('orderSummary').innerHTML =
     rows.map(function(r){ return '<div class="sumrow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
     '<div class="sumrow total"><span>مبلغ قابل پرداخت</span><b>' + fa(o.total) + ' تومان</b></div>';
@@ -1646,6 +1685,8 @@ function editOrder(){
 var _confirming=false;
 function confirmOrder(ev){
   ev.preventDefault();
+  if (!(tg && tg.initData) && !new URLSearchParams(location.search).get('t') && !user) {
+    notify('برای ثبت سفارش، مینی‌اپ را از داخل ربات باز کن.'); return; }
   if (_confirming) return; /* duplicate click / duplicate payment lock */
   if (!navigator.onLine) { notify('📴 اینترنت قطع است؛ سفارش ثبت نشد. اتصال را بررسی کن و دوباره تلاش کن.'); return; }
   haptic();
@@ -1747,18 +1788,34 @@ renderPlans();
 restoreDraft();
 
 var GUIDES = {
-  android: ['لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','یک اپلیکیشن سازگار با لینک اشتراک روی گوشی نصب کن.','داخل اپ، گزینهٔ <b>افزودن اشتراک از کلیپ‌بورد</b> را بزن تا لینک وارد شود.','اشتراک را به‌روزرسانی کن، یک لوکیشن انتخاب کن و دکمهٔ <b>اتصال</b> را بزن.'],
-  ios: ['لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','یک اپلیکیشن سازگار با لینک اشتراک از اپ‌استور نصب کن.','داخل اپ، اشتراک را از <b>کلیپ‌بورد</b> اضافه کن.','اجازهٔ ساخت VPN را تأیید کن، لوکیشن را انتخاب کن و <b>وصل شو</b>.'],
-  windows: ['لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','نسخهٔ ویندوزی یک اپلیکیشن سازگار با لینک اشتراک را نصب کن.','اشتراک را از <b>کلیپ‌بورد</b> وارد و به‌روزرسانی کن.','لوکیشن دلخواه را انتخاب کن و دکمهٔ <b>اتصال</b> را بزن'],
-  mac: ['لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','نسخهٔ مک یک اپلیکیشن سازگار با لینک اشتراک را نصب کن.','اشتراک را از <b>کلیپ‌بورد</b> اضافه و به‌روزرسانی کن.','لوکیشن را انتخاب کن و <b>وصل شو</b>.']
+  android: ['برنامهٔ <b>v2rayNG</b> یا <b>Happ</b> را از لینک رسمی پایین نصب کن.','لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','داخل برنامه، گزینهٔ <b>افزودن اشتراک از کلیپ‌بورد</b> (Import from Clipboard) را بزن.','اشتراک را به‌روزرسانی کن، یک لوکیشن انتخاب کن و دکمهٔ <b>اتصال</b> را بزن.'],
+  ios: ['برنامهٔ <b>Happ</b> یا <b>Streisand</b> را از اپ‌استور با لینک رسمی پایین نصب کن.','لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','داخل برنامه، اشتراک را از <b>کلیپ‌بورد</b> اضافه کن.','اجازهٔ ساخت VPN را تأیید کن، لوکیشن را انتخاب کن و <b>وصل شو</b>.'],
+  windows: ['برنامهٔ <b>v2rayN</b> یا <b>Happ</b> نسخهٔ ویندوز را از لینک رسمی پایین دانلود و نصب کن.','لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','اشتراک را از <b>کلیپ‌بورد</b> وارد و به‌روزرسانی کن.','لوکیشن دلخواه را انتخاب کن و دکمهٔ <b>اتصال</b> را بزن.'],
+  mac: ['برنامهٔ <b>Happ</b> نسخهٔ مک یا <b>Streisand</b> را از لینک رسمی پایین نصب کن.','لینک اشتراکی که بعد از خرید گرفتی را <b>کپی</b> کن.','اشتراک را از <b>کلیپ‌بورد</b> اضافه و به‌روزرسانی کن.','لوکیشن را انتخاب کن و <b>وصل شو</b>.']
+};
+var GUIDE_DL = {
+  android: [['دانلود v2rayNG','https://github.com/2dust/v2rayNG/releases'],['دانلود Happ','https://github.com/Happ-proxy/happ-android/releases']],
+  ios: [['دانلود Happ','https://apps.apple.com/us/app/happ-proxy-utility/id6504287215'],['دانلود Streisand','https://apps.apple.com/us/app/streisand/id6450534064']],
+  windows: [['دانلود v2rayN','https://github.com/2dust/v2rayN/releases'],['دانلود Happ','https://github.com/Happ-proxy/happ-desktop/releases']],
+  mac: [['دانلود Happ','https://github.com/Happ-proxy/happ-desktop/releases'],['دانلود Streisand','https://apps.apple.com/us/app/streisand/id6450534064']]
 };
 function setOs(os, btn){
   haptic();
   document.querySelectorAll('.os button').forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
   document.getElementById('guideList').innerHTML = GUIDES[os].map(function(s){ return '<li>' + s + '</li>'; }).join('');
+  document.getElementById('guideDownloads').innerHTML = GUIDE_DL[os].map(function(d){
+    return '<a class="btn btn-ghost" href="' + d[1] + '" target="_blank" rel="noopener">' + d[0] + '</a>'; }).join('');
 }
 setOs('android', document.querySelector('.os button'));
+var _hasToken = !!new URLSearchParams(location.search).get('t');
+var inTelegram = !!((tg && tg.initData) || _hasToken || user);
+if (!inTelegram) {
+  document.body.classList.add('outside-tg');
+  servicesLoaded = true; servicesError = true; renderServices();
+  ['confirmBtn'].forEach(function(id){ var el=document.getElementById(id);
+    if(el){ el.classList.add('dead'); el.setAttribute('aria-disabled','true'); } });
+}
 loadLiveData();
 </script>
 </body>
