@@ -1121,10 +1121,10 @@ function admAct(btn, payload, confirmMsg, successMsg, reloadFn){
     api('/api/admin/action', {method:'POST', body:payload}).then(function(){
       btnLoading(btn, false);
       admToast('✅ ' + (successMsg || 'عملیات ثبت شد.') +
-        ' حداکثر تا 1 دقیقه اعمال می‌شود و صفحه خودش تازه می‌شود.');
+        ' چند ثانیه‌ای اعمال می‌شود و صفحه خودش تازه می‌شود.');
       document.querySelectorAll('.adm-inline.open').forEach(function(x){ x.classList.remove('open'); });
       if (reloadFn) { try { reloadFn(); } catch(e){} }
-      [20000, 45000, 75000].forEach(function(ms){
+      [3000, 7000, 12000].forEach(function(ms){
         setTimeout(function(){ admLoad(true, true); }, ms); });
     }).catch(function(e){
       btnLoading(btn, false);
@@ -1187,13 +1187,13 @@ function admLoad(force, light){
   var btn = document.getElementById('admRefresh');
   if (btn) { btn.disabled = true; btn.textContent = '⏳ در حال به‌روزرسانی…'; }
   var done = function(){ if (btn) { btn.disabled = false; btn.textContent = '🔄 به‌روزرسانی داده‌ها'; } };
-  admDashboard().then(done, done);
+  admDashboard(light).then(done, done);
   admPending(); admOrders(); admUsers(); admServices(); admTickets(); admCodes(); admScheduled();
   admStats(); admSystem();
   if (!light) admSettings();
 }
-function admDashboard(){
-  document.getElementById('admKpis').innerHTML = admSkel(4);
+function admDashboard(quiet){
+  if (!quiet) document.getElementById('admKpis').innerHTML = admSkel(4);
   return api('/api/admin/dashboard').then(function(d){
     d = d || {}; var rev = d.revenue || {}, svc = d.services || {}, pend = d.pending || {};
     document.getElementById('admLive').textContent =
@@ -2363,8 +2363,18 @@ api('/api/me').then(function(me){
    document.body.classList.toggle('kb-open',window.visualViewport.height<h0-120);});}
  var last=Date.now();
  document.addEventListener('visibilitychange',function(){
-   if(!document.hidden && Date.now()-last>60000){last=Date.now();
-     if(typeof admRefresh==='function') admRefresh();}});
+   if(!document.hidden && Date.now()-last>3000){last=Date.now();
+     if(typeof admLoad==='function') admLoad(true,true);}});
+ /* Real-time: while open and visible, refresh live sections every 8s
+    (sync daemon applies actions and pushes changes within seconds). */
+ setInterval(function(){
+   var ae=document.activeElement;
+   var typing=ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+   var busy=document.querySelector('.adm-inline.open,.adm-modal.open,.adm-detail.open');
+   if(!document.hidden && navigator.onLine && !typing && !busy
+      && typeof admLoad==='function'
+      && typeof isAdmin!=='undefined' && isAdmin) admLoad(true,true);
+ },8000);
 })();
 </script>
 </body>

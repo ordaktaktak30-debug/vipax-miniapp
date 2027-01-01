@@ -1678,9 +1678,12 @@ window.addEventListener('offline', netState);
 window.addEventListener('online', function(){ netState(); retryNet(); });
 netState();
 var _lastRefresh=Date.now();
-function refreshLive(){ if(Date.now()-_lastRefresh<15000) return; _lastRefresh=Date.now(); _apiCache={}; loadLiveData(); }
+function refreshLive(){ if(Date.now()-_lastRefresh<3000) return; _lastRefresh=Date.now(); _apiCache={}; loadLiveData(); }
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshLive(); });
 window.addEventListener('pageshow', refreshLive);
+/* Real-time: while the mini app is open and visible, re-read live data
+   every 10s (sync daemon pushes bot changes within seconds). */
+setInterval(function(){ if(!document.hidden && navigator.onLine) refreshLive(); }, 10000);
 if (tg && tg.BackButton) {
   try { tg.BackButton.onClick(function(){
     if (!document.getElementById('confirmCard').classList.contains('hidden')) editOrder();
