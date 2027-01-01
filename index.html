@@ -866,7 +866,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>جدول تعرفه‌ها</h2>
     <p class="sub">مقایسهٔ سریع همهٔ پلن‌ها؛ همه کاربر نامحدود دارند.</p>
     <div class="tablewrap">
-      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th></tr></thead>
+      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه (مجموع کل دوره)</th></tr></thead>
       <tbody id="tariffs"></tbody></table>
     </div>
   </div>
@@ -895,7 +895,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>تأیید نهایی سفارش</h2>
     <p class="sub">مشخصات سفارشت را بررسی کن؛ با زدن دکمهٔ ثبت، سفارش در ربات ثبت می‌شود و برای پرداخت به ربات می‌روی.</p>
     <div id="orderSummary" style="margin-top:8px"></div>
-    <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، وضعیت «در انتظار تأیید رسید» در ربات میاد و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات میاد؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
+    <div class="note">مبلغ نهایی و روش پرداخت در فاکتور ربات مشخص است؛ رسید تکراری نفرست؛ بعد از ارسال رسید، تأییدش معمولاً کمتر از چند دقیقه طول می‌کشه و نتیجه همان‌جا اعلام می‌شود، لازم نیست دوباره بفرستی. پرداخت داخل ربات انجام می‌شود؛ تخفیف خرید اول (10%، فقط یک بار) خودکار در فاکتور اعمال می‌شود. بعد از پرداخت، اشتراکت خودکار و فوری فعال می‌شود و لینک و QR در ربات می‌آید؛ 2% مبلغ هم به کیف پولت برمی‌گردد.</div>
     <div class="note hidden" id="discountNote"></div>
     <a class="btn btn-green" style="margin-top:16px" id="confirmBtn" href="https://t.me/VipaxShopBot?start=buy_30_10_1" onclick="confirmOrder(event)"><svg class="ic"><use href="#i-check"/></svg>ثبت سفارش و ادامه در ربات</a>
     <div class="copyrow">
@@ -964,6 +964,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>شارژ سریع</h2>
     <p class="sub">مبلغ را انتخاب کن و در ربات شارژ را کامل کن. حداقل شارژ 10,000 تومان است؛ مبلغ دلخواه هم در ربات هست.</p>
     <div class="presets">
+      <a href="https://t.me/VipaxShopBot?start=topup_10000" data-link>10,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_50000" data-link>50,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_100000" data-link>100,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_200000" data-link>200,000 <span>تومان</span></a>
@@ -1068,7 +1069,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   <div style="margin-top:16px">
     <details><summary>تست رایگان چطور می‌گیرم؟<span class="chev">‹</span></summary><p>وارد ربات ویپکس شو و روی «🎁 تست رایگان» بزن؛ با یک ضربه و خودکار همان لحظه فعال می‌شود تا قبل از خرید کیفیت اتصال را بررسی کنی.</p></details>
     <details><summary>هر اشتراک چند کاربر دارد؟<span class="chev">‹</span></summary><p>همهٔ پلن‌های ویپکس کاربر نامحدود دارند؛ روی چند دستگاه و برای اعضای خانواده از یک اشتراک استفاده کن.</p></details>
-    <details><summary>پرداخت چطور انجام می‌شود؟<span class="chev">‹</span></summary><p>پرداخت از کیف پول فوری و خودکار است. کارت‌به‌کارت هم رسید را در ربات می‌فرستی؛ فقط تأیید رسید با ماست و بعدش اشتراکت خودکار و فوری فعال می‌شود.</p></details>
+    <details><summary>پرداخت چطور انجام می‌شود؟<span class="chev">‹</span></summary><p>پرداخت از کیف پول فوری و خودکار است. کارت‌به‌کارت هم رسید را در ربات می‌فرستی؛ تأیید رسید معمولاً کمتر از چند دقیقه طول می‌کشه و بعدش اشتراکت خودکار و فوری فعال می‌شود.</p></details>
     <details><summary>کدام حجم برای من مناسب است؟<span class="chev">‹</span></summary><p>برای شبکه‌های اجتماعی حجم کمتر کافی است؛ برای ویدیو و یوتیوب حجم بالاتر بگیر. مرددی؟ اول تست رایگان بگیر.</p></details>
     <details><summary>اشتراکم چطور تمدید می‌شود؟<span class="chev">‹</span></summary><p>در ربات، بخش «سرویس‌های من» روی سرویس‌ت بزن و با یک ضربه تمدید کن؛ حجم و زمان باقی‌مانده‌ات هم همان‌جا زنده نمایش داده می‌شود.</p></details>
     <details><summary>وصل نمی‌شوم، چه کار کنم؟<span class="chev">‹</span></summary><p>اشتراک را در اپ به‌روزرسانی کن و لوکیشن دیگری را امتحان کن؛ اگر باز هم وصل نشد، در ربات تیکت ثبت کن تا بررسی شود.</p></details>
@@ -1291,7 +1292,7 @@ function planCard(p, i, onclick, termOverride){
     (disc != null
       ? '<div class="price"><span class="was">' + fa(p.price) + '</span> ' + fa(disc) + ' تومان</div><span class="firstoff">🎁 خرید اول: 10% تخفیف</span>'
       : '<div class="price">' + fa(p.price) + ' تومان</div>') +
-    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود' + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
+    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود' + (t === 3 ? '<br>مجموع حجم کل دورهٔ سه‌ماهه<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
 }
 function tariffCell(price){
   return liveFirstEligible === true
@@ -1545,7 +1546,7 @@ function renderServices(){
       '<button class="btn btn-primary" style="margin-top:10px" onclick="go(\'buy\')">خرید اشتراک</button>';
   }
   var trialCard = liveTrialStatus === 'delivered'
-    ? '<div class="card"><b>🎁 تست رایگان ویپکس</b><p class="sub">تستت فعاله؛ لینک و QRش رو در ربات دوباره ببین.</p>' +
+    ? '<div class="card"><b>🎁 تست رایگان ویپکس</b><p class="sub">تستت فعاله؛ لینک و QR آن را در ربات دوباره ببین.</p>' +
       '<a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot?start=trial_1" data-link>دیدن لینک تست در ربات</a></div>' : '';
   document.getElementById('svcList').innerHTML = trialCard + (list.length ? list.map(function(sv){
     var i = liveServices.indexOf(sv);
@@ -1578,7 +1579,7 @@ function submitTicket(){
     body:{text:text, idempotency_key:idemKey('ticket')}})
     .then(function(){
       document.getElementById('ticketText').value = '';
-      notify('تیکتت ثبت شد ✅ پاسخش در ربات میاد.');
+      notify('تیکتت ثبت شد ✅ پاسخش در ربات می‌آید.');
       loadLiveData();
     })
     .catch(function(){ notify('ثبت تیکت نشد؛ از ربات تیکت بزن.'); });
@@ -1606,7 +1607,7 @@ function reviewOrder(){
   if(!reviewQuiet) haptic();
   var o = orderData();
   var rows = [
-    ['پلن', fa(o.gb) + ' گیگ · ' + (o.days === 30 ? 'یک‌ماهه' : 'سه‌ماهه') + ' · کاربر نامحدود'],
+    ['پلن', fa(o.gb) + ' گیگ' + (o.days === 90 ? ' (مجموع حجم کل دورهٔ سه‌ماهه)' : '') + ' · ' + (o.days === 30 ? 'یک‌ماهه' : 'سه‌ماهه') + ' · کاربر نامحدود'],
     ['روش پرداخت', payMethod === 'wallet' ? 'کیف پول' : 'کارت‌به‌کارت']
   ];
   if (o.name) rows.push(['نام سرویس', esc(o.name)]);
