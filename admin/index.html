@@ -632,6 +632,8 @@ body{letter-spacing:0}
 .adm-chart em{font-size:8.5px;white-space:nowrap}
 @media (max-width:380px){.adm-chart .bar:nth-child(even) em{visibility:visible}}
 input::placeholder,textarea::placeholder{text-overflow:ellipsis}
+.kv b,.adm-row .grow,.setrow .head,.sumrow b{overflow-wrap:anywhere;min-width:0}
+.kv{align-items:flex-start;gap:10px}.kv span{flex:none}
 </style>
 </head>
 <body><div id="netBanner" role="alert"><span>📴 اینترنت قطع است؛ عملیات انجام نمی‌شود.</span><button onclick="location.reload()">تلاش دوباره</button></div>
@@ -822,7 +824,7 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
         <button class="btn btn-gold" onclick="admExpiringMsg(this)"><svg class="ic"><use href="#i-clock"/></svg>ارسال به در حال انقضاها</button>
       </div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-mail"/></svg>بازگردانی مشتری</h3>
-      <p class="sub">پیام بازگردانی (متنش در تنظیمات) به کاربران منقضی‌شده و بدون خرید ارسال می‌شود.</p>
+      <p class="sub">پیام بازگردانی (متنش در تنظیمات) فقط به کاربران با سرویس منقضی‌شده و بدون سرویس فعال ارسال می‌شود.</p>
       <button class="btn btn-green" style="margin-top:10px" onclick="admWinback(this)"><svg class="ic"><use href="#i-mail"/></svg>ارسال پیام بازگردانی</button></div>
   </div>
 
@@ -925,7 +927,7 @@ function api(path, opts){
   if (method === 'GET') {
     if (_apiInflight[path]) return _apiInflight[path];
     var hit = _apiCache[path];
-    if (hit && Date.now() - hit.at < 30000) return Promise.resolve(hit.data);
+    if (hit && Date.now() - hit.at < 5000) return Promise.resolve(hit.data);
   } else { _apiCache = {}; }
   var _ctrl = window.AbortController ? new AbortController() : null;
   var _to = _ctrl ? setTimeout(function(){ _ctrl.abort(); }, 12000) : null;
@@ -1306,10 +1308,11 @@ function admRefundDecide(btn, oid, rid, approve){
     (approve ? 'تأیید' : 'رد') + ' بازگشت وجه سفارش #' + F(oid) + ' ثبت شد.', admPending);
 }
 function admPending(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admPending=(_g.admPending||0)+1;
   if (!isAdmin) return;
   ['admPendReceipts','admPendTrials','admPendRefunds','admPendTickets'].forEach(function(id){
     document.getElementById(id).innerHTML = admSkel(1); });
-  api('/api/admin/pending').then(function(r){
+  api('/api/admin/pending').then(function(r){ if(_gen!==window._admGen.admPending) return;
     r = r || {};
     var receipts = A(r.receipts), trials = A(r.trials), refunds = A(r.refunds), tickets = A(r.tickets);
     var counts = r.counts || {};
@@ -1362,6 +1365,7 @@ function orderActs(o, pfx){
   return h;
 }
 function admOrders(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admOrders=(_g.admOrders||0)+1;
   if (!isAdmin) return;
   var st = document.getElementById('admOrderStatus').value;
   var q = val('admOrderQ');
@@ -1369,7 +1373,7 @@ function admOrders(){
   if (q) qs.push('q=' + encodeURIComponent(q));
   if (st) qs.push('status=' + encodeURIComponent(st));
   document.getElementById('admOrders').innerHTML = admSkel(2);
-  api('/api/admin/orders' + (qs.length ? '?' + qs.join('&') : '')).then(function(r){
+  api('/api/admin/orders' + (qs.length ? '?' + qs.join('&') : '')).then(function(r){ if(_gen!==window._admGen.admOrders) return;
     var orders = A(r && r.orders);
     document.getElementById('admOrdersCnt').textContent = F(orders.length);
     document.getElementById('admOrders').innerHTML = orders.length ? orders.map(function(o){
@@ -1415,11 +1419,12 @@ function userActs(u, pfx){
   return h;
 }
 function admUsers(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admUsers=(_g.admUsers||0)+1;
   if (!isAdmin) return;
   var q = val('admUserQ'), st = val('admUserStatus');
   document.getElementById('admUsers').innerHTML = admSkel(2);
   api('/api/admin/users?limit=100' + (q ? '&q=' + encodeURIComponent(q) : '') +
-      (st ? '&status=' + encodeURIComponent(st) : '')).then(function(r){
+      (st ? '&status=' + encodeURIComponent(st) : '')).then(function(r){ if(_gen!==window._admGen.admUsers) return;
     var users = A(r && r.users);
     document.getElementById('admUsersCnt').textContent = F(users.length);
     document.getElementById('admUsers').innerHTML = users.length ? users.map(function(u){
@@ -1489,6 +1494,7 @@ function usageLine(s){
   return '<br>📦 مصرف زنده در دسترس نیست';
 }
 function admServices(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admServices=(_g.admServices||0)+1;
   if (!isAdmin) return;
   var st = document.getElementById('admSvcStatus').value;
   var q = val('admSvcQ');
@@ -1496,7 +1502,7 @@ function admServices(){
   if (q) qs.push('q=' + encodeURIComponent(q));
   if (st) qs.push('status=' + encodeURIComponent(st));
   document.getElementById('admServices').innerHTML = admSkel(2);
-  api('/api/admin/services' + (qs.length ? '?' + qs.join('&') : '')).then(function(r){
+  api('/api/admin/services' + (qs.length ? '?' + qs.join('&') : '')).then(function(r){ if(_gen!==window._admGen.admServices) return;
     var svcs = A(r && r.services);
     document.getElementById('admSvcCnt').textContent = F(svcs.length);
     document.getElementById('admServices').innerHTML = svcs.length ? svcs.map(function(s){
@@ -1548,10 +1554,11 @@ function ticketRow(t, pfx){
       : '') + '</span></div>';
 }
 function admTickets(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admTickets=(_g.admTickets||0)+1;
   if (!isAdmin) return;
   var st = document.getElementById('admTicketStatus').value;
   document.getElementById('admTickets').innerHTML = admSkel(2);
-  api('/api/admin/tickets' + (st ? '?status=' + encodeURIComponent(st) : '')).then(function(r){
+  api('/api/admin/tickets' + (st ? '?status=' + encodeURIComponent(st) : '')).then(function(r){ if(_gen!==window._admGen.admTickets) return;
     var tickets = A(r && r.tickets);
     var open = tickets.filter(function(t){ return t.status === 'open'; }).length;
     document.getElementById('admTicketsCnt').textContent = open ? F(open) + ' باز' : F(tickets.length);
@@ -1582,9 +1589,10 @@ function codeValFa(c){
   return 'تخفیف <bdi>' + F(c.value) + '%</bdi>';
 }
 function admCodes(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admCodes=(_g.admCodes||0)+1;
   if (!isAdmin) return;
   document.getElementById('admCodes').innerHTML = admSkel(1);
-  api('/api/admin/codes').then(function(r){
+  api('/api/admin/codes').then(function(r){ if(_gen!==window._admGen.admCodes) return;
     var codes = A(r && r.codes);
     document.getElementById('admCodesCnt').textContent = F(codes.length);
     document.getElementById('admCodes').innerHTML = codes.length ? codes.map(function(c){
@@ -1738,7 +1746,9 @@ function kvRows(obj, labels){
 var STAT_LABELS = {spins:'مجموع چرخش‌ها', total_spins:'مجموع چرخش‌ها', prizes_paid:'جایزهٔ پرداخت‌شده (تومان)',
   total_prize:'مجموع جایزه (تومان)', participants:'شرکت‌کنندگان', prize:'جایزه (تومان)',
   referrals:'دعوت‌ها', invited:'دعوت‌شده‌ها', earned:'درآمد دعوت (تومان)', orders:'سفارش‌ها',
-  revenue:'فروش (تومان)', amount:'مبلغ (تومان)', count:'تعداد', buyers:'خریداران', wins:'بردها'};
+  revenue:'فروش (تومان)', amount:'مبلغ (تومان)', count:'تعداد', buyers:'خریداران', wins:'بردها',
+  credits:'چرخش آمادهٔ استفاده‌نشده', tags:'برچسب‌ها', recent:'آخرین چرخش‌ها',
+  total_count:'تعداد پاداش دعوت', total_amount:'مجموع پاداش دعوت (تومان)'};
 function statList(list, emptyIcon, emptyText){
   if (!list.length) return admEmpty(emptyIcon, emptyText);
   return list.map(function(x, i){
@@ -1773,18 +1783,22 @@ function normSegments(raw){
   return out;
 }
 function admStats(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admStats=(_g.admStats||0)+1;
   if (!isAdmin) return;
   ['admStatSegments','admStatWheel','admStatReferral','admStatTopBuyers','admStatPlans','admStatLottery']
     .forEach(function(id){ document.getElementById(id).innerHTML = admSkel(1); });
-  api('/api/admin/stats').then(function(r){
+  api('/api/admin/stats').then(function(r){ if(_gen!==window._admGen.admStats) return;
     r = r || {};
     segCounts = normSegments(r.segments); delete segCounts.excludes_owner_blocked;
+    var segTags = (r.segments && r.segments.tags) || {}; delete segCounts.tags;
     fillSegSelects();
     var segKeys = Object.keys(segCounts);
     var segShow = segKeys.filter(function(k){ return k !== 'excludes_owner_blocked'; });
     document.getElementById('admStatSegments').innerHTML = segShow.length
       ? segShow.map(function(k){
           return '<div class="kv"><span>' + esc(segLabel(k)) + '</span><b>' + F(segCounts[k]) + ' نفر</b></div>';
+        }).join('') + Object.keys(segTags).map(function(t){
+          return '<div class="kv"><span>🏷 برچسب «' + esc(t) + '»</span><b>' + F(segTags[t]) + ' نفر</b></div>';
         }).join('') + '<p class="sub" style="margin-top:8px">شمارش بخش‌ها بدون مالک و کاربران مسدود است؛ برای همین «همهٔ کاربران» این‌جا از تعداد کل کاربران داشبورد کمتر است.</p>'
       : admEmpty('👥', 'آماری برای بخش‌های کاربران نیست.');
     var wheel = r.wheel;
@@ -1871,9 +1885,10 @@ function truthy(v, dflt){
   return !!v;
 }
 function admSettings(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admSettings=(_g.admSettings||0)+1;
   if (!isAdmin) return;
   document.getElementById('admSettings').innerHTML = admSkel(3);
-  api('/api/admin/settings').then(function(r){
+  api('/api/admin/settings').then(function(r){ if(_gen!==window._admGen.admSettings) return;
     r = r || {};
     var settings = r.settings || {};
     var h = '<div class="adm-sub" style="border-top:none;margin-top:6px"><h3>🔘 کلیدهای روشن و خاموش</h3>';
@@ -1937,8 +1952,10 @@ function admSettings(){
     var ph = '';
     [1,3].forEach(function(m){
       var row = plans[m] || plans[String(m)] || {};
-      ph += '<div class="kv"><span>' + (m === 1 ? 'یک‌ماهه' : 'سه‌ماهه') + '</span><b>' +
-        Object.keys(row).map(function(gb){ return F(gb) + ' گیگ: ' + F(row[gb]) + ' تومان'; }).join(' · ') + '</b></div>';
+      ph += '<div class="kv"><span>' + (m === 1 ? '⚡ یک‌ماهه' : '👑 سه‌ماهه') + '</span><b></b></div>' +
+        Object.keys(row).map(function(gb){
+          return '<div class="kv"><span>' + F(gb) + ' گیگ</span><b>' + F(row[gb]) + ' تومان</b></div>';
+        }).join('');
     });
     ph += '<div class="kv"><span>حجم دلخواه</span><b>هر گیگ ' + F(pr.custom_volume_per_gb) + ' تومان/ماه</b></div>' +
       '<div class="kv"><span>حجم/زمان اضافه</span><b>هر گیگ ' + F(pr.extra_volume_per_gb) + ' تومان · هر روز ' + F(pr.extra_time_per_day) + ' تومان</b></div>' +
@@ -2081,9 +2098,10 @@ var AUDIT_FA = {miniapp_order_cancel:'لغو سفارش از مینی‌اپ', c
   blacklist_remove:'حذف از لیست سیاه', admin_add:'افزودن مدیر', admin_remove:'حذف مدیر',
   export:'خروجی و پشتیبان', test_message:'پیام آزمایشی', expiry_reminders_run:'اجرای یادآوری انقضا'};
 function admSystem(){
+  var _g=(window._admGen=window._admGen||{}); var _gen=_g.admSystem=(_g.admSystem||0)+1;
   if (!isAdmin) return;
   document.getElementById('admSystem').innerHTML = admSkel(3);
-  api('/api/admin/system').then(function(s){
+  api('/api/admin/system').then(function(s){ if(_gen!==window._admGen.admSystem) return;
     s = s || {};
     var q = s.queue || {}, counts = s.counts || {};
     var h = '<div class="sumrow"><span>سلامت سیستم</span><b>' +

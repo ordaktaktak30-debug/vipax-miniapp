@@ -816,7 +816,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 
   <div class="sec-head rise d3"><h2>مزیت‌های خرید از ویپکس</h2></div>
   <div class="incentives rise d3">
-    <div class="incentive"><span class="qi q-mint"><svg class="ic"><use href="#i-star"/></svg></span><b>خرید اول 10% تخفیف</b><span>فقط یک بار؛ تخفیف نهایی در فاکتور ربات اعمال می‌شود.</span></div>
+    <div class="incentive" id="firstIncentive"><span class="qi q-mint"><svg class="ic"><use href="#i-star"/></svg></span><b>خرید اول 10% تخفیف</b><span>فقط یک بار؛ تخفیف نهایی در فاکتور ربات اعمال می‌شود.</span></div>
     <div class="incentive"><span class="qi q-cyan"><svg class="ic"><use href="#i-wallet"/></svg></span><b>2% کش‌بک هر خرید</b><span>2% هر خرید به کیف پولت برمی‌گرده و برای تمدید استفاده می‌شه.</span></div>
     <div class="incentive"><span class="qi q-gold"><svg class="ic"><use href="#i-gift"/></svg></span><b>گردونهٔ شانس</b><span>با هر سفارش پرداخت‌شده یک چرخش؛ جایزهٔ کیف پول تا 20,000 تومان.</span></div>
     <div class="incentive"><span class="qi q-violet"><svg class="ic"><use href="#i-ticket"/></svg></span><b>قرعه‌کشی ماهانه</b><span>بین خریداران ربات، 50,000 تومان اعتبار کیف پول.</span></div>
@@ -866,7 +866,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <h2>جدول تعرفه‌ها</h2>
     <p class="sub">مقایسهٔ سریع همهٔ پلن‌ها؛ همه کاربر نامحدود دارند.</p>
     <div class="tablewrap">
-      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th><th>هر گیگ (1 ماهه)</th></tr></thead>
+      <table><thead><tr><th>حجم</th><th>یک‌ماهه</th><th>سه‌ماهه</th><th>هر گیگ (1 ماهه، با تخفیف خرید اول اگر واجد شرایطی)</th></tr></thead>
       <tbody id="tariffs"></tbody></table>
     </div>
   </div>
@@ -928,8 +928,8 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
     <button class="chip" data-f="expired" onclick="chip(this)"><span class="dot dot-bad"></span>منقضی</button>
   </div>
   </div>
-  <div id="svcList"></div>
-  <div class="card empty" id="svcEmpty">
+  <div id="svcList"><div class="card empty"><b>در حال خواندن سرویس‌ها…</b></div></div>
+  <div class="card empty hidden" id="svcEmpty">
     <div class="orb"><svg class="ic"><use href="#i-box"/></svg></div>
     <b>سرویس‌هایت در ربات است</b>
     <p>برای دیدن اشتراک‌ها، تمدید یا خرید حجم اضافه وارد ربات شو.<br>هنوز اشتراک نداری؟ اول تست رایگان بگیر.</p>
@@ -1100,7 +1100,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   <button class="btn btn-ghost" style="margin-top:10px" onclick="go('support')">مشکل اتصال دارم</button>
 </div>
 
-<footer><b>VIPAX</b> · فیلترشکن مولتی‌لوکیشن<br>پلن‌ها از 10 گیگ ماهانه 100,000 تومان · کاربر نامحدود · تست رایگان</footer>
+<footer><b>VIPAX</b> · فیلترشکن مولتی‌لوکیشن<br>کاربر نامحدود روی همهٔ پلن‌ها · تست رایگان قبل از خرید</footer>
 </div>
 
 <div id="netBanner" role="alert"><span>📴 اینترنت قطع است؛ سفارش ثبت نمی‌شود. اتصال را بررسی کن.</span><button onclick="retryNet()">تلاش دوباره</button></div>
@@ -1240,11 +1240,11 @@ function go(page){
   syncMainButton();
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   var el = document.getElementById('p-' + page);
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  el.classList.add('on');
   document.querySelectorAll('nav.bottom button').forEach(function(b){
     b.classList.toggle('on', b.dataset.nav === NAVMAP[page]);
   });
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo(0,0);
 }
 function chip(el){
   haptic();
@@ -1281,7 +1281,8 @@ function fa(n){ var v = Number(n); return isFinite(v) ? v.toLocaleString('en-US'
 function tierEmoji(gb){ return {10:'🌱',15:'⚡',20:'🔥',30:'🚀',40:'👑',50:'💎'}[gb] || '⭐'; }
 function planCard(p, i, onclick, termOverride){
   var t = termOverride || term;
-  var perGb = Math.round(p.price / p.gb);
+  var disc0 = liveFirstEligible === true ? Math.floor(p.price * 0.9) : null;
+  var perGb = Math.round((disc0 != null ? disc0 : p.price) / p.gb);
   var perMonth = Math.round(p.price / t);
   var disc = liveFirstEligible === true ? Math.floor(p.price * 0.9) : null;
   return '<button type="button" class="plan' + (i === selected && t === term ? ' sel' : '') + '" onclick="' + onclick + '(' + i + ')" aria-pressed="' + (i === selected && t === term) + '">' +
@@ -1291,11 +1292,11 @@ function planCard(p, i, onclick, termOverride){
     (disc != null
       ? '<div class="price"><span class="was">' + fa(p.price) + '</span> ' + fa(disc) + ' تومان</div><span class="firstoff">خرید اول: 10% تخفیف</span>'
       : '<div class="price">' + fa(p.price) + ' تومان</div>') +
-    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود<br>هر گیگ ' + fa(perGb) + ' تومان' + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
+    '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود<br>هر گیگ ' + fa(perGb) + ' تومان' + (disc0 != null ? ' (با تخفیف خرید اول)' : '') + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
 }
 function renderTariffs(){
   document.getElementById('tariffs').innerHTML = PLANS[1].map(function(p, i){
-    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td><td>' + fa(Math.round(p.price / p.gb)) + '</td></tr>';
+    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td><td>' + fa(Math.round((liveFirstEligible === true ? Math.floor(p.price*0.9) : p.price) / p.gb)) + '</td></tr>';
   }).join('');
 }
 function renderPlans(){
@@ -1314,6 +1315,7 @@ function renderPlans(){
   } else {
     if (_ho) _ho.classList.toggle('hidden', liveFirstEligible === false);
     if (_fn) _fn.classList.toggle('hidden', liveFirstEligible === false);
+    var _fi=document.getElementById('firstIncentive'); if(_fi) _fi.classList.toggle('hidden', liveFirstEligible === false);
   }
   renderTariffs();
   var p = PLANS[term][selected];
@@ -1367,7 +1369,7 @@ function api(path, opts){
   if (method === 'GET') {
     if (_apiInflight[path]) return _apiInflight[path];
     var hit = _apiCache[path];
-    if (hit && Date.now() - hit.at < 30000) return Promise.resolve(hit.data);
+    if (hit && Date.now() - hit.at < 5000) return Promise.resolve(hit.data);
   } else { _apiCache = {}; }
   var _ctrl = window.AbortController ? new AbortController() : null;
   var _to = _ctrl ? setTimeout(function(){ _ctrl.abort(); }, 12000) : null;
@@ -1419,9 +1421,12 @@ var SVC_FA = {active:'🟢 فعال', expired:'🔴 منقضی', disabled:'⏸ �
 function idemKey(prefix){
   return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
 }
+var _liveGen=0;
 function loadLiveData(){
   if (!API_BASE) return;
+  var gen=++_liveGen; var fresh=function(){return gen===_liveGen;};
   api('/api/me').then(function(me){
+    if(!fresh()) return;
     if (me.name || me.username) applyName(me.name || '', '', me.username || '',
       (user && user.photo_url) || me.photo_url || '');
     if (me.id) liveUserId = me.id;
@@ -1445,11 +1450,20 @@ function loadLiveData(){
       document.getElementById('lotteryStatus').textContent = 'می‌تونی در قرعه‌کشی این ماه شرکت کنی؛ جایزه 50,000 تومان اعتبار کیف پول.';
   }).catch(function(){});
   api('/api/services').then(function(r){
+    if(!fresh()) return;
     liveServices = (r && r.services) || [];
     servicesLoaded = true;
     renderServices();
   }).catch(function(){});
   api('/api/wallet').then(function(w){
+    if(!fresh()) return;
+    if (w && typeof w.balance === 'number') {
+      liveWallet = w.balance;
+      document.getElementById('homeBal').textContent = fa(w.balance) + ' تومان';
+      document.getElementById('walletBal').textContent = fa(w.balance) + ' تومان';
+      document.getElementById('walletBalNote').textContent = 'موجودی واقعی کیف پولت ✅';
+      renderPlans();
+    }
     if (!w || !w.transactions || !w.transactions.length) return;
     document.getElementById('txCard').innerHTML = '<b>تراکنش‌ها</b>' +
       w.transactions.map(function(tx){
@@ -1459,6 +1473,7 @@ function loadLiveData(){
       }).join('');
   }).catch(function(){});
   api('/api/referral').then(function(r){
+    if(!fresh()) return;
     if (!r || !r.link) return;
     liveReferralLink = r.link;
     document.getElementById('refCopyBtn').innerHTML = '<svg class="ic"><use href="#i-copy"/></svg>کپی لینک دعوت';
@@ -1470,6 +1485,7 @@ function loadLiveData(){
     btn.href = r.link; btn.innerHTML = '<svg class="ic"><use href="#i-link"/></svg>لینک دعوت اختصاصی تو';
   }).catch(function(){});
   api('/api/orders').then(function(r){
+    if(!fresh()) return;
     if (!r || !r.orders || !r.orders.length) return;
     document.getElementById('ordersCard').classList.remove('hidden');
     document.getElementById('ordersList').innerHTML = r.orders.map(function(o){
@@ -1480,6 +1496,7 @@ function loadLiveData(){
     }).join('');
   }).catch(function(){});
   api('/api/support').then(function(r){
+    if(!fresh()) return;
     document.getElementById('ticketCard').classList.remove('hidden');
     document.getElementById('ticketBotBtn').classList.add('hidden');
     if (r && r.tickets && r.tickets.length)
@@ -1611,7 +1628,7 @@ function editOrder(){
   document.getElementById('confirmCard').classList.add('hidden');
   document.getElementById('totalBar').classList.remove('hidden');
   document.getElementById('st3').classList.remove('on');
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo(0,0);
 }
 var _confirming=false;
 function confirmOrder(ev){
@@ -1688,10 +1705,11 @@ document.addEventListener('focusin', function(ev){
 function saveDraft(){
   try { localStorage.setItem('vipax-draft', JSON.stringify({term:term, selected:selected, pay:payMethod,
     name:document.getElementById('svcName').value, disc:document.getElementById('disc').value,
-    review:!document.getElementById('confirmCard').classList.contains('hidden'), page:currentPage})); } catch(e){}
+    review:!document.getElementById('confirmCard').classList.contains('hidden'), page:currentPage, ts:Date.now()})); } catch(e){}
 }
 function restoreDraft(){
   try { var d=JSON.parse(localStorage.getItem('vipax-draft')||'null'); if(!d) return;
+    if (!d.ts || Date.now()-d.ts > 30*60*1000) { localStorage.removeItem('vipax-draft'); return; }
     if (d.term===1||d.term===3) term=d.term;
     if (typeof d.selected==='number' && PLANS[term][d.selected]) selected=d.selected;
     if (d.pay==='card'||d.pay==='wallet') payMethod=d.pay;
