@@ -750,7 +750,10 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 
   <div class="card adm-sec" id="admSecUsers"><h2><span class="h-ic mint"><svg class="ic"><use href="#i-users"/></svg></span>کاربران<span class="cnt" id="admUsersCnt">—</span></h2>
     <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admUserQ" placeholder="جست‌وجوی کاربر…"
-      oninput="debounce('admU',admUsers,350)"></div></div><div id="admUsers"></div></div>
+      oninput="debounce('admU',admUsers,350)"></div></div>
+    <div class="field" style="margin-top:10px"><select id="admUserStatus" onchange="admUsers()">
+      <option value="">همهٔ کاربران</option><option value="active">فعال (مسدود نیست)</option>
+      <option value="blocked">مسدود</option></select></div><div id="admUsers"></div></div>
 
   <div class="card adm-sec" id="admSecSvc"><h2><span class="h-ic violet"><svg class="ic"><use href="#i-list"/></svg></span>سرویس‌ها<span class="cnt" id="admSvcCnt">—</span></h2>
     <div class="field" style="margin-top:12px"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="admSvcQ" placeholder="جست‌وجوی سرویس…"
@@ -763,7 +766,7 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 
   <div class="card adm-sec" id="admSecTickets"><h2><span class="h-ic"><svg class="ic"><use href="#i-head"/></svg></span>تیکت‌های پشتیبانی<span class="cnt" id="admTicketsCnt">—</span></h2>
     <div class="field" style="margin-top:12px"><select id="admTicketStatus" onchange="admTickets()">
-      <option value="">همهٔ وضعیت‌ها</option><option value="open">باز</option><option value="closed">بسته</option>
+      <option value="">همهٔ وضعیت‌ها</option><option value="open">باز</option><option value="answered">پاسخ‌داده‌شده</option><option value="closed">بسته</option>
     </select></div><div id="admTickets"></div></div>
 
   <div class="card adm-sec" id="admSecCodes"><h2><span class="h-ic gold"><svg class="ic"><use href="#i-ticket"/></svg></span>کدهای تخفیف و هدیه<span class="cnt" id="admCodesCnt">—</span></h2><div id="admCodes"></div>
@@ -773,7 +776,7 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
       <select id="admCodeKind" onchange="admCodeKindHint()">
         <option value="discount">تخفیف درصدی (1 تا 90)</option>
         <option value="fixed">تخفیف مبلغ ثابت (تومان)</option>
-        <option value="gift">هدیهٔ کیف پول (مبلغ تومان)</option></select>
+        <option value="gift">هدیهٔ کیف پول (مبلغ تومان)</option><option value="first_purchase">تخفیف خرید اول (درصدی)</option></select>
       <label>مقدار کد</label>
       <input id="admCodeValue" type="number" inputmode="numeric" placeholder="درصد تخفیف" min="1">
       <label>سقف استفاده</label>
@@ -852,6 +855,9 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
         <input id="admAdminAdd" type="number" inputmode="numeric" placeholder="شناسهٔ عددی مدیر جدید">
         <button class="btn btn-primary" onclick="admAdminAdd(this)"><svg class="ic"><use href="#i-crown"/></svg>افزودن مدیر</button>
       </div></div>
+    <div class="adm-sub"><h3>💰 تعرفه‌های فعلی (فقط مشاهده)</h3><div id="admPrices"></div>
+      <div class="adm-form"><textarea id="admPriceReq" rows="2" maxlength="1000" placeholder="درخواست تغییر قیمت: پلن و قیمت جدید…"></textarea>
+      <button class="btn btn-primary" onclick="admPriceRequest(this)">ثبت درخواست تغییر قیمت</button></div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-help"/></svg>متن سوالات متداول</h3><div id="admFaq"></div></div>
     <div class="adm-sub"><h3><svg class="ic"><use href="#i-book"/></svg>متن آموزش‌ها</h3><div id="admTutorials"></div></div>
   </div>
@@ -870,6 +876,11 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
         <button onclick="admTestMessage(this)">ارسال پیام آزمایشی به خودم</button>
         <button onclick="admExpiryRun(this)">اجرای یادآوری انقضا همین حالا</button>
       </div></div>
+    <div class="adm-sub"><h3>🤖 پروفایل ربات و مینی‌اپ</h3>
+      <p class="sub">ربات فروش: <bdi dir="ltr">@VipaxShopBot</bdi> · کانال: <bdi dir="ltr">@theVipax</bdi> · پشتیبانی: <bdi dir="ltr">@itsyouguys</bdi><br>
+      داده‌های مینی‌اپ از دیتابیس ربات همگام می‌شوند؛ قیمت‌ها در ربات و مینی‌اپ یکسان‌اند.</p></div>
+    <div class="adm-sub"><h3>♻️ راهنمای بازگردانی پشتیبان</h3>
+      <p class="sub">1) اول از وضعیت فعلی پشتیبان تازه بگیر. 2) ربات را متوقف کن. 3) فایل پشتیبان (.db) را جایگزین دیتابیس ربات کن. 4) ربات را اجرا و تعداد کاربران/سفارش‌ها را در سلامت سیستم بررسی کن. بازگردانی از داخل پنل انجام نمی‌شود تا داده‌های فعلی با یک اشتباه پاک نشوند.</p></div>
   </div>
 
   <div class="adm-toast" id="admToast" role="status"></div>
@@ -1405,9 +1416,10 @@ function userActs(u, pfx){
 }
 function admUsers(){
   if (!isAdmin) return;
-  var q = val('admUserQ');
+  var q = val('admUserQ'), st = val('admUserStatus');
   document.getElementById('admUsers').innerHTML = admSkel(2);
-  api('/api/admin/users' + (q ? '?q=' + encodeURIComponent(q) : '')).then(function(r){
+  api('/api/admin/users?limit=100' + (q ? '&q=' + encodeURIComponent(q) : '') +
+      (st ? '&status=' + encodeURIComponent(st) : '')).then(function(r){
     var users = A(r && r.users);
     document.getElementById('admUsersCnt').textContent = F(users.length);
     document.getElementById('admUsers').innerHTML = users.length ? users.map(function(u){
@@ -1605,9 +1617,9 @@ function admCreateCode(btn){
   var value = numVal('admCodeValue'), uses = numVal('admCodeUses'), days = numVal('admCodeDays');
   if (!/^[A-Z0-9_-]{3,32}$/.test(code)) { admToast('❌ کد باید 3 تا 32 حرف انگلیسی یا عدد باشد.', true); return; }
   if (!value || value < 1) { admToast('❌ مقدار کد را وارد کن.', true); return; }
-  if (kind === 'discount' && value > 90) { admToast('❌ درصد تخفیف حداکثر 90 است.', true); return; }
+  if ((kind === 'discount' || kind === 'first_purchase') && value > 90) { admToast('❌ درصد تخفیف حداکثر 90 است.', true); return; }
   if (!uses || uses < 1) { admToast('❌ سقف استفاده را وارد کن.', true); return; }
-  admAct(btn, {action:'create_code', code: code, kind: kind, value: value,
+  admAct(btn, {action:'create_code', code: code, kind: kind === 'fixed' ? 'discount' : kind, value: kind === 'fixed' ? 0 : value,
       amount: kind === 'fixed' ? value : 0, max_uses: uses, days: days || 0},
     'کد ' + code + ' ساخته بشه؟\n' +
     (kind === 'gift' ? 'هدیهٔ ' + F(value) + ' تومان' :
@@ -1920,6 +1932,18 @@ function admSettings(){
         '<span class="adm-acts"><button class="danger" onclick="admAdminRemove(this,' + aid +
         ')">حذف مدیر</button></span></div>';
     }).join('') : admEmpty('👑', 'مدیر دیگری جز مالک ثبت نشده.');
+    /* prices (read-only, same as bot) */
+    var pr = r.prices || {}, plans = pr.plans || {};
+    var ph = '';
+    [1,3].forEach(function(m){
+      var row = plans[m] || plans[String(m)] || {};
+      ph += '<div class="kv"><span>' + (m === 1 ? 'یک‌ماهه' : 'سه‌ماهه') + '</span><b>' +
+        Object.keys(row).map(function(gb){ return F(gb) + ' گیگ: ' + F(row[gb]) + ' تومان'; }).join(' · ') + '</b></div>';
+    });
+    ph += '<div class="kv"><span>حجم دلخواه</span><b>هر گیگ ' + F(pr.custom_volume_per_gb) + ' تومان/ماه</b></div>' +
+      '<div class="kv"><span>حجم/زمان اضافه</span><b>هر گیگ ' + F(pr.extra_volume_per_gb) + ' تومان · هر روز ' + F(pr.extra_time_per_day) + ' تومان</b></div>' +
+      '<p class="sub">ویرایش قیمت از پنل انجام نمی‌شود تا ربات و مینی‌اپ از هم جدا نیفتند؛ درخواست تغییر قیمت را ثبت کن تا همه‌جا یک‌جا اعمال شود.</p>';
+    document.getElementById('admPrices').innerHTML = ph;
     /* faq + tutorials */
     document.getElementById('admFaq').innerHTML =
       textTopics(r.faq || {}, FAQ_TOPICS, 'faq');
@@ -1927,7 +1951,7 @@ function admSettings(){
       textTopics(r.tutorials || {}, TUT_TOPICS, 'tutorial');
   }).catch(function(e){
     admErr('admSettings', 'تنظیمات خوانده نشد: ' + e.message, 'admSettings()');
-    ['admFlash','admBlacklist','admAdmins','admFaq','admTutorials'].forEach(function(id){
+    ['admFlash','admBlacklist','admAdmins','admFaq','admTutorials','admPrices'].forEach(function(id){
       document.getElementById(id).innerHTML = ''; });
   });
 }
@@ -1983,6 +2007,14 @@ function admSettingSet(btn, keyRi){
   admAct(btn, {action:'setting_set', key: key, value: value},
     (def ? def[1] : key) + ' روی «' + (value === '' ? 'پیش‌فرض' : value) + '» تنظیم بشه؟',
     'ذخیرهٔ تنظیم ثبت شد.', null);
+}
+function admPriceRequest(btn){
+  var text = val('admPriceReq');
+  if (!text) { admToast('❌ درخواست تغییر قیمت را بنویس.', true); return; }
+  admAct(btn, {action:'price_request', text: text},
+    'درخواست تغییر قیمت ثبت و برای بررسی ارسال بشه؟',
+    'درخواست تغییر قیمت ثبت شد.',
+    function(){ document.getElementById('admPriceReq').value = ''; });
 }
 function admFlashSet(btn){
   var pct = numVal('admFlashPct'), hours = numVal('admFlashHours');
@@ -2240,7 +2272,7 @@ function admUserCode(btn, uid){
   var kind = document.getElementById('dUCode' + uid + 'Kind').value;
   var value = numVal('dUCode' + uid + 'Value');
   if (!value || value < 1) { admToast('❌ مقدار کد را وارد کن.', true); return; }
-  if (kind === 'discount' && value > 90) { admToast('❌ درصد تخفیف حداکثر 90 است.', true); return; }
+  if ((kind === 'discount' || kind === 'first_purchase') && value > 90) { admToast('❌ درصد تخفیف حداکثر 90 است.', true); return; }
   admAct(btn, {action:'user_code', user_id: uid, kind: kind, value: value,
       amount: kind === 'fixed' ? value : 0},
     'کد اختصاصی ' + (kind === 'gift' ? 'هدیهٔ ' + F(value) + ' تومان' :
