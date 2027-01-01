@@ -962,8 +962,9 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
   </div>
   <div class="card">
     <h2>شارژ سریع</h2>
-    <p class="sub">مبلغ را انتخاب کن و در ربات شارژ را کامل کن.</p>
+    <p class="sub">مبلغ را انتخاب کن و در ربات شارژ را کامل کن. حداقل شارژ 10,000 تومان است؛ مبلغ دلخواه هم در ربات هست.</p>
     <div class="presets">
+      <a href="https://t.me/VipaxShopBot?start=topup_50000" data-link>50,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_100000" data-link>100,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_200000" data-link>200,000 <span>تومان</span></a>
       <a href="https://t.me/VipaxShopBot?start=topup_500000" data-link>500,000 <span>تومان</span></a>
@@ -1037,7 +1038,7 @@ body{letter-spacing:0;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
       <svg class="ic" style="width:36px;height:36px"><use href="#i-users"/></svg>
     </div>
     <h1 style="font-size:27px">دوستت را دعوت کن</h1>
-    <p style="margin:0 auto">لینک دعوت اختصاصی‌ات را بفرست تا دوستت هم با تست رایگان شروع کند. از اولین خرید پرداخت‌شدهٔ دوستت، <b>10% مبلغ به کیف پول تو</b> برمی‌گردد. جزئیات و آمار دعوت‌ها در ربات است.</p>
+    <p style="margin:0 auto">لینک دعوت اختصاصی‌ات را بفرست تا دوستت هم با تست رایگان شروع کند. از اولین خرید پرداخت‌شدهٔ دوستت، <b>10% مبلغ (به تومان) به کیف پول تو</b> برمی‌گردد. جزئیات و آمار دعوت‌ها در ربات است.</p>
     <div class="hero-cta">
       <button class="btn btn-white" onclick="shareInvite()"><svg class="ic"><use href="#i-send"/></svg>اشتراک‌گذاری</button>
       <button class="btn btn-ghost" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff" onclick="copyInvite()" id="refCopyBtn"><svg class="ic"><use href="#i-copy"/></svg>کپی لینک ربات</button>
@@ -1154,7 +1155,7 @@ var firstName = user ? cleanNamePart(user.first_name) : '';
 applyName(user ? [cleanNamePart(user.first_name), cleanNamePart(user.last_name)].filter(Boolean).join(' ') : '',
   firstName, user ? user.username : '', user ? user.photo_url : '');
 if (user) {
-  document.getElementById('uId').innerHTML = 'شناسهٔ تلگرام: <bdi dir="ltr">' + user.id + '</bdi>' + (user.username ? ' · ' + unameHtml(user.username) : '');
+  document.getElementById('uId').innerHTML = 'شناسهٔ تلگرام: <bdi dir="ltr">' + user.id + '</bdi>' + (user.username && user.first_name ? ' · ' + unameHtml(user.username) : '');
 }
 function notify(msg){
   if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
@@ -1288,13 +1289,18 @@ function planCard(p, i, onclick, termOverride){
     '<span class="check"><svg class="ic"><use href="#i-check"/></svg></span>' +
     '<div class="gb">' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' <small>گیگ</small></div>' +
     (disc != null
-      ? '<div class="price"><span class="was">' + fa(p.price) + '</span> ' + fa(disc) + ' تومان</div><span class="firstoff">خرید اول: 10% تخفیف</span>'
+      ? '<div class="price"><span class="was">' + fa(p.price) + '</span> ' + fa(disc) + ' تومان</div><span class="firstoff">🎁 خرید اول: 10% تخفیف</span>'
       : '<div class="price">' + fa(p.price) + ' تومان</div>') +
     '<div class="per">' + (t === 3 ? 'سه‌ماهه' : 'یک‌ماهه') + ' · کاربر نامحدود' + (t === 3 ? '<br>ماهانه ' + fa(perMonth) + ' تومان' : '') + '</div></button>';
 }
+function tariffCell(price){
+  return liveFirstEligible === true
+    ? '<s>' + fa(price) + '</s> <b>' + fa(Math.floor(price * 0.9)) + '</b>'
+    : fa(price);
+}
 function renderTariffs(){
   document.getElementById('tariffs').innerHTML = PLANS[1].map(function(p, i){
-    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + fa(p.price) + '</td><td>' + fa(PLANS[3][i].price) + '</td></tr>';
+    return '<tr' + (i === selected ? ' class="hl"' : '') + '><td><b>' + tierEmoji(p.gb) + ' ' + fa(p.gb) + ' گیگ</b></td><td>' + tariffCell(p.price) + '</td><td>' + tariffCell(PLANS[3][i].price) + '</td></tr>';
   }).join('');
 }
 function renderPlans(){
@@ -1425,14 +1431,17 @@ function loadLiveData(){
   var gen=++_liveGen; var fresh=function(){return gen===_liveGen;};
   api('/api/me').then(function(me){
     if(!fresh()) return;
-    if (me.name || me.username) applyName(me.name || '', '', me.username || '',
-      (user && user.photo_url) || me.photo_url || '');
+    if (!user && (me.name || me.username)) applyName(me.name || '', '', me.username || '',
+      me.photo_url || '');
     if (me.id) liveUserId = me.id;
     if (me.id) document.getElementById('uId').innerHTML =
-      'شناسهٔ تلگرام: <bdi dir="ltr">' + me.id + '</bdi>' + (me.username ? ' · ' + unameHtml(me.username) : '');
+      'شناسهٔ تلگرام: <bdi dir="ltr">' + me.id + '</bdi>' +
+      (me.username && document.getElementById('uName').textContent.indexOf('@') !== 0
+        ? ' · ' + unameHtml(me.username) : '');
     liveWallet = me.wallet;
     liveFirstEligible = !!me.first_purchase_eligible;
     liveFirstState = me.first_purchase_state || (liveFirstEligible ? 'eligible' : 'used');
+    liveTrialStatus = me.trial_status || null; renderServices();
     renderPlans();
     document.getElementById('homeBal').textContent = fa(me.wallet) + ' تومان';
     document.getElementById('homeBalNote').textContent =
@@ -1490,7 +1499,9 @@ function loadLiveData(){
       return '<div class="sumrow"><span>#' + fa(o.id) + ' · ' +
         (o.gb ? fa(o.gb) + ' گیگ · ' + (o.months === 3 ? 'سه‌ماهه' : 'یک‌ماهه') : 'شارژ کیف پول') + '<br><small>' +
         esc(ORDER_FA[o.status] || o.status) + ' · ' + faDate(o.created_at) +
-        '</small></span><b>' + fa(o.amount) + ' تومان</b></div>';
+        '</small></span><b>' + fa(o.amount) + ' تومان</b></div>' +
+        (o.status === 'pending_payment'
+          ? '<a class="btn btn-ghost" style="margin:4px 0 10px" href="https://t.me/VipaxShopBot?start=invoice_' + o.id + '" data-link>🧾 پرداخت / لغو این سفارش در ربات</a>' : '');
     }).join('');
   }).catch(function(){});
   api('/api/support').then(function(r){
@@ -1505,7 +1516,7 @@ function loadLiveData(){
       }).join('');
   }).catch(function(){});
 }
-var liveServices = [], svcFilter = 'all', servicesLoaded = false;
+var liveServices = [], svcFilter = 'all', servicesLoaded = false; var liveTrialStatus = null;
 function clearSvcFilter(){
   document.getElementById('svcSearch').value = '';
   chip(document.querySelector('.chip[data-f="all"]'));
@@ -1525,7 +1536,7 @@ function renderServices(){
   });
   document.getElementById('svcTools').classList.toggle('hidden', servicesLoaded && !liveServices.length);
   var _se = document.getElementById('svcEmpty');
-  _se.classList.toggle('hidden', liveServices.length > 0);
+  _se.classList.toggle('hidden', liveServices.length > 0 || liveTrialStatus === 'delivered');
   if (servicesLoaded && !liveServices.length && !_se.dataset.done) {
     _se.dataset.done = '1';
     _se.innerHTML = '<div class="orb"><svg class="ic"><use href="#i-box"/></svg></div>' +
@@ -1533,7 +1544,10 @@ function renderServices(){
       '<a class="btn btn-green" href="https://t.me/VipaxShopBot?start=trial_1" data-link><svg class="ic"><use href="#i-gift"/></svg>🎁 دریافت تست رایگان</a>' +
       '<button class="btn btn-primary" style="margin-top:10px" onclick="go(\'buy\')">خرید اشتراک</button>';
   }
-  document.getElementById('svcList').innerHTML = list.length ? list.map(function(sv){
+  var trialCard = liveTrialStatus === 'delivered'
+    ? '<div class="card"><b>🎁 تست رایگان ویپکس</b><p class="sub">تستت فعاله؛ لینک و QRش رو در ربات دوباره ببین.</p>' +
+      '<a class="btn btn-green" style="margin-top:10px" href="https://t.me/VipaxShopBot?start=trial_1" data-link>دیدن لینک تست در ربات</a></div>' : '';
+  document.getElementById('svcList').innerHTML = trialCard + (list.length ? list.map(function(sv){
     var i = liveServices.indexOf(sv);
     var rem = (typeof sv.remaining_gb === 'number') ? sv.remaining_gb
       : (typeof sv.remaining_bytes === 'number' ? sv.remaining_bytes / 1073741824 : null);
@@ -1554,7 +1568,7 @@ function renderServices(){
       '<a class="btn btn-primary" style="margin-top:10px" href="https://t.me/VipaxShopBot" data-link>تمدید / حجم اضافه در ربات</a>' +
       '</div>';
   }).join('') : (liveServices.length
-    ? '<div class="card empty"><b>سرویسی با این فیلتر پیدا نشد</b><p>فیلتر یا جست‌وجو را پاک کن تا همهٔ سرویس‌ها را ببینی.</p><button class="btn btn-ghost" onclick="clearSvcFilter()">نمایش همهٔ سرویس‌ها</button></div>' : '');
+    ? '<div class="card empty"><b>سرویسی با این فیلتر پیدا نشد</b><p>فیلتر یا جست‌وجو را پاک کن تا همهٔ سرویس‌ها را ببینی.</p><button class="btn btn-ghost" onclick="clearSvcFilter()">نمایش همهٔ سرویس‌ها</button></div>' : ''));
 }
 function submitTicket(){
   var text = document.getElementById('ticketText').value.trim();
